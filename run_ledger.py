@@ -35,6 +35,14 @@ PLAN_PROMPT = (
     "ledger and exactly what to report so that the question can be answered from the reports. "
     "Do not answer the question. Return only the instruction."
 )
+# A 27B planner wrote long instructions that asked for extra fields and forbade any text but the
+# report, so workers stopped adding stepwise and some dropped REPORT:. This asks for the opposite.
+BRIEF_PLAN_PROMPT = PLAN_PROMPT[:-len("Return only the instruction.")] + (
+    "Keep the instruction short, a few sentences, and ask only for the numbers the "
+    "reconstructor needs, nothing more. Workers write out their working and then their report "
+    "after REPORT:, so do not tell them to leave out their working or to drop the REPORT: line. "
+    "Return only the instruction."
+)
 RECONSTRUCT_PROMPT = (
     "You are the reconstructor on a team. Each worker followed the instruction below on one "
     "store's ledger and wrote a report. You cannot see the ledgers. Combine the reports to "
@@ -109,7 +117,7 @@ CEO_MERGE_SHARE = 8
 MANAGER_SHARE = 4
 SYSTEMS = ("single_agent", "ensemble", "hierarchy_oracle", "hierarchy_reconstruct", "hierarchy",
            "hierarchy_tree_reconstruct", "hierarchy_tree", "hierarchy_schedule",
-           "hierarchy_discover", "hierarchy_ceo")
+           "hierarchy_discover", "hierarchy_ceo", "hierarchy_brief")
 # The reconstructor's share is held back from the workers so they cannot starve it.
 RECONSTRUCT_SHARE = 4
 PLAN_SHARE = 8
@@ -470,10 +478,10 @@ def reconstruct_oracle_steps(problem, budget, seed, tree=False):
     return finish(problem, budget, calls, prediction, **fields)
 
 
-def hierarchy_steps(problem, budget, seed, tree=False):
+def hierarchy_steps(problem, budget, seed, tree=False, plan_prompt=PLAN_PROMPT):
     """A planner writes the worker instruction, workers report, and a model merges the reports."""
     example = problem["stores"][0]
-    messages = [{"role": "system", "content": PLAN_PROMPT},
+    messages = [{"role": "system", "content": plan_prompt},
                 {"role": "user", "content": f"There are {problem['width']} stores with "
                                             f"{problem['rows']} rows each. One ledger looks like "
                                             f"this:\n{example}\n\nQuestion: {problem['question']}"}]
@@ -684,6 +692,7 @@ SOLVERS = {
     "hierarchy_schedule": schedule_steps,
     "hierarchy_discover": discover_steps,
     "hierarchy_ceo": ceo_steps,
+    "hierarchy_brief": functools.partial(hierarchy_steps, plan_prompt=BRIEF_PLAN_PROMPT),
 }
 
 
@@ -752,7 +761,7 @@ def main():
     except (ValueError, OSError) as error:
         parser.error(str(error))
     # The linked store's total is read from the oracle report format, which a planner may not use.
-    planned = {"hierarchy", "hierarchy_tree", "hierarchy_ceo"} & set(args.systems)
+    planned = {"hierarchy", "hierarchy_tree", "hierarchy_ceo", "hierarchy_brief"} & set(args.systems)
     if planned and any(p.get("links") for p in problems):
         parser.error(f"{', '.join(sorted(planned))} cannot run problems with linked rows")
 
