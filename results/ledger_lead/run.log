@@ -4865,3 +4865,1327 @@ Saved 360 results to results/ledger_lead/gemma-3-12b-it_merge-gemma-3-27b-it/b32
 32 stores group 27 customer_totals: wrong_answer, 13104 tokens, 76.21s
 32 stores group 30 customer_totals: wrong_answer, 12623 tokens, 52.92s
 32 stores group 24 customer_totals: wrong_answer, 14565 tokens, 116.61s
+32 stores group 29 customer_totals: wrong_answer, 13263 tokens, 70.49s
+4 stores, average: 17/30 correct, target accuracy 0.57, 1635 tokens, 432 critical output tokens
+4 stores, customer_totals: 15/30 correct, target accuracy 0.85, 1999 tokens, 590 critical output tokens
+4 stores, total: 30/30 correct, target accuracy 1.00, 1253 tokens, 183 critical output tokens
+8 stores, average: 15/30 correct, target accuracy 0.50, 2912 tokens, 559 critical output tokens
+8 stores, customer_totals: 8/30 correct, target accuracy 0.79, 3569 tokens, 870 critical output tokens
+8 stores, total: 28/30 correct, target accuracy 0.93, 2333 tokens, 262 critical output tokens
+16 stores, average: 13/30 correct, target accuracy 0.43, 5565 tokens, 720 critical output tokens
+16 stores, customer_totals: 0/30 correct, target accuracy 0.43, 6873 tokens, 1569 critical output tokens
+16 stores, total: 22/30 correct, target accuracy 0.73, 4513 tokens, 419 critical output tokens
+32 stores, average: 14/30 correct, target accuracy 0.47, 10616 tokens, 971 critical output tokens
+32 stores, customer_totals: 0/30 correct, target accuracy 0.07, 13219 tokens, 2658 critical output tokens
+32 stores, total: 18/30 correct, target accuracy 0.60, 8643 tokens, 541 critical output tokens
+Saved 360 results to results/ledger_lead/gemma-3-12b-it_merge-gemma-3-27b-it/b32000/hierarchy_reconstruct.jsonl
+=== hierarchy, budget 16000, 360 problems
+4 stores group 1 total: correct, 1941 tokens, 7.27s
+4 stores group 5 total: correct, 2017 tokens, 7.12s
+4 stores group 3 total: correct, 1878 tokens, 7.24s
+4 stores group 4 total: correct, 1775 tokens, 6.94s
+4 stores group 2 total: wrong_answer, 1918 tokens, 7.65s
+4 stores group 6 total: correct, 2059 tokens, 7.91s
+4 stores group 2 average: wrong_answer, 2235 tokens, 11.63s
+4 stores group 5 average: wrong_answer, 2394 tokens, 13.74s
+4 stores group 3 average: wrong_answer, 2600 tokens, 13.98s
+4 stores group 6 average: wrong_answer, 1608 tokens, 8.14s
+4 stores group 7 total: wrong_answer, 1903 tokens, 8.35s
+4 stores group 8 total: wrong_answer, 1981 tokens, 8.99s
+4 stores group 4 average: correct, 2936 tokens, 19.26s
+4 stores group 2 customer_totals: wrong_answer, 2956 tokens, 19.65s
+4 stores group 1 average: correct, 3311 tokens, 20.51s
+4 stores group 5 customer_totals: correct, 3271 tokens, 20.8s
+4 stores group 7 average: correct, 2397 tokens, 13.94s
+4 stores group 9 total: correct, 1864 tokens, 8.29s
+4 stores group 10 total: correct, 1873 tokens, 7.54s
+4 stores group 1 customer_totals: wrong_answer, 3650 tokens, 25.05s
+4 stores group 8 average: wrong_answer, 2314 tokens, 13.47s
+4 stores group 9 average: wrong_answer, 2056 tokens, 10.01s
+4 stores group 11 total: correct, 1747 tokens, 7.59s
+4 stores group 4 customer_totals: correct, 3586 tokens, 28.75s
+4 stores group 12 total: correct, 1798 tokens, 6.52s
+4 stores group 3 customer_totals: correct, 4009 tokens, 29.58s
+4 stores group 6 customer_totals: correct, 3215 tokens, 24.33s
+4 stores group 13 total: correct, 2007 tokens, 8.04s
+4 stores group 13 average: wrong_answer, 1721 tokens, 8.28s
+4 stores group 12 average: correct, 2189 tokens, 9.61s
+4 stores group 8 customer_totals: correct, 3257 tokens, 20.1s
+4 stores group 11 average: wrong_answer, 3602 tokens, 14.94s
+4 stores group 10 average: wrong_answer, 2697 tokens, 17.25s
+4 stores group 15 total: correct, 1719 tokens, 5.81s
+4 stores group 14 total: correct, 2086 tokens, 9.46s
+4 stores group 7 customer_totals: wrong_answer, 3911 tokens, 31.53s
+4 stores group 9 customer_totals: correct, 3752 tokens, 24.33s
+4 stores group 14 average: wrong_answer, 2227 tokens, 11.43s
+4 stores group 16 total: correct, 2140 tokens, 8.3s
+4 stores group 17 total: wrong_answer, 1824 tokens, 7.7s
+4 stores group 15 average: wrong_answer, 2441 tokens, 13.11s
+4 stores group 11 customer_totals: correct, 3264 tokens, 25.11s
+4 stores group 18 total: correct, 2099 tokens, 7.54s
+4 stores group 16 average: correct, 2560 tokens, 12.95s
+4 stores group 19 total: correct, 1778 tokens, 7.32s
+4 stores group 18 average: wrong_answer, 2133 tokens, 11.45s
+4 stores group 14 customer_totals: wrong_answer, 3512 tokens, 22.07s
+4 stores group 12 customer_totals: wrong_answer, 4419 tokens, 27.49s
+4 stores group 13 customer_totals: wrong_answer, 3402 tokens, 24.4s
+4 stores group 17 average: wrong_answer, 2611 tokens, 16.78s
+4 stores group 20 total: wrong_answer, 1948 tokens, 8.03s
+4 stores group 19 average: correct, 2130 tokens, 10.9s
+4 stores group 21 total: correct, 1948 tokens, 7.28s
+4 stores group 10 customer_totals: correct, 4558 tokens, 39.98s
+4 stores group 22 total: correct, 1869 tokens, 7.67s
+4 stores group 20 average: wrong_answer, 2331 tokens, 13.8s
+4 stores group 23 total: correct, 1768 tokens, 7.17s
+4 stores group 21 average: wrong_answer, 2201 tokens, 10.17s
+4 stores group 17 customer_totals: wrong_answer, 3413 tokens, 23.8s
+4 stores group 16 customer_totals: correct, 3453 tokens, 26.85s
+4 stores group 15 customer_totals: correct, 4166 tokens, 31.1s
+4 stores group 18 customer_totals: correct, 4098 tokens, 25.42s
+4 stores group 22 average: wrong_answer, 2300 tokens, 13.41s
+4 stores group 24 total: correct, 1867 tokens, 8.38s
+4 stores group 25 total: correct, 1944 tokens, 7.2s
+4 stores group 23 average: wrong_answer, 2693 tokens, 13.78s
+4 stores group 21 customer_totals: correct, 2783 tokens, 18.73s
+4 stores group 26 total: correct, 1938 tokens, 8.34s
+4 stores group 24 average: correct, 2491 tokens, 11.77s
+4 stores group 27 total: wrong_answer, 1847 tokens, 7.37s
+4 stores group 22 customer_totals: correct, 3174 tokens, 21.02s
+4 stores group 26 average: correct, 2108 tokens, 11.27s
+4 stores group 25 average: wrong_answer, 2565 tokens, 14.57s
+4 stores group 20 customer_totals: correct, 3741 tokens, 29.69s
+4 stores group 28 total: correct, 2119 tokens, 8.4s
+4 stores group 29 total: correct, 1781 tokens, 6.01s
+4 stores group 27 average: wrong_answer, 2207 tokens, 10.3s
+4 stores group 19 customer_totals: correct, 4300 tokens, 34.06s
+4 stores group 25 customer_totals: wrong_answer, 3350 tokens, 19.47s
+4 stores group 30 total: correct, 1919 tokens, 7.25s
+4 stores group 28 average: correct, 3265 tokens, 14.37s
+4 stores group 23 customer_totals: wrong_answer, 3643 tokens, 28.37s
+4 stores group 24 customer_totals: wrong_answer, 3866 tokens, 25.2s
+8 stores group 1 total: correct, 3287 tokens, 9.16s
+4 stores group 29 average: wrong_answer, 2397 tokens, 14.24s
+8 stores group 2 total: correct, 2982 tokens, 8.86s
+8 stores group 1 average: wrong_answer, 3400 tokens, 12.7s
+4 stores group 30 average: wrong_answer, 2286 tokens, 14.67s
+4 stores group 27 customer_totals: correct, 3966 tokens, 25.1s
+8 stores group 3 total: wrong_answer, 3159 tokens, 9.47s
+8 stores group 4 total: correct, 3542 tokens, 9.19s
+4 stores group 26 customer_totals: correct, 4099 tokens, 31.37s
+8 stores group 3 average: wrong_answer, 3197 tokens, 12.81s
+4 stores group 29 customer_totals: wrong_answer, 3222 tokens, 23.19s
+8 stores group 2 average: correct, 3708 tokens, 17.35s
+4 stores group 28 customer_totals: correct, 3967 tokens, 29.29s
+8 stores group 5 total: correct, 3549 tokens, 10.37s
+8 stores group 4 average: wrong_answer, 3546 tokens, 13.63s
+8 stores group 6 total: correct, 3068 tokens, 9.02s
+4 stores group 30 customer_totals: wrong_answer, 3060 tokens, 26.55s
+8 stores group 7 total: wrong_answer, 3213 tokens, 8.22s
+8 stores group 2 customer_totals: wrong_answer, 5107 tokens, 23.82s
+8 stores group 5 average: wrong_answer, 4374 tokens, 18.18s
+8 stores group 8 total: correct, 3197 tokens, 9.47s
+8 stores group 6 average: correct, 3533 tokens, 16.14s
+8 stores group 8 average: wrong_answer, 3064 tokens, 11.62s
+8 stores group 9 total: correct, 2891 tokens, 8.78s
+8 stores group 7 average: correct, 4700 tokens, 17.21s
+8 stores group 1 customer_totals: wrong_answer, 6526 tokens, 37.15s
+8 stores group 3 customer_totals: wrong_answer, 5683 tokens, 31.84s
+8 stores group 10 total: correct, 3421 tokens, 9.69s
+8 stores group 9 average: wrong_answer, 3625 tokens, 14.41s
+8 stores group 11 total: wrong_answer, 3200 tokens, 9.68s
+8 stores group 4 customer_totals: correct, 6128 tokens, 34.58s
+8 stores group 12 total: correct, 3335 tokens, 8.15s
+8 stores group 5 customer_totals: wrong_answer, 6178 tokens, 32.29s
+8 stores group 10 average: correct, 4085 tokens, 18.83s
+8 stores group 13 total: correct, 3479 tokens, 9.66s
+8 stores group 11 average: wrong_answer, 3612 tokens, 15.16s
+8 stores group 13 average: wrong_answer, 3043 tokens, 9.96s
+8 stores group 14 total: correct, 3492 tokens, 7.76s
+8 stores group 12 average: correct, 4064 tokens, 16.1s
+8 stores group 7 customer_totals: wrong_answer, 7265 tokens, 37.03s
+8 stores group 14 average: wrong_answer, 3407 tokens, 13.53s
+8 stores group 15 total: wrong_answer, 2970 tokens, 10.55s
+8 stores group 10 customer_totals: wrong_answer, 6072 tokens, 29.73s
+8 stores group 15 average: wrong_answer, 3281 tokens, 11.11s
+8 stores group 16 total: correct, 3545 tokens, 10.36s
+8 stores group 6 customer_totals: wrong_answer, 7410 tokens, 42.92s
+8 stores group 16 average: wrong_answer, 3311 tokens, 10.72s
+8 stores group 12 customer_totals: wrong_answer, 5059 tokens, 27.36s
+8 stores group 17 total: correct, 3135 tokens, 8.42s
+8 stores group 18 total: correct, 3474 tokens, 8.56s
+8 stores group 8 customer_totals: correct, 7167 tokens, 45.0s
+8 stores group 18 average: wrong_answer, 3419 tokens, 8.65s
+8 stores group 9 customer_totals: wrong_answer, 6376 tokens, 42.02s
+8 stores group 17 average: correct, 3398 tokens, 13.34s
+8 stores group 19 average: wrong_answer, 3249 tokens, 7.94s
+8 stores group 19 total: correct, 3615 tokens, 10.85s
+8 stores group 15 customer_totals: wrong_answer, 6133 tokens, 24.5s
+8 stores group 16 customer_totals: correct, 4632 tokens, 21.63s
+8 stores group 20 total: correct, 3312 tokens, 8.24s
+8 stores group 14 customer_totals: wrong_answer, 5641 tokens, 31.99s
+8 stores group 21 total: correct, 2870 tokens, 8.06s
+8 stores group 13 customer_totals: correct, 6353 tokens, 35.51s
+8 stores group 22 average: wrong_answer, 2423 tokens, 8.4s
+8 stores group 20 average: wrong_answer, 3282 tokens, 12.8s
+8 stores group 23 total: correct, 3477 tokens, 8.77s
+8 stores group 21 average: wrong_answer, 3391 tokens, 12.45s
+8 stores group 22 total: correct, 2924 tokens, 10.66s
+8 stores group 11 customer_totals: wrong_answer, 8337 tokens, 49.58s
+8 stores group 24 total: correct, 3014 tokens, 8.47s
+8 stores group 23 average: wrong_answer, 3627 tokens, 12.32s
+8 stores group 24 average: wrong_answer, 3201 tokens, 9.67s
+8 stores group 25 total: wrong_answer, 3025 tokens, 9.74s
+8 stores group 26 total: correct, 3359 tokens, 10.2s
+8 stores group 21 customer_totals: wrong_answer, 5402 tokens, 22.87s
+8 stores group 26 average: wrong_answer, 3242 tokens, 10.25s
+8 stores group 18 customer_totals: correct, 5513 tokens, 38.16s
+8 stores group 27 total: wrong_answer, 3465 tokens, 11.57s
+8 stores group 22 customer_totals: wrong_answer, 4923 tokens, 26.64s
+8 stores group 20 customer_totals: wrong_answer, 5599 tokens, 31.34s
+8 stores group 25 average: wrong_answer, 5437 tokens, 20.06s
+8 stores group 28 total: correct, 3445 tokens, 9.35s
+8 stores group 27 average: wrong_answer, 3480 tokens, 15.81s
+8 stores group 19 customer_totals: wrong_answer, 6974 tokens, 42.64s
+8 stores group 17 customer_totals: wrong_answer, 6284 tokens, 47.96s
+8 stores group 29 total: correct, 3331 tokens, 9.52s
+8 stores group 29 average: wrong_answer, 3395 tokens, 10.42s
+8 stores group 30 total: correct, 3099 tokens, 10.05s
+8 stores group 24 customer_totals: wrong_answer, 5371 tokens, 29.74s
+16 stores group 1 total: wrong_answer, 5782 tokens, 9.55s
+8 stores group 30 average: wrong_answer, 3857 tokens, 13.83s
+8 stores group 27 customer_totals: wrong_answer, 6245 tokens, 26.65s
+8 stores group 25 customer_totals: correct, 6535 tokens, 35.73s
+8 stores group 28 average: correct, 5224 tokens, 24.14s
+8 stores group 23 customer_totals: wrong_answer, 6864 tokens, 44.64s
+16 stores group 2 total: correct, 6441 tokens, 13.85s
+16 stores group 3 total: correct, 5836 tokens, 12.32s
+8 stores group 26 customer_totals: correct, 7015 tokens, 40.92s
+8 stores group 29 customer_totals: wrong_answer, 6201 tokens, 28.54s
+16 stores group 2 average: wrong_answer, 7666 tokens, 18.9s
+16 stores group 1 average: correct, 8172 tokens, 20.54s
+8 stores group 30 customer_totals: wrong_answer, 5637 tokens, 30.41s
+16 stores group 4 total: correct, 5785 tokens, 11.74s
+16 stores group 3 average: correct, 10180 tokens, 23.17s
+16 stores group 6 total: correct, 6493 tokens, 12.12s
+16 stores group 5 average: correct, 7271 tokens, 18.35s
+8 stores group 28 customer_totals: wrong_answer, 7794 tokens, 54.99s
+16 stores group 7 total: wrong_answer, 5785 tokens, 12.54s
+16 stores group 7 average: wrong_answer, 6852 tokens, 12.83s
+16 stores group 4 average: wrong_answer, 7644 tokens, 29.06s
+16 stores group 5 total: wrong_answer, 7132 tokens, 26.39s
+16 stores group 6 average: wrong_answer, 9998 tokens, 23.78s
+16 stores group 8 total: wrong_answer, 5934 tokens, 11.5s
+16 stores group 8 average: wrong_answer, 6276 tokens, 17.02s
+16 stores group 9 total: correct, 6406 tokens, 12.7s
+16 stores group 9 average: wrong_answer, 5723 tokens, 14.95s
+16 stores group 3 customer_totals: wrong_answer, 10349 tokens, 46.35s
+16 stores group 10 total: correct, 5494 tokens, 14.19s
+16 stores group 1 customer_totals: wrong_answer, 12215 tokens, 65.54s
+16 stores group 10 average: wrong_answer, 5258 tokens, 16.35s
+16 stores group 2 customer_totals: wrong_answer, 12500 tokens, 56.87s
+16 stores group 11 total: correct, 6335 tokens, 16.82s
+16 stores group 5 customer_totals: wrong_answer, 11388 tokens, 42.97s
+16 stores group 7 customer_totals: wrong_answer, 13155 tokens, 39.74s
+16 stores group 11 average: wrong_answer, 5890 tokens, 13.91s
+16 stores group 12 total: correct, 6004 tokens, 17.43s
+16 stores group 4 customer_totals: wrong_answer, 12023 tokens, 70.34s
+16 stores group 6 customer_totals: wrong_answer, 10874 tokens, 53.83s
+16 stores group 13 average: wrong_answer, 5302 tokens, 14.17s
+16 stores group 13 total: correct, 5863 tokens, 16.66s
+16 stores group 14 total: correct, 5499 tokens, 16.14s
+16 stores group 15 total: wrong_answer, 5744 tokens, 14.04s
+16 stores group 12 average: wrong_answer, 7609 tokens, 25.71s
+16 stores group 14 average: correct, 6749 tokens, 22.58s
+16 stores group 15 average: wrong_answer, 6167 tokens, 17.56s
+16 stores group 10 customer_totals: wrong_answer, 9502 tokens, 47.97s
+16 stores group 8 customer_totals: wrong_answer, 10928 tokens, 60.0s
+16 stores group 16 total: wrong_answer, 5983 tokens, 17.0s
+16 stores group 17 total: correct, 6442 tokens, 15.29s
+16 stores group 12 customer_totals: wrong_answer, 11994 tokens, 42.01s
+16 stores group 9 customer_totals: wrong_answer, 11835 tokens, 64.07s
+16 stores group 18 total: wrong_answer, 6125 tokens, 14.31s
+16 stores group 17 average: wrong_answer, 6409 tokens, 19.02s
+16 stores group 14 customer_totals: wrong_answer, 8871 tokens, 38.3s
+16 stores group 16 average: wrong_answer, 8248 tokens, 27.66s
+16 stores group 19 total: correct, 6408 tokens, 10.53s
+16 stores group 19 average: wrong_answer, 6332 tokens, 15.96s
+16 stores group 13 customer_totals: wrong_answer, 10058 tokens, 54.62s
+16 stores group 20 total: wrong_answer, 5717 tokens, 16.09s
+16 stores group 20 average: wrong_answer, 5482 tokens, 15.51s
+16 stores group 18 average: correct, 9061 tokens, 29.02s
+16 stores group 17 customer_totals: wrong_answer, 8289 tokens, 36.28s
+16 stores group 22 total: correct, 5965 tokens, 13.31s
+16 stores group 21 total: correct, 6407 tokens, 14.82s
+16 stores group 15 customer_totals: wrong_answer, 9031 tokens, 47.94s
+16 stores group 16 customer_totals: wrong_answer, 10371 tokens, 47.72s
+16 stores group 21 average: wrong_answer, 5963 tokens, 17.87s
+16 stores group 23 total: correct, 5665 tokens, 10.47s
+16 stores group 22 average: wrong_answer, 5793 tokens, 14.75s
+16 stores group 11 customer_totals: wrong_answer, 12807 tokens, 86.24s
+16 stores group 24 average: wrong_answer, 5245 tokens, 11.43s
+16 stores group 24 total: correct, 7183 tokens, 13.32s
+16 stores group 18 customer_totals: wrong_answer, 10128 tokens, 43.76s
+16 stores group 23 average: correct, 7086 tokens, 19.66s
+16 stores group 25 total: correct, 5783 tokens, 12.82s
+16 stores group 26 total: correct, 6413 tokens, 10.63s
+16 stores group 26 average: correct, 6610 tokens, 17.05s
+16 stores group 27 total: correct, 6429 tokens, 9.62s
+16 stores group 20 customer_totals: wrong_answer, 9764 tokens, 43.38s
+16 stores group 27 average: wrong_answer, 5690 tokens, 10.69s
+16 stores group 19 customer_totals: wrong_answer, 9132 tokens, 47.54s
+16 stores group 25 average: wrong_answer, 7987 tokens, 25.72s
+16 stores group 28 total: correct, 5707 tokens, 12.22s
+16 stores group 29 total: correct, 6485 tokens, 11.14s
+16 stores group 28 average: wrong_answer, 6390 tokens, 19.49s
+16 stores group 24 customer_totals: wrong_answer, 11549 tokens, 39.15s
+16 stores group 29 average: wrong_answer, 6211 tokens, 12.94s
+16 stores group 22 customer_totals: wrong_answer, 10247 tokens, 54.34s
+16 stores group 21 customer_totals: wrong_answer, 12123 tokens, 65.29s
+16 stores group 30 total: wrong_answer, 6040 tokens, 15.7s
+16 stores group 30 average: wrong_answer, 7809 tokens, 15.55s
+32 stores group 1 total: wrong_answer, 11147 tokens, 14.87s
+32 stores group 1 customer_totals: wrong_answer, 12753 tokens, 6.35s
+16 stores group 27 customer_totals: wrong_answer, 9050 tokens, 37.94s
+16 stores group 23 customer_totals: wrong_answer, 10258 tokens, 57.14s
+32 stores group 3 customer_totals: wrong_answer, 1300 tokens, 5.64s
+32 stores group 2 total: wrong_answer, 10773 tokens, 15.36s
+32 stores group 2 customer_totals: wrong_answer, 1326 tokens, 7.37s
+32 stores group 2 average: wrong_answer, 9710 tokens, 17.12s
+32 stores group 4 average: wrong_answer, 12799 tokens, 8.06s
+32 stores group 4 customer_totals: wrong_answer, 12074 tokens, 7.74s
+32 stores group 1 average: wrong_answer, 12501 tokens, 23.39s
+32 stores group 3 total: wrong_answer, 10581 tokens, 14.89s
+16 stores group 28 customer_totals: wrong_answer, 12354 tokens, 49.21s
+16 stores group 26 customer_totals: wrong_answer, 10133 tokens, 56.08s
+32 stores group 5 total: wrong_answer, 11392 tokens, 14.95s
+32 stores group 3 average: wrong_answer, 12800 tokens, 25.76s
+32 stores group 4 total: wrong_answer, 10786 tokens, 23.48s
+32 stores group 6 total: wrong_answer, 11214 tokens, 18.01s
+32 stores group 5 customer_totals: wrong_answer, 13251 tokens, 18.46s
+32 stores group 6 customer_totals: wrong_answer, 1395 tokens, 7.92s
+32 stores group 6 average: wrong_answer, 12910 tokens, 18.21s
+16 stores group 25 customer_totals: wrong_answer, 13719 tokens, 78.84s
+32 stores group 8 customer_totals: wrong_answer, 12844 tokens, 7.98s
+16 stores group 29 customer_totals: wrong_answer, 11385 tokens, 60.32s
+32 stores group 5 average: correct, 12823 tokens, 27.37s
+32 stores group 8 total: wrong_answer, 11076 tokens, 16.93s
+32 stores group 7 total: wrong_answer, 10827 tokens, 23.68s
+32 stores group 9 customer_totals: wrong_answer, 12772 tokens, 7.48s
+32 stores group 8 average: wrong_answer, 9879 tokens, 19.9s
+32 stores group 7 average: wrong_answer, 13311 tokens, 26.48s
+32 stores group 10 customer_totals: wrong_answer, 12853 tokens, 10.05s
+32 stores group 9 average: wrong_answer, 10162 tokens, 22.63s
+32 stores group 10 total: wrong_answer, 11201 tokens, 16.41s
+32 stores group 11 customer_totals: wrong_answer, 12791 tokens, 7.41s
+32 stores group 11 average: wrong_answer, 12822 tokens, 8.17s
+32 stores group 11 total: correct, 11192 tokens, 17.64s
+32 stores group 12 customer_totals: wrong_answer, 1494 tokens, 10.25s
+16 stores group 30 customer_totals: wrong_answer, 12371 tokens, 74.22s
+32 stores group 13 customer_totals: wrong_answer, 1330 tokens, 8.61s
+32 stores group 10 average: wrong_answer, 12304 tokens, 25.93s
+32 stores group 9 total: wrong_answer, 11701 tokens, 33.89s
+32 stores group 12 total: wrong_answer, 10660 tokens, 17.81s
+32 stores group 13 total: wrong_answer, 10805 tokens, 18.93s
+32 stores group 14 customer_totals: wrong_answer, 12799 tokens, 7.49s
+32 stores group 12 average: wrong_answer, 11262 tokens, 22.42s
+32 stores group 13 average: wrong_answer, 9810 tokens, 17.34s
+32 stores group 15 customer_totals: wrong_answer, 1643 tokens, 12.05s
+32 stores group 14 total: correct, 12128 tokens, 15.65s
+32 stores group 7 customer_totals: wrong_answer, 14636 tokens, 55.34s
+32 stores group 16 customer_totals: wrong_answer, 12841 tokens, 7.99s
+32 stores group 15 total: wrong_answer, 11210 tokens, 17.54s
+32 stores group 16 total: correct, 11121 tokens, 17.53s
+32 stores group 17 customer_totals: wrong_answer, 12812 tokens, 8.86s
+32 stores group 18 customer_totals: wrong_answer, 1352 tokens, 6.64s
+32 stores group 14 average: wrong_answer, 11312 tokens, 22.26s
+32 stores group 19 customer_totals: wrong_answer, 1489 tokens, 9.99s
+32 stores group 18 average: wrong_answer, 11705 tokens, 13.33s
+32 stores group 15 average: correct, 12597 tokens, 26.01s
+32 stores group 17 average: wrong_answer, 12084 tokens, 17.97s
+32 stores group 16 average: wrong_answer, 13142 tokens, 27.5s
+32 stores group 20 customer_totals: wrong_answer, 1301 tokens, 6.1s
+32 stores group 19 average: wrong_answer, 11018 tokens, 16.29s
+32 stores group 18 total: correct, 11663 tokens, 24.24s
+32 stores group 20 total: wrong_answer, 12252 tokens, 16.03s
+32 stores group 21 total: correct, 12136 tokens, 14.2s
+32 stores group 20 average: wrong_answer, 10112 tokens, 19.31s
+32 stores group 22 customer_totals: wrong_answer, 12770 tokens, 8.33s
+32 stores group 23 customer_totals: wrong_answer, 1456 tokens, 9.14s
+32 stores group 21 average: wrong_answer, 12163 tokens, 15.99s
+32 stores group 21 customer_totals: wrong_answer, 13140 tokens, 15.35s
+32 stores group 24 customer_totals: wrong_answer, 12807 tokens, 7.84s
+32 stores group 25 total: wrong_answer, 12660 tokens, 8.19s
+32 stores group 22 average: wrong_answer, 12334 tokens, 20.22s
+32 stores group 23 average: wrong_answer, 10691 tokens, 18.61s
+32 stores group 23 total: correct, 11110 tokens, 20.95s
+32 stores group 24 total: wrong_answer, 11663 tokens, 15.23s
+32 stores group 25 customer_totals: wrong_answer, 11710 tokens, 6.74s
+32 stores group 24 average: wrong_answer, 10027 tokens, 15.88s
+32 stores group 22 total: wrong_answer, 11704 tokens, 28.37s
+32 stores group 26 customer_totals: wrong_answer, 12879 tokens, 9.13s
+32 stores group 26 average: wrong_answer, 10082 tokens, 15.66s
+32 stores group 27 total: correct, 12158 tokens, 15.91s
+32 stores group 28 customer_totals: wrong_answer, 1557 tokens, 9.09s
+32 stores group 27 customer_totals: wrong_answer, 1426 tokens, 9.32s
+32 stores group 29 customer_totals: wrong_answer, 12781 tokens, 7.21s
+32 stores group 25 average: correct, 12692 tokens, 28.72s
+32 stores group 26 total: correct, 12201 tokens, 26.37s
+32 stores group 30 customer_totals: wrong_answer, 12779 tokens, 7.37s
+32 stores group 17 total: wrong_answer, 13736 tokens, 71.23s
+32 stores group 28 total: wrong_answer, 11705 tokens, 19.83s
+32 stores group 29 total: wrong_answer, 11353 tokens, 20.08s
+32 stores group 30 total: wrong_answer, 10958 tokens, 16.45s
+32 stores group 27 average: wrong_answer, 11266 tokens, 28.31s
+32 stores group 30 average: wrong_answer, 10174 tokens, 19.92s
+32 stores group 29 average: wrong_answer, 11420 tokens, 26.7s
+32 stores group 19 total: wrong_answer, 13836 tokens, 80.9s
+32 stores group 28 average: wrong_answer, 11300 tokens, 34.8s
+4 stores, average: 9/30 correct, target accuracy 0.30, 2434 tokens, 528 critical output tokens
+4 stores, customer_totals: 18/30 correct, target accuracy 0.86, 3635 tokens, 1088 critical output tokens
+4 stores, total: 24/30 correct, target accuracy 0.80, 1912 tokens, 292 critical output tokens
+8 stores, average: 7/30 correct, target accuracy 0.23, 3619 tokens, 560 critical output tokens
+8 stores, customer_totals: 7/30 correct, target accuracy 0.63, 6214 tokens, 1471 critical output tokens
+8 stores, total: 24/30 correct, target accuracy 0.80, 3262 tokens, 364 critical output tokens
+16 stores, average: 7/30 correct, target accuracy 0.23, 6902 tokens, 726 critical output tokens
+16 stores, customer_totals: 0/30 correct, target accuracy 0.39, 10947 tokens, 2060 critical output tokens
+16 stores, total: 21/30 correct, target accuracy 0.70, 6110 tokens, 504 critical output tokens
+32 stores, average: 3/30 correct, target accuracy 0.10, 11574 tokens, 806 critical output tokens
+32 stores, customer_totals: 0/30 correct, target accuracy 0.00, 8279 tokens, 410 critical output tokens
+32 stores, total: 8/30 correct, target accuracy 0.27, 11565 tokens, 860 critical output tokens
+Saved 360 results to results/ledger_lead/gemma-3-12b-it_merge-gemma-3-27b-it/b16000/hierarchy.jsonl
+=== hierarchy_reconstruct, budget 16000, 360 problems
+4 stores group 1 total: correct, 1237 tokens, 4.71s
+4 stores group 4 total: correct, 1251 tokens, 4.84s
+4 stores group 2 total: correct, 1240 tokens, 4.68s
+4 stores group 6 total: correct, 1246 tokens, 5.22s
+4 stores group 3 total: correct, 1300 tokens, 4.79s
+4 stores group 5 total: correct, 1183 tokens, 4.42s
+4 stores group 1 average: wrong_answer, 1511 tokens, 8.74s
+4 stores group 3 average: correct, 1706 tokens, 12.08s
+4 stores group 7 total: correct, 1239 tokens, 5.6s
+4 stores group 8 total: correct, 1282 tokens, 5.09s
+4 stores group 2 average: wrong_answer, 1824 tokens, 11.77s
+4 stores group 4 average: wrong_answer, 1768 tokens, 12.47s
+4 stores group 5 average: wrong_answer, 1764 tokens, 12.74s
+4 stores group 3 customer_totals: wrong_answer, 2057 tokens, 14.49s
+4 stores group 1 customer_totals: wrong_answer, 2014 tokens, 14.59s
+4 stores group 9 total: correct, 1285 tokens, 4.5s
+4 stores group 2 customer_totals: wrong_answer, 1997 tokens, 15.48s
+4 stores group 4 customer_totals: correct, 2050 tokens, 16.78s
+4 stores group 5 customer_totals: wrong_answer, 1973 tokens, 16.56s
+4 stores group 6 average: correct, 1661 tokens, 13.81s
+4 stores group 7 average: correct, 1780 tokens, 12.79s
+4 stores group 10 total: correct, 1203 tokens, 5.72s
+4 stores group 8 average: wrong_answer, 1765 tokens, 10.73s
+4 stores group 6 customer_totals: correct, 2035 tokens, 15.33s
+4 stores group 7 customer_totals: wrong_answer, 1862 tokens, 14.44s
+4 stores group 11 total: correct, 1192 tokens, 5.54s
+4 stores group 9 average: correct, 1626 tokens, 10.99s
+4 stores group 12 total: correct, 1272 tokens, 5.03s
+4 stores group 13 total: correct, 1284 tokens, 4.93s
+4 stores group 14 total: correct, 1231 tokens, 4.46s
+4 stores group 11 average: correct, 1524 tokens, 9.2s
+4 stores group 10 average: correct, 1560 tokens, 10.67s
+4 stores group 8 customer_totals: correct, 2009 tokens, 14.91s
+4 stores group 13 average: wrong_answer, 1541 tokens, 9.05s
+4 stores group 15 total: correct, 1238 tokens, 6.39s
+4 stores group 16 total: correct, 1280 tokens, 4.11s
+4 stores group 9 customer_totals: wrong_answer, 2101 tokens, 16.61s
+4 stores group 10 customer_totals: wrong_answer, 2016 tokens, 15.78s
+4 stores group 17 total: correct, 1282 tokens, 5.31s
+4 stores group 14 average: correct, 1648 tokens, 10.9s
+4 stores group 12 average: correct, 1805 tokens, 15.11s
+4 stores group 18 total: correct, 1239 tokens, 5.05s
+4 stores group 19 total: correct, 1275 tokens, 4.49s
+4 stores group 11 customer_totals: wrong_answer, 2118 tokens, 20.02s
+4 stores group 12 customer_totals: wrong_answer, 2032 tokens, 18.3s
+4 stores group 14 customer_totals: correct, 1830 tokens, 16.24s
+4 stores group 15 average: wrong_answer, 1770 tokens, 14.81s
+4 stores group 18 average: wrong_answer, 1443 tokens, 9.59s
+4 stores group 16 customer_totals: correct, 1948 tokens, 14.01s
+4 stores group 17 average: correct, 1609 tokens, 10.89s
+4 stores group 20 total: correct, 1288 tokens, 5.68s
+4 stores group 16 average: wrong_answer, 1723 tokens, 14.94s
+4 stores group 13 customer_totals: wrong_answer, 2142 tokens, 20.23s
+4 stores group 19 average: correct, 1502 tokens, 9.78s
+4 stores group 17 customer_totals: wrong_answer, 1898 tokens, 13.47s
+4 stores group 21 total: correct, 1289 tokens, 6.23s
+4 stores group 15 customer_totals: wrong_answer, 2083 tokens, 19.62s
+4 stores group 22 total: correct, 1295 tokens, 5.66s
+4 stores group 23 total: correct, 1282 tokens, 5.17s
+4 stores group 24 total: correct, 1193 tokens, 5.27s
+4 stores group 18 customer_totals: correct, 2048 tokens, 16.54s
+4 stores group 21 average: wrong_answer, 1465 tokens, 10.3s
+4 stores group 20 average: correct, 1838 tokens, 11.78s
+4 stores group 22 average: wrong_answer, 1548 tokens, 8.93s
+4 stores group 25 total: correct, 1250 tokens, 4.64s
+4 stores group 19 customer_totals: correct, 2084 tokens, 15.46s
+4 stores group 23 average: correct, 1583 tokens, 10.22s
+4 stores group 26 total: correct, 1196 tokens, 5.11s
+4 stores group 27 total: correct, 1231 tokens, 4.29s
+4 stores group 24 average: wrong_answer, 1499 tokens, 9.94s
+4 stores group 25 average: correct, 1577 tokens, 8.9s
+4 stores group 20 customer_totals: correct, 2112 tokens, 18.1s
+4 stores group 24 customer_totals: wrong_answer, 1844 tokens, 10.76s
+4 stores group 28 total: correct, 1238 tokens, 5.21s
+4 stores group 21 customer_totals: correct, 2170 tokens, 17.92s
+4 stores group 25 customer_totals: correct, 1903 tokens, 11.1s
+4 stores group 29 total: correct, 1230 tokens, 4.37s
+4 stores group 27 average: correct, 1521 tokens, 8.79s
+4 stores group 23 customer_totals: correct, 2063 tokens, 16.77s
+4 stores group 22 customer_totals: wrong_answer, 2150 tokens, 18.18s
+4 stores group 27 customer_totals: correct, 1805 tokens, 9.75s
+4 stores group 26 average: wrong_answer, 1604 tokens, 11.27s
+4 stores group 30 total: correct, 1293 tokens, 5.22s
+4 stores group 28 average: correct, 1525 tokens, 9.98s
+4 stores group 29 average: correct, 1606 tokens, 8.45s
+4 stores group 26 customer_totals: wrong_answer, 2036 tokens, 15.95s
+8 stores group 1 total: correct, 2303 tokens, 6.4s
+4 stores group 28 customer_totals: correct, 1963 tokens, 12.82s
+8 stores group 2 total: correct, 2290 tokens, 6.18s
+4 stores group 30 average: correct, 1547 tokens, 10.2s
+8 stores group 3 total: correct, 2371 tokens, 7.15s
+4 stores group 29 customer_totals: correct, 2003 tokens, 14.41s
+8 stores group 4 total: correct, 2305 tokens, 6.97s
+4 stores group 30 customer_totals: correct, 1992 tokens, 13.92s
+8 stores group 3 average: correct, 2537 tokens, 8.95s
+8 stores group 5 total: correct, 2372 tokens, 6.96s
+8 stores group 1 average: wrong_answer, 3098 tokens, 13.88s
+8 stores group 6 total: wrong_answer, 2184 tokens, 6.96s
+8 stores group 4 average: correct, 3014 tokens, 13.7s
+8 stores group 2 average: wrong_answer, 3076 tokens, 17.06s
+8 stores group 7 total: correct, 2335 tokens, 5.82s
+8 stores group 3 customer_totals: wrong_answer, 3409 tokens, 15.36s
+8 stores group 2 customer_totals: correct, 3501 tokens, 17.82s
+8 stores group 8 total: correct, 2219 tokens, 6.71s
+8 stores group 1 customer_totals: wrong_answer, 3693 tokens, 21.25s
+8 stores group 5 average: wrong_answer, 2915 tokens, 13.57s
+8 stores group 7 average: correct, 2986 tokens, 9.97s
+8 stores group 6 average: correct, 3032 tokens, 12.38s
+8 stores group 4 customer_totals: wrong_answer, 3605 tokens, 18.91s
+8 stores group 5 customer_totals: correct, 3545 tokens, 17.1s
+8 stores group 9 total: correct, 2429 tokens, 6.87s
+8 stores group 6 customer_totals: wrong_answer, 3559 tokens, 18.33s
+8 stores group 10 total: correct, 2329 tokens, 9.41s
+8 stores group 7 customer_totals: wrong_answer, 3571 tokens, 19.33s
+8 stores group 11 total: wrong_answer, 2217 tokens, 8.82s
+8 stores group 12 total: correct, 2378 tokens, 6.72s
+8 stores group 8 average: correct, 3109 tokens, 16.79s
+8 stores group 10 average: correct, 2711 tokens, 10.85s
+8 stores group 13 total: correct, 2372 tokens, 6.42s
+8 stores group 9 average: correct, 3063 tokens, 15.31s
+8 stores group 12 average: correct, 2940 tokens, 13.1s
+8 stores group 11 average: wrong_answer, 3200 tokens, 15.77s
+8 stores group 8 customer_totals: correct, 3709 tokens, 23.08s
+8 stores group 15 total: correct, 2355 tokens, 6.36s
+8 stores group 14 total: correct, 2369 tokens, 6.83s
+8 stores group 9 customer_totals: wrong_answer, 3579 tokens, 19.85s
+8 stores group 11 customer_totals: wrong_answer, 3559 tokens, 19.04s
+8 stores group 14 average: correct, 2921 tokens, 12.06s
+8 stores group 16 total: correct, 2360 tokens, 8.22s
+8 stores group 17 total: correct, 2415 tokens, 6.27s
+8 stores group 15 average: wrong_answer, 2656 tokens, 12.74s
+8 stores group 10 customer_totals: wrong_answer, 3862 tokens, 25.31s
+8 stores group 12 customer_totals: wrong_answer, 3507 tokens, 21.29s
+8 stores group 13 average: correct, 3486 tokens, 17.57s
+8 stores group 18 total: correct, 2429 tokens, 6.41s
+8 stores group 16 average: wrong_answer, 2903 tokens, 11.19s
+8 stores group 19 total: correct, 2289 tokens, 5.88s
+8 stores group 14 customer_totals: wrong_answer, 3504 tokens, 18.49s
+8 stores group 15 customer_totals: wrong_answer, 3515 tokens, 17.46s
+8 stores group 13 customer_totals: wrong_answer, 3508 tokens, 21.04s
+8 stores group 17 average: wrong_answer, 3220 tokens, 15.21s
+8 stores group 20 total: correct, 2252 tokens, 6.32s
+8 stores group 21 total: correct, 2337 tokens, 6.71s
+8 stores group 18 average: correct, 2962 tokens, 12.03s
+8 stores group 16 customer_totals: wrong_answer, 3527 tokens, 19.16s
+8 stores group 22 total: correct, 2348 tokens, 6.91s
+8 stores group 17 customer_totals: correct, 3539 tokens, 20.19s
+8 stores group 23 total: correct, 2355 tokens, 5.8s
+8 stores group 21 average: correct, 2702 tokens, 10.42s
+8 stores group 19 customer_totals: wrong_answer, 3399 tokens, 14.69s
+8 stores group 24 total: correct, 2345 tokens, 5.81s
+8 stores group 22 average: correct, 2638 tokens, 11.03s
+8 stores group 20 average: wrong_answer, 3037 tokens, 14.83s
+8 stores group 19 average: correct, 3578 tokens, 18.96s
+8 stores group 25 total: correct, 2368 tokens, 6.09s
+8 stores group 23 average: wrong_answer, 3079 tokens, 12.84s
+8 stores group 21 customer_totals: wrong_answer, 3535 tokens, 17.24s
+8 stores group 20 customer_totals: wrong_answer, 3462 tokens, 18.25s
+8 stores group 26 total: correct, 2348 tokens, 6.42s
+8 stores group 27 total: wrong_answer, 2300 tokens, 6.64s
+8 stores group 18 customer_totals: wrong_answer, 3915 tokens, 27.03s
+8 stores group 26 average: correct, 2672 tokens, 10.86s
+8 stores group 24 average: correct, 2926 tokens, 16.53s
+8 stores group 28 total: correct, 2348 tokens, 7.32s
+8 stores group 24 customer_totals: wrong_answer, 3575 tokens, 17.43s
+8 stores group 29 total: correct, 2250 tokens, 5.97s
+8 stores group 25 average: correct, 3000 tokens, 16.47s
+8 stores group 22 customer_totals: wrong_answer, 3699 tokens, 23.97s
+8 stores group 27 average: correct, 2765 tokens, 10.71s
+8 stores group 23 customer_totals: wrong_answer, 3789 tokens, 21.76s
+8 stores group 25 customer_totals: wrong_answer, 3424 tokens, 16.86s
+8 stores group 28 average: wrong_answer, 3108 tokens, 12.38s
+8 stores group 30 total: correct, 2285 tokens, 5.32s
+8 stores group 29 average: wrong_answer, 2963 tokens, 12.08s
+8 stores group 26 customer_totals: wrong_answer, 3583 tokens, 20.13s
+8 stores group 28 customer_totals: correct, 3441 tokens, 16.14s
+8 stores group 29 customer_totals: wrong_answer, 3397 tokens, 16.61s
+8 stores group 27 customer_totals: wrong_answer, 3794 tokens, 23.65s
+8 stores group 30 average: correct, 2611 tokens, 10.77s
+16 stores group 1 total: correct, 4554 tokens, 9.61s
+16 stores group 2 total: correct, 4372 tokens, 7.61s
+16 stores group 1 average: correct, 5387 tokens, 13.69s
+8 stores group 30 customer_totals: wrong_answer, 3443 tokens, 16.34s
+16 stores group 3 total: correct, 4588 tokens, 9.76s
+16 stores group 2 average: wrong_answer, 5819 tokens, 14.31s
+16 stores group 4 total: correct, 4594 tokens, 9.78s
+16 stores group 3 average: wrong_answer, 5393 tokens, 14.6s
+16 stores group 5 total: correct, 4528 tokens, 8.77s
+16 stores group 4 average: wrong_answer, 5240 tokens, 13.27s
+16 stores group 6 total: correct, 4528 tokens, 10.02s
+16 stores group 5 average: correct, 5268 tokens, 13.56s
+16 stores group 7 total: correct, 4390 tokens, 8.12s
+16 stores group 6 average: wrong_answer, 5338 tokens, 15.35s
+16 stores group 7 average: wrong_answer, 5309 tokens, 12.86s
+16 stores group 1 customer_totals: wrong_answer, 6917 tokens, 34.39s
+16 stores group 8 total: correct, 4517 tokens, 11.89s
+16 stores group 6 customer_totals: wrong_answer, 6370 tokens, 19.89s
+16 stores group 10 total: correct, 4357 tokens, 7.42s
+16 stores group 8 average: wrong_answer, 5704 tokens, 15.38s
+16 stores group 2 customer_totals: wrong_answer, 6961 tokens, 36.76s
+16 stores group 9 total: wrong_answer, 4461 tokens, 11.86s
+16 stores group 3 customer_totals: wrong_answer, 7028 tokens, 36.37s
+16 stores group 9 average: wrong_answer, 5418 tokens, 16.16s
+16 stores group 11 total: wrong_answer, 4582 tokens, 8.65s
+16 stores group 5 customer_totals: wrong_answer, 6927 tokens, 33.53s
+16 stores group 10 average: correct, 4959 tokens, 14.99s
+16 stores group 4 customer_totals: wrong_answer, 7282 tokens, 41.9s
+16 stores group 8 customer_totals: wrong_answer, 6573 tokens, 29.73s
+16 stores group 12 total: correct, 4640 tokens, 9.93s
+16 stores group 13 total: correct, 4387 tokens, 11.88s
+16 stores group 12 average: wrong_answer, 5583 tokens, 15.47s
+16 stores group 11 average: wrong_answer, 5998 tokens, 18.85s
+16 stores group 9 customer_totals: wrong_answer, 6971 tokens, 35.89s
+16 stores group 14 total: correct, 4538 tokens, 12.88s
+16 stores group 13 average: correct, 5945 tokens, 15.7s
+16 stores group 7 customer_totals: wrong_answer, 7340 tokens, 46.31s
+16 stores group 15 total: correct, 4566 tokens, 10.93s
+16 stores group 14 average: wrong_answer, 5459 tokens, 19.95s
+16 stores group 13 customer_totals: wrong_answer, 6224 tokens, 21.76s
+16 stores group 14 customer_totals: wrong_answer, 6029 tokens, 18.59s
+16 stores group 15 average: wrong_answer, 5395 tokens, 15.27s
+16 stores group 16 total: correct, 4559 tokens, 12.18s
+16 stores group 11 customer_totals: wrong_answer, 6830 tokens, 31.59s
+16 stores group 17 total: correct, 4384 tokens, 6.35s
+16 stores group 10 customer_totals: wrong_answer, 7094 tokens, 44.62s
+16 stores group 17 average: correct, 4799 tokens, 12.87s
+16 stores group 18 total: correct, 4459 tokens, 11.04s
+16 stores group 12 customer_totals: wrong_answer, 7431 tokens, 42.22s
+16 stores group 18 average: wrong_answer, 5258 tokens, 13.04s
+16 stores group 19 total: correct, 4633 tokens, 10.48s
+16 stores group 16 average: wrong_answer, 5928 tokens, 27.37s
+16 stores group 15 customer_totals: wrong_answer, 6519 tokens, 30.29s
+16 stores group 20 total: correct, 4434 tokens, 10.3s
+16 stores group 21 total: correct, 4390 tokens, 7.08s
+16 stores group 16 customer_totals: wrong_answer, 6792 tokens, 29.22s
+16 stores group 20 average: wrong_answer, 5604 tokens, 16.84s
+16 stores group 19 average: correct, 5938 tokens, 22.43s
+16 stores group 17 customer_totals: wrong_answer, 6720 tokens, 31.35s
+16 stores group 21 average: wrong_answer, 5544 tokens, 15.05s
+16 stores group 22 total: correct, 4595 tokens, 9.82s
+16 stores group 23 total: correct, 4560 tokens, 8.39s
+16 stores group 21 customer_totals: wrong_answer, 6256 tokens, 17.94s
+16 stores group 22 average: wrong_answer, 5054 tokens, 15.77s
+16 stores group 24 total: correct, 4650 tokens, 11.25s
+16 stores group 23 average: correct, 5708 tokens, 16.7s
+16 stores group 18 customer_totals: wrong_answer, 7371 tokens, 37.16s
+16 stores group 24 average: correct, 5646 tokens, 12.15s
+16 stores group 25 total: wrong_answer, 4564 tokens, 11.21s
+16 stores group 26 total: correct, 4557 tokens, 11.4s
+16 stores group 19 customer_totals: wrong_answer, 7484 tokens, 41.45s
+16 stores group 25 average: correct, 5792 tokens, 16.1s
+16 stores group 26 average: wrong_answer, 5381 tokens, 13.84s
+16 stores group 22 customer_totals: wrong_answer, 6537 tokens, 28.49s
+16 stores group 28 total: correct, 4412 tokens, 8.09s
+16 stores group 27 total: correct, 4578 tokens, 11.38s
+16 stores group 27 average: correct, 4804 tokens, 11.91s
+16 stores group 23 customer_totals: wrong_answer, 6619 tokens, 29.43s
+16 stores group 28 average: correct, 5679 tokens, 14.28s
+16 stores group 25 customer_totals: wrong_answer, 6773 tokens, 26.24s
+16 stores group 29 total: correct, 4585 tokens, 10.12s
+16 stores group 26 customer_totals: wrong_answer, 6497 tokens, 24.0s
+16 stores group 30 total: correct, 4274 tokens, 6.4s
+16 stores group 24 customer_totals: wrong_answer, 7241 tokens, 39.6s
+16 stores group 29 average: wrong_answer, 5797 tokens, 19.61s
+16 stores group 30 average: wrong_answer, 5544 tokens, 14.77s
+16 stores group 27 customer_totals: wrong_answer, 6891 tokens, 34.31s
+16 stores group 28 customer_totals: wrong_answer, 6764 tokens, 29.9s
+32 stores group 1 total: correct, 8571 tokens, 12.22s
+16 stores group 29 customer_totals: wrong_answer, 6466 tokens, 25.17s
+16 stores group 30 customer_totals: wrong_answer, 6335 tokens, 23.3s
+32 stores group 2 total: wrong_answer, 8950 tokens, 15.23s
+32 stores group 2 average: correct, 9641 tokens, 15.03s
+32 stores group 1 average: correct, 11588 tokens, 31.43s
+32 stores group 3 average: wrong_answer, 10130 tokens, 17.28s
+32 stores group 3 total: wrong_answer, 8923 tokens, 18.27s
+32 stores group 1 customer_totals: wrong_answer, 12031 tokens, 31.4s
+32 stores group 4 total: correct, 8484 tokens, 12.79s
+32 stores group 6 total: correct, 8458 tokens, 12.73s
+32 stores group 5 total: wrong_answer, 8713 tokens, 14.69s
+32 stores group 7 total: wrong_answer, 8517 tokens, 12.77s
+16 stores group 20 customer_totals: wrong_answer, 11432 tokens, 121.39s
+32 stores group 4 average: correct, 11339 tokens, 37.86s
+32 stores group 7 average: wrong_answer, 10605 tokens, 17.74s
+32 stores group 9 total: correct, 8488 tokens, 10.86s
+32 stores group 5 average: correct, 10984 tokens, 36.04s
+32 stores group 6 average: wrong_answer, 11148 tokens, 24.27s
+32 stores group 3 customer_totals: wrong_answer, 12557 tokens, 47.15s
+32 stores group 8 total: correct, 8805 tokens, 16.7s
+32 stores group 2 customer_totals: wrong_answer, 13351 tokens, 60.84s
+32 stores group 8 average: wrong_answer, 10859 tokens, 26.38s
+32 stores group 4 customer_totals: wrong_answer, 13515 tokens, 56.2s
+32 stores group 10 total: wrong_answer, 8627 tokens, 12.8s
+32 stores group 10 customer_totals: wrong_answer, 11404 tokens, 14.78s
+32 stores group 11 total: correct, 8717 tokens, 12.95s
+32 stores group 5 customer_totals: wrong_answer, 13830 tokens, 71.05s
+32 stores group 7 customer_totals: wrong_answer, 13122 tokens, 49.39s
+32 stores group 12 total: correct, 8690 tokens, 12.65s
+32 stores group 13 total: wrong_answer, 8917 tokens, 13.1s
+32 stores group 11 average: wrong_answer, 10844 tokens, 25.14s
+32 stores group 10 average: wrong_answer, 10797 tokens, 29.75s
+32 stores group 12 average: wrong_answer, 10806 tokens, 25.66s
+32 stores group 9 average: correct, 11784 tokens, 50.68s
+32 stores group 13 average: wrong_answer, 9895 tokens, 17.65s
+32 stores group 14 total: wrong_answer, 8525 tokens, 12.92s
+32 stores group 8 customer_totals: wrong_answer, 13690 tokens, 73.78s
+32 stores group 12 customer_totals: wrong_answer, 12084 tokens, 37.64s
+32 stores group 6 customer_totals: wrong_answer, 14644 tokens, 85.33s
+32 stores group 15 total: correct, 8560 tokens, 11.58s
+32 stores group 9 customer_totals: wrong_answer, 13470 tokens, 59.81s
+32 stores group 15 customer_totals: wrong_answer, 11035 tokens, 13.71s
+32 stores group 14 average: wrong_answer, 10459 tokens, 27.87s
+32 stores group 16 total: correct, 8716 tokens, 13.04s
+32 stores group 14 customer_totals: wrong_answer, 12041 tokens, 27.69s
+32 stores group 15 average: wrong_answer, 9816 tokens, 23.76s
+32 stores group 17 total: wrong_answer, 8542 tokens, 13.46s
+32 stores group 18 total: correct, 8641 tokens, 12.91s
+32 stores group 16 average: correct, 11169 tokens, 32.59s
+32 stores group 11 customer_totals: wrong_answer, 13949 tokens, 78.24s
+32 stores group 17 average: correct, 10410 tokens, 28.89s
+32 stores group 19 total: correct, 8603 tokens, 12.39s
+32 stores group 13 customer_totals: wrong_answer, 13857 tokens, 68.07s
+32 stores group 20 total: correct, 8735 tokens, 15.41s
+32 stores group 19 average: wrong_answer, 10412 tokens, 17.78s
+32 stores group 18 average: correct, 10467 tokens, 28.51s
+32 stores group 21 total: wrong_answer, 8655 tokens, 11.97s
+32 stores group 20 average: wrong_answer, 10949 tokens, 25.81s
+32 stores group 16 customer_totals: wrong_answer, 12825 tokens, 52.55s
+32 stores group 17 customer_totals: wrong_answer, 12809 tokens, 49.4s
+32 stores group 22 total: wrong_answer, 8782 tokens, 12.55s
+32 stores group 19 customer_totals: wrong_answer, 12680 tokens, 42.73s
+32 stores group 21 average: correct, 10788 tokens, 28.96s
+32 stores group 23 total: wrong_answer, 8638 tokens, 15.83s
+32 stores group 24 total: correct, 8694 tokens, 11.23s
+32 stores group 20 customer_totals: wrong_answer, 13184 tokens, 57.59s
+32 stores group 18 customer_totals: wrong_answer, 13708 tokens, 64.06s
+32 stores group 23 average: wrong_answer, 11528 tokens, 24.05s
+32 stores group 22 average: correct, 11068 tokens, 31.74s
+32 stores group 25 total: correct, 8792 tokens, 10.5s
+32 stores group 26 total: correct, 8378 tokens, 10.07s
+32 stores group 24 average: correct, 11360 tokens, 24.4s
+32 stores group 25 average: correct, 11173 tokens, 23.12s
+32 stores group 26 average: wrong_answer, 9882 tokens, 16.34s
+32 stores group 21 customer_totals: wrong_answer, 13544 tokens, 55.52s
+32 stores group 23 customer_totals: wrong_answer, 12731 tokens, 40.67s
+32 stores group 27 total: correct, 8722 tokens, 12.73s
+32 stores group 28 total: correct, 8738 tokens, 12.2s
+32 stores group 27 average: correct, 10246 tokens, 14.85s
+32 stores group 29 total: correct, 8489 tokens, 11.16s
+32 stores group 25 customer_totals: wrong_answer, 13030 tokens, 47.16s
+32 stores group 22 customer_totals: wrong_answer, 14277 tokens, 70.96s
+32 stores group 24 customer_totals: wrong_answer, 13581 tokens, 55.03s
+32 stores group 30 total: correct, 8564 tokens, 11.95s
+32 stores group 30 average: wrong_answer, 10023 tokens, 17.75s
+32 stores group 28 average: wrong_answer, 10085 tokens, 23.39s
+32 stores group 29 average: wrong_answer, 10792 tokens, 23.75s
+32 stores group 27 customer_totals: format_error, 12412 tokens, 39.33s
+32 stores group 26 customer_totals: wrong_answer, 13348 tokens, 57.29s
+32 stores group 28 customer_totals: wrong_answer, 12566 tokens, 43.49s
+32 stores group 29 customer_totals: wrong_answer, 13525 tokens, 64.1s
+32 stores group 30 customer_totals: wrong_answer, 13118 tokens, 62.65s
+4 stores, average: 17/30 correct, target accuracy 0.57, 1628 tokens, 430 critical output tokens
+4 stores, customer_totals: 15/30 correct, target accuracy 0.86, 2011 tokens, 603 critical output tokens
+4 stores, total: 30/30 correct, target accuracy 1.00, 1251 tokens, 184 critical output tokens
+8 stores, average: 19/30 correct, target accuracy 0.63, 2964 tokens, 594 critical output tokens
+8 stores, customer_totals: 5/30 correct, target accuracy 0.77, 3572 tokens, 871 critical output tokens
+8 stores, total: 27/30 correct, target accuracy 0.90, 2329 tokens, 260 critical output tokens
+16 stores, average: 11/30 correct, target accuracy 0.37, 5490 tokens, 695 critical output tokens
+16 stores, customer_totals: 0/30 correct, target accuracy 0.39, 6956 tokens, 1646 critical output tokens
+16 stores, total: 27/30 correct, target accuracy 0.90, 4508 tokens, 410 critical output tokens
+32 stores, average: 13/30 correct, target accuracy 0.43, 10702 tokens, 1166 critical output tokens
+32 stores, customer_totals: 0/30 correct, target accuracy 0.07, 13064 tokens, 2499 critical output tokens
+32 stores, total: 19/30 correct, target accuracy 0.63, 8654 tokens, 559 critical output tokens
+Saved 360 results to results/ledger_lead/gemma-3-12b-it_merge-gemma-3-27b-it/b16000/hierarchy_reconstruct.jsonl
+### Sat Nov 28 15:53:54 EST 2026 27B schedule planner and merger on the dependence set
+=== hierarchy_schedule, budget 16000, 540 problems
+8 stores depth 1 group 1 total: wrong_answer, 4030 tokens, 12.92s
+8 stores depth 1 group 1 customer_totals: wrong_answer, 4150 tokens, 14.85s
+8 stores depth 2 group 2 total: wrong_answer, 4026 tokens, 15.16s
+8 stores depth 2 group 2 customer_totals: wrong_answer, 4220 tokens, 15.19s
+8 stores depth 2 group 1 total: wrong_answer, 4244 tokens, 15.17s
+8 stores depth 1 group 2 total: wrong_answer, 4196 tokens, 16.52s
+8 stores depth 4 group 1 total: wrong_answer, 4165 tokens, 20.75s
+8 stores depth 4 group 2 total: wrong_answer, 4391 tokens, 20.62s
+8 stores depth 0 group 1 total: wrong_answer, 4050 tokens, 26.08s
+8 stores depth 1 group 2 customer_totals: wrong_answer, 4830 tokens, 26.29s
+8 stores depth 4 group 2 customer_totals: wrong_answer, 4761 tokens, 26.19s
+8 stores depth 0 group 2 total: correct, 4236 tokens, 28.18s
+8 stores depth 1 group 3 total: wrong_answer, 4127 tokens, 13.67s
+8 stores depth 2 group 3 total: correct, 4726 tokens, 16.54s
+8 stores depth 2 group 1 customer_totals: wrong_answer, 6005 tokens, 34.93s
+8 stores depth 0 group 3 total: correct, 5016 tokens, 27.1s
+8 stores depth 1 group 4 total: wrong_answer, 4118 tokens, 13.8s
+8 stores depth 1 group 4 customer_totals: wrong_answer, 4309 tokens, 13.96s
+8 stores depth 2 group 4 total: wrong_answer, 4038 tokens, 14.25s
+8 stores depth 4 group 3 customer_totals: wrong_answer, 5074 tokens, 22.94s
+8 stores depth 0 group 3 customer_totals: wrong_answer, 5933 tokens, 36.61s
+8 stores depth 0 group 4 total: wrong_answer, 4072 tokens, 24.85s
+8 stores depth 1 group 3 customer_totals: wrong_answer, 6976 tokens, 37.58s
+8 stores depth 4 group 3 total: wrong_answer, 5519 tokens, 32.69s
+8 stores depth 4 group 1 customer_totals: wrong_answer, 5859 tokens, 53.76s
+8 stores depth 4 group 4 total: correct, 4382 tokens, 20.62s
+8 stores depth 1 group 5 total: wrong_answer, 4200 tokens, 14.2s
+8 stores depth 1 group 5 customer_totals: wrong_answer, 4385 tokens, 14.55s
+8 stores depth 2 group 3 customer_totals: wrong_answer, 5980 tokens, 43.95s
+8 stores depth 2 group 5 total: wrong_answer, 4121 tokens, 12.48s
+8 stores depth 2 group 5 customer_totals: wrong_answer, 4362 tokens, 15.79s
+8 stores depth 0 group 2 customer_totals: wrong_answer, 5784 tokens, 66.81s
+8 stores depth 0 group 5 total: correct, 5010 tokens, 28.08s
+8 stores depth 1 group 6 total: wrong_answer, 4268 tokens, 12.18s
+8 stores depth 4 group 5 total: wrong_answer, 4190 tokens, 18.06s
+8 stores depth 0 group 4 customer_totals: wrong_answer, 6189 tokens, 50.35s
+8 stores depth 2 group 4 customer_totals: wrong_answer, 6049 tokens, 44.62s
+8 stores depth 2 group 6 customer_totals: wrong_answer, 4678 tokens, 15.18s
+8 stores depth 2 group 6 total: wrong_answer, 4857 tokens, 23.07s
+8 stores depth 0 group 6 total: correct, 5495 tokens, 29.58s
+8 stores depth 4 group 4 customer_totals: wrong_answer, 6614 tokens, 44.22s
+8 stores depth 1 group 7 total: wrong_answer, 4111 tokens, 14.28s
+8 stores depth 4 group 6 customer_totals: wrong_answer, 4317 tokens, 22.0s
+8 stores depth 1 group 6 customer_totals: wrong_answer, 6525 tokens, 30.89s
+8 stores depth 2 group 7 total: correct, 4004 tokens, 14.45s
+8 stores depth 4 group 6 total: wrong_answer, 4673 tokens, 25.58s
+8 stores depth 4 group 5 customer_totals: wrong_answer, 5292 tokens, 39.34s
+8 stores depth 0 group 7 total: correct, 4531 tokens, 26.77s
+8 stores depth 1 group 7 customer_totals: wrong_answer, 4641 tokens, 22.6s
+8 stores depth 0 group 5 customer_totals: wrong_answer, 6375 tokens, 58.12s
+8 stores depth 0 group 6 customer_totals: wrong_answer, 5672 tokens, 44.85s
+8 stores depth 4 group 7 total: correct, 4017 tokens, 19.46s
+8 stores depth 1 group 8 total: wrong_answer, 4168 tokens, 14.34s
+8 stores depth 2 group 8 total: correct, 4144 tokens, 13.81s
+8 stores depth 4 group 7 customer_totals: wrong_answer, 4624 tokens, 22.55s
+8 stores depth 0 group 8 total: correct, 4012 tokens, 23.95s
+8 stores depth 2 group 8 customer_totals: wrong_answer, 4422 tokens, 19.71s
+8 stores depth 1 group 9 total: correct, 4257 tokens, 12.52s
+8 stores depth 2 group 7 customer_totals: wrong_answer, 5943 tokens, 35.7s
+8 stores depth 1 group 9 customer_totals: wrong_answer, 4367 tokens, 11.26s
+8 stores depth 1 group 8 customer_totals: wrong_answer, 5947 tokens, 28.54s
+8 stores depth 4 group 8 total: wrong_answer, 4743 tokens, 26.98s
+8 stores depth 2 group 9 total: wrong_answer, 4213 tokens, 17.05s
+8 stores depth 0 group 10 total: correct, 3693 tokens, 9.69s
+8 stores depth 0 group 7 customer_totals: wrong_answer, 5948 tokens, 53.9s
+8 stores depth 4 group 9 total: wrong_answer, 4160 tokens, 17.9s
+8 stores depth 1 group 10 total: wrong_answer, 3976 tokens, 12.79s
+8 stores depth 1 group 10 customer_totals: wrong_answer, 4572 tokens, 13.93s
+8 stores depth 4 group 9 customer_totals: wrong_answer, 4234 tokens, 20.65s
+8 stores depth 4 group 8 customer_totals: wrong_answer, 5091 tokens, 35.47s
+8 stores depth 2 group 10 total: wrong_answer, 4075 tokens, 13.41s
+8 stores depth 0 group 9 total: wrong_answer, 5445 tokens, 32.27s
+8 stores depth 0 group 8 customer_totals: wrong_answer, 5926 tokens, 51.44s
+8 stores depth 4 group 10 total: wrong_answer, 4530 tokens, 19.01s
+8 stores depth 1 group 11 total: wrong_answer, 4033 tokens, 12.58s
+8 stores depth 0 group 9 customer_totals: wrong_answer, 5115 tokens, 42.64s
+8 stores depth 4 group 10 customer_totals: wrong_answer, 4308 tokens, 21.7s
+8 stores depth 2 group 11 total: correct, 4275 tokens, 15.44s
+8 stores depth 2 group 9 customer_totals: wrong_answer, 5492 tokens, 39.41s
+8 stores depth 4 group 11 total: wrong_answer, 4095 tokens, 16.27s
+8 stores depth 0 group 11 total: wrong_answer, 4212 tokens, 25.08s
+8 stores depth 1 group 12 total: wrong_answer, 4007 tokens, 11.27s
+8 stores depth 2 group 12 total: wrong_answer, 4207 tokens, 15.28s
+8 stores depth 0 group 10 customer_totals: wrong_answer, 5764 tokens, 46.2s
+8 stores depth 1 group 12 customer_totals: wrong_answer, 4560 tokens, 16.87s
+8 stores depth 4 group 12 total: wrong_answer, 3991 tokens, 16.64s
+8 stores depth 2 group 11 customer_totals: wrong_answer, 5845 tokens, 30.64s
+8 stores depth 2 group 12 customer_totals: wrong_answer, 4714 tokens, 17.68s
+8 stores depth 0 group 11 customer_totals: wrong_answer, 5529 tokens, 38.36s
+8 stores depth 1 group 11 customer_totals: wrong_answer, 6851 tokens, 34.86s
+8 stores depth 0 group 12 total: correct, 4534 tokens, 26.56s
+8 stores depth 2 group 10 customer_totals: wrong_answer, 7369 tokens, 48.0s
+8 stores depth 0 group 13 total: wrong_answer, 4005 tokens, 22.7s
+8 stores depth 1 group 13 total: correct, 3980 tokens, 12.64s
+8 stores depth 4 group 11 customer_totals: wrong_answer, 6406 tokens, 40.27s
+8 stores depth 1 group 14 total: wrong_answer, 4016 tokens, 11.4s
+8 stores depth 4 group 12 customer_totals: wrong_answer, 4859 tokens, 27.81s
+8 stores depth 2 group 13 customer_totals: wrong_answer, 4513 tokens, 13.93s
+8 stores depth 1 group 13 customer_totals: wrong_answer, 5101 tokens, 20.3s
+8 stores depth 2 group 13 total: wrong_answer, 5114 tokens, 24.19s
+8 stores depth 1 group 14 customer_totals: wrong_answer, 4452 tokens, 16.56s
+8 stores depth 4 group 13 customer_totals: wrong_answer, 4509 tokens, 22.68s
+8 stores depth 2 group 14 total: wrong_answer, 4174 tokens, 13.7s
+8 stores depth 4 group 13 total: wrong_answer, 4464 tokens, 24.19s
+8 stores depth 0 group 14 total: correct, 4004 tokens, 23.95s
+8 stores depth 1 group 15 total: wrong_answer, 4192 tokens, 12.46s
+8 stores depth 4 group 14 total: correct, 4311 tokens, 23.38s
+8 stores depth 0 group 12 customer_totals: wrong_answer, 6568 tokens, 56.77s
+8 stores depth 2 group 15 total: wrong_answer, 4014 tokens, 13.19s
+8 stores depth 0 group 15 total: correct, 3996 tokens, 24.78s
+8 stores depth 0 group 1 customer_totals: wrong_answer, 13525 tokens, 201.89s
+8 stores depth 2 group 14 customer_totals: wrong_answer, 5396 tokens, 30.93s
+8 stores depth 4 group 15 total: correct, 4031 tokens, 18.37s
+8 stores depth 4 group 14 customer_totals: wrong_answer, 4895 tokens, 30.79s
+8 stores depth 0 group 13 customer_totals: wrong_answer, 7192 tokens, 56.4s
+8 stores depth 1 group 16 total: wrong_answer, 4340 tokens, 12.99s
+8 stores depth 2 group 15 customer_totals: wrong_answer, 4865 tokens, 26.88s
+8 stores depth 1 group 15 customer_totals: wrong_answer, 4810 tokens, 27.7s
+8 stores depth 0 group 14 customer_totals: wrong_answer, 5898 tokens, 49.09s
+8 stores depth 0 group 16 total: correct, 4991 tokens, 27.72s
+8 stores depth 2 group 16 total: wrong_answer, 4014 tokens, 17.27s
+8 stores depth 1 group 17 total: wrong_answer, 4097 tokens, 11.42s
+8 stores depth 2 group 16 customer_totals: wrong_answer, 4983 tokens, 19.73s
+8 stores depth 0 group 17 total: wrong_answer, 4031 tokens, 25.02s
+8 stores depth 2 group 17 total: wrong_answer, 4402 tokens, 17.69s
+8 stores depth 2 group 17 customer_totals: wrong_answer, 4555 tokens, 17.55s
+8 stores depth 4 group 16 total: wrong_answer, 5021 tokens, 28.37s
+8 stores depth 1 group 18 total: wrong_answer, 4189 tokens, 10.75s
+8 stores depth 4 group 17 total: wrong_answer, 4192 tokens, 20.46s
+8 stores depth 1 group 17 customer_totals: wrong_answer, 4884 tokens, 27.31s
+8 stores depth 4 group 15 customer_totals: wrong_answer, 6577 tokens, 52.17s
+8 stores depth 0 group 18 total: correct, 4506 tokens, 26.33s
+8 stores depth 1 group 18 customer_totals: wrong_answer, 4251 tokens, 14.05s
+8 stores depth 4 group 16 customer_totals: format_error, 5478 tokens, 40.37s
+8 stores depth 4 group 17 customer_totals: wrong_answer, 5183 tokens, 28.79s
+8 stores depth 0 group 16 customer_totals: wrong_answer, 7105 tokens, 53.02s
+8 stores depth 1 group 16 customer_totals: wrong_answer, 5887 tokens, 49.13s
+8 stores depth 2 group 18 total: correct, 4569 tokens, 16.3s
+8 stores depth 2 group 18 customer_totals: wrong_answer, 4381 tokens, 17.65s
+8 stores depth 0 group 15 customer_totals: wrong_answer, 7881 tokens, 71.67s
+8 stores depth 4 group 18 total: wrong_answer, 4135 tokens, 18.94s
+8 stores depth 1 group 19 total: correct, 4165 tokens, 12.92s
+8 stores depth 0 group 17 customer_totals: wrong_answer, 5751 tokens, 46.75s
+8 stores depth 4 group 18 customer_totals: wrong_answer, 4875 tokens, 27.3s
+8 stores depth 0 group 19 total: wrong_answer, 4222 tokens, 26.11s
+8 stores depth 2 group 19 customer_totals: wrong_answer, 4345 tokens, 16.38s
+8 stores depth 2 group 19 total: wrong_answer, 4500 tokens, 17.29s
+8 stores depth 1 group 20 total: wrong_answer, 4537 tokens, 14.38s
+8 stores depth 4 group 19 total: wrong_answer, 4002 tokens, 19.04s
+8 stores depth 1 group 20 customer_totals: wrong_answer, 4489 tokens, 15.1s
+8 stores depth 2 group 20 total: wrong_answer, 4156 tokens, 15.81s
+8 stores depth 4 group 19 customer_totals: wrong_answer, 4267 tokens, 21.28s
+8 stores depth 1 group 19 customer_totals: wrong_answer, 5655 tokens, 25.52s
+8 stores depth 2 group 20 customer_totals: wrong_answer, 4270 tokens, 16.11s
+8 stores depth 0 group 20 total: correct, 4089 tokens, 25.23s
+8 stores depth 4 group 20 total: wrong_answer, 4009 tokens, 18.75s
+8 stores depth 1 group 21 total: wrong_answer, 4020 tokens, 12.16s
+8 stores depth 2 group 21 total: wrong_answer, 4196 tokens, 16.83s
+8 stores depth 0 group 18 customer_totals: correct, 6687 tokens, 63.31s
+8 stores depth 1 group 22 total: wrong_answer, 4465 tokens, 12.98s
+8 stores depth 4 group 21 total: wrong_answer, 4161 tokens, 18.91s
+8 stores depth 1 group 21 customer_totals: wrong_answer, 5555 tokens, 23.24s
+8 stores depth 1 group 22 customer_totals: wrong_answer, 4225 tokens, 13.89s
+8 stores depth 2 group 22 total: wrong_answer, 4333 tokens, 14.61s
+8 stores depth 4 group 21 customer_totals: wrong_answer, 4303 tokens, 20.65s
+8 stores depth 0 group 21 total: correct, 5225 tokens, 28.76s
+8 stores depth 0 group 19 customer_totals: wrong_answer, 6075 tokens, 54.06s
+8 stores depth 0 group 22 total: correct, 4317 tokens, 27.54s
+8 stores depth 4 group 20 customer_totals: wrong_answer, 5360 tokens, 36.32s
+8 stores depth 1 group 23 total: wrong_answer, 4012 tokens, 10.53s
+8 stores depth 2 group 22 customer_totals: wrong_answer, 4403 tokens, 17.94s
+8 stores depth 2 group 21 customer_totals: wrong_answer, 6384 tokens, 39.64s
+8 stores depth 2 group 23 total: wrong_answer, 4230 tokens, 15.61s
+8 stores depth 4 group 22 total: wrong_answer, 4249 tokens, 21.39s
+8 stores depth 2 group 23 customer_totals: wrong_answer, 4553 tokens, 16.66s
+8 stores depth 4 group 22 customer_totals: wrong_answer, 4427 tokens, 21.65s
+8 stores depth 0 group 23 total: wrong_answer, 4177 tokens, 23.91s
+8 stores depth 4 group 23 total: correct, 4154 tokens, 19.36s
+8 stores depth 0 group 20 customer_totals: wrong_answer, 7587 tokens, 64.8s
+8 stores depth 0 group 21 customer_totals: wrong_answer, 6120 tokens, 51.07s
+8 stores depth 1 group 24 total: wrong_answer, 4436 tokens, 14.32s
+8 stores depth 1 group 23 customer_totals: wrong_answer, 5432 tokens, 27.42s
+8 stores depth 0 group 23 customer_totals: wrong_answer, 4553 tokens, 30.66s
+8 stores depth 2 group 24 total: wrong_answer, 4304 tokens, 15.05s
+8 stores depth 0 group 24 total: correct, 4083 tokens, 23.72s
+8 stores depth 0 group 22 customer_totals: wrong_answer, 6386 tokens, 51.99s
+8 stores depth 4 group 23 customer_totals: wrong_answer, 4558 tokens, 25.72s
+8 stores depth 1 group 25 total: wrong_answer, 4130 tokens, 11.41s
+8 stores depth 2 group 25 total: wrong_answer, 4385 tokens, 14.52s
+8 stores depth 4 group 24 customer_totals: wrong_answer, 4892 tokens, 22.49s
+8 stores depth 1 group 24 customer_totals: wrong_answer, 5537 tokens, 26.3s
+8 stores depth 4 group 24 total: wrong_answer, 5108 tokens, 26.07s
+8 stores depth 1 group 26 total: wrong_answer, 4253 tokens, 11.79s
+8 stores depth 0 group 25 total: correct, 4506 tokens, 26.38s
+8 stores depth 4 group 25 total: wrong_answer, 4302 tokens, 19.04s
+8 stores depth 2 group 25 customer_totals: wrong_answer, 4407 tokens, 21.81s
+8 stores depth 0 group 27 total: correct, 4098 tokens, 7.5s
+8 stores depth 1 group 25 customer_totals: wrong_answer, 6134 tokens, 30.42s
+8 stores depth 4 group 25 customer_totals: wrong_answer, 4346 tokens, 22.94s
+8 stores depth 2 group 26 total: wrong_answer, 4293 tokens, 18.5s
+8 stores depth 2 group 26 customer_totals: wrong_answer, 4362 tokens, 16.82s
+8 stores depth 0 group 26 total: correct, 4334 tokens, 27.06s
+8 stores depth 0 group 24 customer_totals: wrong_answer, 6014 tokens, 50.3s
+8 stores depth 1 group 27 total: wrong_answer, 4186 tokens, 14.15s
+8 stores depth 1 group 27 customer_totals: wrong_answer, 4830 tokens, 14.56s
+8 stores depth 4 group 26 total: correct, 4475 tokens, 23.97s
+8 stores depth 4 group 26 customer_totals: wrong_answer, 4426 tokens, 23.09s
+8 stores depth 2 group 27 total: wrong_answer, 4446 tokens, 14.75s
+8 stores depth 2 group 24 customer_totals: wrong_answer, 6123 tokens, 53.22s
+8 stores depth 1 group 28 total: correct, 3947 tokens, 10.42s
+8 stores depth 0 group 25 customer_totals: wrong_answer, 5893 tokens, 47.74s
+8 stores depth 2 group 27 customer_totals: wrong_answer, 4203 tokens, 19.95s
+8 stores depth 4 group 27 total: wrong_answer, 4149 tokens, 21.21s
+8 stores depth 2 group 28 total: wrong_answer, 3992 tokens, 13.19s
+8 stores depth 0 group 28 total: correct, 4113 tokens, 24.29s
+8 stores depth 1 group 29 total: wrong_answer, 4154 tokens, 12.97s
+8 stores depth 2 group 28 customer_totals: wrong_answer, 4406 tokens, 18.56s
+8 stores depth 4 group 28 total: wrong_answer, 3980 tokens, 19.34s
+8 stores depth 4 group 27 customer_totals: wrong_answer, 5358 tokens, 31.22s
+8 stores depth 1 group 29 customer_totals: wrong_answer, 4539 tokens, 15.3s
+8 stores depth 1 group 28 customer_totals: wrong_answer, 6092 tokens, 28.26s
+8 stores depth 2 group 29 customer_totals: wrong_answer, 4297 tokens, 14.94s
+8 stores depth 2 group 29 total: wrong_answer, 4339 tokens, 16.97s
+8 stores depth 4 group 28 customer_totals: wrong_answer, 4657 tokens, 26.46s
+8 stores depth 0 group 29 total: wrong_answer, 4115 tokens, 24.37s
+8 stores depth 0 group 26 customer_totals: correct, 7675 tokens, 62.47s
+8 stores depth 0 group 30 total: wrong_answer, 4140 tokens, 14.07s
+8 stores depth 4 group 29 total: wrong_answer, 4560 tokens, 20.92s
+8 stores depth 1 group 30 customer_totals: wrong_answer, 4489 tokens, 15.02s
+8 stores depth 1 group 30 total: wrong_answer, 4849 tokens, 15.84s
+8 stores depth 0 group 27 customer_totals: wrong_answer, 7095 tokens, 59.16s
+8 stores depth 2 group 30 total: wrong_answer, 4510 tokens, 17.32s
+8 stores depth 4 group 29 customer_totals: wrong_answer, 4421 tokens, 25.32s
+8 stores depth 2 group 30 customer_totals: wrong_answer, 4272 tokens, 16.46s
+8 stores depth 4 group 30 total: wrong_answer, 4115 tokens, 19.27s
+8 stores depth 0 group 28 customer_totals: wrong_answer, 6279 tokens, 53.98s
+8 stores depth 1 group 26 customer_totals: wrong_answer, 6981 tokens, 77.81s
+16 stores depth 1 group 1 total: wrong_answer, 8254 tokens, 17.38s
+16 stores depth 0 group 1 total: wrong_answer, 7994 tokens, 25.8s
+16 stores depth 2 group 1 total: wrong_answer, 7356 tokens, 16.86s
+16 stores depth 1 group 1 customer_totals: wrong_answer, 8197 tokens, 26.28s
+8 stores depth 4 group 30 customer_totals: wrong_answer, 5273 tokens, 36.22s
+16 stores depth 4 group 1 total: wrong_answer, 7737 tokens, 27.16s
+16 stores depth 8 group 1 total: wrong_answer, 7832 tokens, 26.8s
+16 stores depth 1 group 2 total: wrong_answer, 7712 tokens, 23.1s
+16 stores depth 1 group 2 customer_totals: wrong_answer, 7782 tokens, 22.73s
+8 stores depth 0 group 30 customer_totals: wrong_answer, 5992 tokens, 54.5s
+16 stores depth 4 group 1 customer_totals: wrong_answer, 8080 tokens, 33.42s
+16 stores depth 2 group 2 total: wrong_answer, 7655 tokens, 22.14s
+16 stores depth 2 group 2 customer_totals: wrong_answer, 7760 tokens, 23.08s
+16 stores depth 8 group 1 customer_totals: wrong_answer, 8208 tokens, 34.94s
+8 stores depth 0 group 29 customer_totals: wrong_answer, 7974 tokens, 75.91s
+16 stores depth 0 group 3 total: correct, 7592 tokens, 14.2s
+16 stores depth 4 group 2 total: wrong_answer, 7627 tokens, 29.97s
+16 stores depth 4 group 2 customer_totals: wrong_answer, 8690 tokens, 36.61s
+16 stores depth 2 group 3 total: wrong_answer, 7610 tokens, 23.63s
+16 stores depth 1 group 3 customer_totals: wrong_answer, 8513 tokens, 29.25s
+16 stores depth 1 group 3 total: wrong_answer, 8402 tokens, 31.65s
+16 stores depth 4 group 3 total: correct, 8080 tokens, 29.49s
+16 stores depth 0 group 2 total: wrong_answer, 7639 tokens, 62.53s
+16 stores depth 8 group 2 total: wrong_answer, 8528 tokens, 39.6s
+16 stores depth 1 group 4 total: wrong_answer, 7633 tokens, 18.16s
+16 stores depth 2 group 3 customer_totals: wrong_answer, 10801 tokens, 47.69s
+16 stores depth 8 group 3 customer_totals: wrong_answer, 7988 tokens, 37.03s
+16 stores depth 4 group 4 total: wrong_answer, 7657 tokens, 22.03s
+16 stores depth 2 group 4 total: wrong_answer, 7632 tokens, 23.71s
+16 stores depth 1 group 4 customer_totals: wrong_answer, 8042 tokens, 26.9s
+16 stores depth 2 group 4 customer_totals: wrong_answer, 8067 tokens, 27.64s
+16 stores depth 0 group 4 total: wrong_answer, 7493 tokens, 41.09s
+16 stores depth 0 group 1 customer_totals: wrong_answer, 12718 tokens, 110.71s
+16 stores depth 0 group 4 customer_totals: wrong_answer, 7453 tokens, 46.09s
+16 stores depth 4 group 4 customer_totals: wrong_answer, 8053 tokens, 27.29s
+16 stores depth 1 group 5 total: wrong_answer, 7662 tokens, 21.94s
+16 stores depth 1 group 5 customer_totals: wrong_answer, 8012 tokens, 21.4s
+16 stores depth 0 group 2 customer_totals: wrong_answer, 13413 tokens, 115.6s
+16 stores depth 2 group 1 customer_totals: wrong_answer, 12280 tokens, 126.4s
+16 stores depth 2 group 5 total: correct, 7495 tokens, 23.35s
+16 stores depth 8 group 4 total: correct, 8289 tokens, 41.17s
+16 stores depth 2 group 5 customer_totals: wrong_answer, 7735 tokens, 24.24s
+16 stores depth 8 group 4 customer_totals: wrong_answer, 7814 tokens, 37.53s
+16 stores depth 8 group 3 total: wrong_answer, 7841 tokens, 83.24s
+16 stores depth 8 group 2 customer_totals: wrong_answer, 8384 tokens, 98.69s
+16 stores depth 4 group 3 customer_totals: wrong_answer, 7918 tokens, 91.45s
+16 stores depth 4 group 5 total: wrong_answer, 7665 tokens, 29.45s
+16 stores depth 0 group 3 customer_totals: wrong_answer, 13032 tokens, 106.91s
+16 stores depth 4 group 5 customer_totals: wrong_answer, 7655 tokens, 29.07s
+16 stores depth 0 group 5 total: correct, 7384 tokens, 47.0s
+16 stores depth 1 group 6 total: wrong_answer, 7643 tokens, 18.29s
+16 stores depth 2 group 6 customer_totals: wrong_answer, 7911 tokens, 20.61s
+16 stores depth 1 group 6 customer_totals: wrong_answer, 8128 tokens, 22.32s
+16 stores depth 8 group 5 total: wrong_answer, 7449 tokens, 35.59s
+16 stores depth 2 group 6 total: wrong_answer, 7806 tokens, 24.4s
+16 stores depth 4 group 6 total: wrong_answer, 7595 tokens, 27.43s
+16 stores depth 0 group 6 total: correct, 8435 tokens, 36.48s
+16 stores depth 8 group 5 customer_totals: wrong_answer, 8217 tokens, 42.12s
+16 stores depth 1 group 7 total: wrong_answer, 7701 tokens, 23.04s
+16 stores depth 8 group 6 total: wrong_answer, 7626 tokens, 34.54s
+16 stores depth 0 group 6 customer_totals: wrong_answer, 10299 tokens, 48.38s
+16 stores depth 2 group 7 total: wrong_answer, 7620 tokens, 25.35s
+16 stores depth 8 group 6 customer_totals: wrong_answer, 8053 tokens, 37.42s
+16 stores depth 1 group 7 customer_totals: wrong_answer, 9344 tokens, 41.98s
+16 stores depth 4 group 7 customer_totals: wrong_answer, 8285 tokens, 30.67s
+16 stores depth 4 group 7 total: wrong_answer, 7849 tokens, 33.15s
+16 stores depth 1 group 8 total: wrong_answer, 7763 tokens, 20.86s
+16 stores depth 8 group 7 total: correct, 7473 tokens, 32.75s
+16 stores depth 2 group 8 total: wrong_answer, 7556 tokens, 18.49s
+16 stores depth 2 group 7 customer_totals: wrong_answer, 8572 tokens, 44.18s
+16 stores depth 8 group 7 customer_totals: wrong_answer, 8220 tokens, 38.15s
+16 stores depth 2 group 8 customer_totals: wrong_answer, 7937 tokens, 24.78s
+16 stores depth 0 group 7 customer_totals: wrong_answer, 8225 tokens, 64.93s
+16 stores depth 1 group 8 customer_totals: wrong_answer, 8336 tokens, 29.46s
+16 stores depth 4 group 8 total: wrong_answer, 7571 tokens, 26.33s
+16 stores depth 0 group 8 customer_totals: wrong_answer, 10652 tokens, 47.15s
+16 stores depth 0 group 5 customer_totals: wrong_answer, 13587 tokens, 117.14s
+16 stores depth 0 group 7 total: wrong_answer, 12711 tokens, 74.26s
+16 stores depth 8 group 8 total: wrong_answer, 7680 tokens, 30.07s
+16 stores depth 1 group 9 total: wrong_answer, 8012 tokens, 25.03s
+16 stores depth 0 group 8 total: correct, 7754 tokens, 55.83s
+16 stores depth 4 group 6 customer_totals: wrong_answer, 12964 tokens, 97.74s
+16 stores depth 2 group 9 total: wrong_answer, 8248 tokens, 27.61s
+16 stores depth 1 group 9 customer_totals: wrong_answer, 8108 tokens, 35.18s
+16 stores depth 4 group 9 total: wrong_answer, 7606 tokens, 31.68s
+16 stores depth 0 group 10 total: correct, 8313 tokens, 30.54s
+16 stores depth 1 group 10 customer_totals: wrong_answer, 7702 tokens, 23.85s
+16 stores depth 8 group 9 customer_totals: wrong_answer, 7568 tokens, 40.67s
+16 stores depth 0 group 9 total: wrong_answer, 7665 tokens, 59.99s
+16 stores depth 1 group 10 total: wrong_answer, 7738 tokens, 32.49s
+16 stores depth 8 group 9 total: wrong_answer, 7812 tokens, 47.37s
+16 stores depth 4 group 8 customer_totals: wrong_answer, 8975 tokens, 75.27s
+16 stores depth 0 group 10 customer_totals: wrong_answer, 7836 tokens, 43.33s
+16 stores depth 2 group 10 total: wrong_answer, 7794 tokens, 43.25s
+16 stores depth 1 group 11 total: wrong_answer, 7552 tokens, 44.28s
+16 stores depth 2 group 11 customer_totals: wrong_answer, 7814 tokens, 42.86s
+16 stores depth 8 group 10 customer_totals: wrong_answer, 7835 tokens, 65.29s
+16 stores depth 4 group 9 customer_totals: wrong_answer, 8026 tokens, 99.39s
+16 stores depth 1 group 11 customer_totals: wrong_answer, 8482 tokens, 53.01s
+16 stores depth 4 group 10 total: wrong_answer, 7494 tokens, 80.73s
+16 stores depth 8 group 10 total: wrong_answer, 8502 tokens, 74.17s
+16 stores depth 2 group 10 customer_totals: wrong_answer, 7809 tokens, 103.99s
+16 stores depth 8 group 8 customer_totals: wrong_answer, 8677 tokens, 144.44s
+16 stores depth 0 group 11 total: wrong_answer, 7758 tokens, 80.67s
+16 stores depth 2 group 11 total: wrong_answer, 8374 tokens, 77.02s
+16 stores depth 8 group 11 total: wrong_answer, 7417 tokens, 40.78s
+16 stores depth 4 group 11 customer_totals: wrong_answer, 7949 tokens, 47.32s
+16 stores depth 4 group 10 customer_totals: wrong_answer, 8158 tokens, 116.4s
+16 stores depth 4 group 11 total: wrong_answer, 8167 tokens, 83.16s
+16 stores depth 8 group 11 customer_totals: wrong_answer, 7654 tokens, 44.38s
+16 stores depth 1 group 12 total: wrong_answer, 7644 tokens, 50.45s
+16 stores depth 2 group 12 customer_totals: wrong_answer, 8061 tokens, 36.49s
+16 stores depth 2 group 12 total: wrong_answer, 7682 tokens, 51.39s
+16 stores depth 4 group 12 total: wrong_answer, 7610 tokens, 54.04s
+16 stores depth 4 group 12 customer_totals: wrong_answer, 7779 tokens, 52.99s
+16 stores depth 0 group 11 customer_totals: wrong_answer, 11770 tokens, 140.26s
+16 stores depth 1 group 13 total: wrong_answer, 7524 tokens, 40.17s
+16 stores depth 8 group 12 total: wrong_answer, 8882 tokens, 51.45s
+16 stores depth 2 group 9 customer_totals: wrong_answer, 11805 tokens, 195.43s
+16 stores depth 2 group 13 total: wrong_answer, 7707 tokens, 31.55s
+16 stores depth 2 group 13 customer_totals: wrong_answer, 7764 tokens, 25.23s
+16 stores depth 4 group 13 customer_totals: wrong_answer, 8057 tokens, 36.88s
+16 stores depth 8 group 13 total: wrong_answer, 7593 tokens, 38.1s
+16 stores depth 4 group 13 total: wrong_answer, 8678 tokens, 48.51s
+16 stores depth 0 group 14 total: correct, 7541 tokens, 54.69s
+16 stores depth 8 group 12 customer_totals: wrong_answer, 8068 tokens, 116.79s
+16 stores depth 2 group 14 total: correct, 7988 tokens, 37.03s
+16 stores depth 0 group 12 total: wrong_answer, 12104 tokens, 154.66s
+16 stores depth 0 group 9 customer_totals: wrong_answer, 12871 tokens, 276.17s
+16 stores depth 4 group 14 total: wrong_answer, 7738 tokens, 31.87s
+16 stores depth 1 group 14 total: wrong_answer, 7938 tokens, 68.46s
+16 stores depth 1 group 13 customer_totals: wrong_answer, 8237 tokens, 104.94s
+16 stores depth 2 group 14 customer_totals: wrong_answer, 8740 tokens, 46.77s
+16 stores depth 0 group 12 customer_totals: wrong_answer, 12392 tokens, 169.57s
+16 stores depth 1 group 12 customer_totals: wrong_answer, 10901 tokens, 182.21s
+16 stores depth 4 group 14 customer_totals: wrong_answer, 7881 tokens, 49.58s
+16 stores depth 1 group 15 total: wrong_answer, 7673 tokens, 39.68s
+16 stores depth 2 group 15 total: wrong_answer, 7560 tokens, 38.58s
+16 stores depth 8 group 14 customer_totals: wrong_answer, 7940 tokens, 51.33s
+16 stores depth 8 group 14 total: wrong_answer, 8085 tokens, 57.96s
+16 stores depth 4 group 15 total: wrong_answer, 7647 tokens, 50.12s
+16 stores depth 2 group 15 customer_totals: wrong_answer, 8473 tokens, 61.08s
+16 stores depth 4 group 15 customer_totals: wrong_answer, 7872 tokens, 43.07s
+16 stores depth 8 group 15 customer_totals: wrong_answer, 7587 tokens, 45.24s
+16 stores depth 1 group 16 total: wrong_answer, 7605 tokens, 34.78s
+16 stores depth 0 group 14 customer_totals: wrong_answer, 13005 tokens, 160.61s
+16 stores depth 0 group 13 customer_totals: wrong_answer, 12411 tokens, 207.48s
+16 stores depth 8 group 15 total: wrong_answer, 7679 tokens, 75.27s
+16 stores depth 1 group 15 customer_totals: wrong_answer, 7882 tokens, 108.97s
+16 stores depth 1 group 16 customer_totals: wrong_answer, 7846 tokens, 53.05s
+16 stores depth 8 group 13 customer_totals: wrong_answer, 11202 tokens, 198.87s
+16 stores depth 4 group 16 total: wrong_answer, 8001 tokens, 48.45s
+16 stores depth 0 group 15 total: wrong_answer, 12864 tokens, 138.69s
+16 stores depth 0 group 15 customer_totals: wrong_answer, 11040 tokens, 139.95s
+16 stores depth 4 group 16 customer_totals: wrong_answer, 8019 tokens, 55.18s
+16 stores depth 2 group 16 total: wrong_answer, 10388 tokens, 79.12s
+16 stores depth 1 group 17 total: wrong_answer, 7961 tokens, 33.44s
+16 stores depth 8 group 16 total: wrong_answer, 7790 tokens, 67.94s
+16 stores depth 8 group 16 customer_totals: format_error, 9051 tokens, 75.3s
+16 stores depth 0 group 16 total: wrong_answer, 12065 tokens, 130.23s
+16 stores depth 0 group 17 customer_totals: wrong_answer, 9964 tokens, 61.54s
+16 stores depth 2 group 16 customer_totals: wrong_answer, 7822 tokens, 97.54s
+16 stores depth 2 group 17 total: wrong_answer, 7763 tokens, 44.95s
+16 stores depth 4 group 17 total: wrong_answer, 7437 tokens, 39.17s
+16 stores depth 0 group 13 total: wrong_answer, 12408 tokens, 301.51s
+16 stores depth 2 group 17 customer_totals: wrong_answer, 8930 tokens, 51.58s
+16 stores depth 4 group 17 customer_totals: wrong_answer, 7886 tokens, 46.6s
+16 stores depth 0 group 17 total: correct, 7417 tokens, 80.98s
+16 stores depth 0 group 16 customer_totals: wrong_answer, 10373 tokens, 143.5s
+16 stores depth 1 group 17 customer_totals: wrong_answer, 8032 tokens, 67.92s
+16 stores depth 8 group 17 total: wrong_answer, 7663 tokens, 53.13s
+16 stores depth 1 group 18 total: wrong_answer, 7711 tokens, 31.27s
+16 stores depth 1 group 18 customer_totals: wrong_answer, 8527 tokens, 35.8s
+16 stores depth 2 group 18 total: wrong_answer, 7803 tokens, 40.09s
+16 stores depth 4 group 18 total: wrong_answer, 7930 tokens, 33.52s
+16 stores depth 2 group 18 customer_totals: wrong_answer, 7930 tokens, 39.83s
+16 stores depth 1 group 19 total: wrong_answer, 7697 tokens, 28.93s
+16 stores depth 8 group 17 customer_totals: wrong_answer, 8635 tokens, 71.88s
+16 stores depth 0 group 18 total: wrong_answer, 7655 tokens, 65.99s
+16 stores depth 1 group 19 customer_totals: wrong_answer, 7708 tokens, 24.85s
+16 stores depth 8 group 18 total: wrong_answer, 7793 tokens, 43.34s
+16 stores depth 1 group 14 customer_totals: wrong_answer, 10580 tokens, 291.9s
+16 stores depth 2 group 19 total: wrong_answer, 8085 tokens, 36.23s
+16 stores depth 0 group 19 total: correct, 7534 tokens, 53.94s
+16 stores depth 4 group 18 customer_totals: wrong_answer, 8601 tokens, 58.76s
+16 stores depth 8 group 19 total: wrong_answer, 7733 tokens, 28.26s
+16 stores depth 1 group 20 total: wrong_answer, 8154 tokens, 24.91s
+16 stores depth 2 group 19 customer_totals: wrong_answer, 8290 tokens, 47.19s
+16 stores depth 8 group 19 customer_totals: wrong_answer, 8605 tokens, 36.15s
+16 stores depth 2 group 20 total: wrong_answer, 7549 tokens, 25.66s
+16 stores depth 4 group 19 total: wrong_answer, 8076 tokens, 46.38s
+16 stores depth 1 group 20 customer_totals: wrong_answer, 8120 tokens, 28.6s
+16 stores depth 4 group 19 customer_totals: wrong_answer, 8938 tokens, 50.4s
+16 stores depth 1 group 21 total: wrong_answer, 7374 tokens, 17.71s
+16 stores depth 0 group 20 total: wrong_answer, 7905 tokens, 54.12s
+16 stores depth 4 group 20 customer_totals: wrong_answer, 8017 tokens, 33.25s
+16 stores depth 4 group 20 total: wrong_answer, 7949 tokens, 35.16s
+16 stores depth 2 group 21 total: wrong_answer, 7370 tokens, 19.74s
+16 stores depth 8 group 18 customer_totals: wrong_answer, 10286 tokens, 94.09s
+16 stores depth 2 group 21 customer_totals: wrong_answer, 7762 tokens, 22.58s
+16 stores depth 8 group 20 total: correct, 7715 tokens, 38.99s
+16 stores depth 2 group 20 customer_totals: wrong_answer, 9034 tokens, 51.04s
+16 stores depth 1 group 21 customer_totals: wrong_answer, 8149 tokens, 33.24s
+16 stores depth 4 group 21 total: wrong_answer, 7425 tokens, 20.35s
+16 stores depth 1 group 22 total: wrong_answer, 7558 tokens, 20.69s
+16 stores depth 8 group 20 customer_totals: wrong_answer, 8531 tokens, 56.55s
+16 stores depth 1 group 22 customer_totals: wrong_answer, 7815 tokens, 24.04s
+16 stores depth 0 group 21 total: correct, 8070 tokens, 55.25s
+16 stores depth 0 group 18 customer_totals: wrong_answer, 12476 tokens, 144.09s
+16 stores depth 0 group 19 customer_totals: wrong_answer, 12313 tokens, 124.36s
+16 stores depth 2 group 22 total: wrong_answer, 7804 tokens, 23.95s
+16 stores depth 4 group 21 customer_totals: wrong_answer, 8234 tokens, 41.23s
+16 stores depth 8 group 21 total: wrong_answer, 7695 tokens, 43.52s
+16 stores depth 2 group 22 customer_totals: wrong_answer, 7911 tokens, 31.89s
+16 stores depth 0 group 20 customer_totals: wrong_answer, 12601 tokens, 101.99s
+16 stores depth 8 group 21 customer_totals: wrong_answer, 8522 tokens, 50.89s
+16 stores depth 4 group 22 total: wrong_answer, 8073 tokens, 36.21s
+16 stores depth 0 group 22 total: wrong_answer, 7442 tokens, 53.88s
+16 stores depth 2 group 23 total: wrong_answer, 7761 tokens, 24.42s
+16 stores depth 4 group 22 customer_totals: wrong_answer, 8049 tokens, 39.8s
+16 stores depth 8 group 22 total: wrong_answer, 7535 tokens, 44.65s
+16 stores depth 4 group 23 total: correct, 7712 tokens, 34.81s
+16 stores depth 2 group 23 customer_totals: wrong_answer, 8827 tokens, 39.34s
+16 stores depth 1 group 24 total: wrong_answer, 7439 tokens, 17.99s
+16 stores depth 8 group 23 total: wrong_answer, 7615 tokens, 40.16s
+16 stores depth 4 group 23 customer_totals: wrong_answer, 8106 tokens, 45.3s
+16 stores depth 0 group 21 customer_totals: wrong_answer, 12816 tokens, 120.88s
+16 stores depth 0 group 23 total: wrong_answer, 8215 tokens, 72.9s
+16 stores depth 8 group 23 customer_totals: wrong_answer, 8210 tokens, 54.14s
+16 stores depth 1 group 23 total: wrong_answer, 8560 tokens, 71.07s
+16 stores depth 2 group 24 total: wrong_answer, 8275 tokens, 28.87s
+16 stores depth 4 group 24 total: correct, 7521 tokens, 24.36s
+16 stores depth 1 group 24 customer_totals: wrong_answer, 8204 tokens, 36.79s
+16 stores depth 0 group 24 total: wrong_answer, 8559 tokens, 60.75s
+16 stores depth 1 group 25 total: wrong_answer, 7654 tokens, 21.33s
+16 stores depth 8 group 24 total: wrong_answer, 7571 tokens, 37.24s
+16 stores depth 2 group 24 customer_totals: wrong_answer, 8530 tokens, 49.94s
+16 stores depth 8 group 24 customer_totals: wrong_answer, 8393 tokens, 47.69s
+16 stores depth 4 group 25 total: wrong_answer, 7726 tokens, 31.53s
+16 stores depth 0 group 23 customer_totals: wrong_answer, 11123 tokens, 122.87s
+16 stores depth 0 group 25 total: wrong_answer, 7576 tokens, 58.42s
+16 stores depth 4 group 25 customer_totals: wrong_answer, 8094 tokens, 39.48s
+16 stores depth 8 group 25 customer_totals: wrong_answer, 7748 tokens, 40.81s
+16 stores depth 0 group 24 customer_totals: wrong_answer, 13227 tokens, 111.42s
+16 stores depth 8 group 25 total: wrong_answer, 7636 tokens, 47.42s
+16 stores depth 8 group 22 customer_totals: wrong_answer, 8330 tokens, 150.62s
+16 stores depth 2 group 25 total: wrong_answer, 7749 tokens, 73.62s
+16 stores depth 1 group 26 total: wrong_answer, 7729 tokens, 28.44s
+16 stores depth 4 group 24 customer_totals: wrong_answer, 7773 tokens, 94.23s
+16 stores depth 1 group 25 customer_totals: wrong_answer, 8126 tokens, 81.09s
+16 stores depth 2 group 26 total: wrong_answer, 8196 tokens, 29.08s
+16 stores depth 1 group 23 customer_totals: wrong_answer, 11900 tokens, 163.84s
+16 stores depth 1 group 26 customer_totals: wrong_answer, 8064 tokens, 33.95s
+16 stores depth 0 group 26 total: wrong_answer, 7590 tokens, 52.89s
+16 stores depth 4 group 26 total: wrong_answer, 7624 tokens, 28.42s
+16 stores depth 0 group 25 customer_totals: wrong_answer, 10521 tokens, 99.07s
+16 stores depth 2 group 26 customer_totals: wrong_answer, 7623 tokens, 29.15s
+16 stores depth 8 group 26 total: wrong_answer, 7377 tokens, 24.16s
+16 stores depth 2 group 25 customer_totals: wrong_answer, 10376 tokens, 97.58s
+16 stores depth 1 group 27 total: wrong_answer, 7779 tokens, 24.71s
+16 stores depth 4 group 26 customer_totals: wrong_answer, 8273 tokens, 35.73s
+16 stores depth 1 group 27 customer_totals: wrong_answer, 7820 tokens, 22.33s
+16 stores depth 8 group 26 customer_totals: wrong_answer, 7869 tokens, 37.71s
+16 stores depth 2 group 27 total: wrong_answer, 8000 tokens, 25.77s
+16 stores depth 4 group 27 total: wrong_answer, 7967 tokens, 32.17s
+16 stores depth 1 group 28 customer_totals: wrong_answer, 7686 tokens, 19.95s
+16 stores depth 0 group 22 customer_totals: wrong_answer, 13284 tokens, 240.42s
+16 stores depth 2 group 28 total: wrong_answer, 8670 tokens, 27.17s
+16 stores depth 2 group 28 customer_totals: wrong_answer, 7926 tokens, 32.74s
+16 stores depth 4 group 28 total: wrong_answer, 8410 tokens, 40.42s
+16 stores depth 4 group 28 customer_totals: wrong_answer, 8023 tokens, 33.63s
+16 stores depth 0 group 28 customer_totals: wrong_answer, 11671 tokens, 57.79s
+16 stores depth 8 group 28 total: wrong_answer, 7619 tokens, 41.73s
+16 stores depth 0 group 28 total: wrong_answer, 12884 tokens, 80.71s
+16 stores depth 1 group 29 total: wrong_answer, 7835 tokens, 24.9s
+16 stores depth 8 group 28 customer_totals: wrong_answer, 8180 tokens, 51.6s
+16 stores depth 8 group 27 total: wrong_answer, 7665 tokens, 92.64s
+16 stores depth 1 group 28 total: wrong_answer, 7925 tokens, 85.53s
+16 stores depth 0 group 27 total: correct, 8483 tokens, 117.9s
+16 stores depth 0 group 29 total: wrong_answer, 7640 tokens, 57.4s
+16 stores depth 8 group 27 customer_totals: wrong_answer, 7931 tokens, 98.08s
+16 stores depth 4 group 27 customer_totals: wrong_answer, 8444 tokens, 99.88s
+16 stores depth 2 group 29 customer_totals: wrong_answer, 8056 tokens, 33.1s
+16 stores depth 2 group 29 total: wrong_answer, 9072 tokens, 43.97s
+16 stores depth 4 group 29 total: wrong_answer, 7788 tokens, 32.23s
+16 stores depth 0 group 26 customer_totals: wrong_answer, 12335 tokens, 170.12s
+16 stores depth 2 group 30 total: wrong_answer, 7922 tokens, 21.05s
+16 stores depth 1 group 30 total: wrong_answer, 7699 tokens, 22.82s
+16 stores depth 8 group 29 total: wrong_answer, 7358 tokens, 34.26s
+16 stores depth 2 group 27 customer_totals: wrong_answer, 10009 tokens, 137.7s
+16 stores depth 4 group 30 total: wrong_answer, 7672 tokens, 26.25s
+16 stores depth 2 group 30 customer_totals: wrong_answer, 8726 tokens, 31.08s
+16 stores depth 1 group 29 customer_totals: wrong_answer, 12002 tokens, 78.19s
+16 stores depth 4 group 30 customer_totals: wrong_answer, 7908 tokens, 26.89s
+16 stores depth 8 group 29 customer_totals: wrong_answer, 8275 tokens, 47.14s
+16 stores depth 0 group 30 total: wrong_answer, 8120 tokens, 58.9s
+16 stores depth 0 group 30 customer_totals: wrong_answer, 7964 tokens, 56.6s
+16 stores depth 0 group 29 customer_totals: wrong_answer, 11146 tokens, 104.48s
+16 stores depth 8 group 30 total: wrong_answer, 8085 tokens, 49.32s
+16 stores depth 0 group 27 customer_totals: wrong_answer, 13138 tokens, 190.6s
+16 stores depth 1 group 30 customer_totals: wrong_answer, 9924 tokens, 73.47s
+16 stores depth 8 group 30 customer_totals: wrong_answer, 8238 tokens, 60.79s
+16 stores depth 4 group 29 customer_totals: wrong_answer, 10358 tokens, 104.45s
+8 stores depth 0, customer_totals: 2/30 correct, target accuracy 0.33, 6550 tokens, 2652 critical output tokens
+8 stores depth 0, total: 20/30 correct, target accuracy 0.67, 4375 tokens, 1035 critical output tokens
+8 stores depth 1, customer_totals: 0/30 correct, target accuracy 0.15, 5182 tokens, 1073 critical output tokens
+8 stores depth 1, total: 4/30 correct, target accuracy 0.13, 4182 tokens, 535 critical output tokens
+8 stores depth 2, customer_totals: 0/30 correct, target accuracy 0.10, 4993 tokens, 1103 critical output tokens
+8 stores depth 2, total: 5/30 correct, target accuracy 0.17, 4297 tokens, 675 critical output tokens
+8 stores depth 4, customer_totals: 0/30 correct, target accuracy 0.04, 4975 tokens, 1327 critical output tokens
+8 stores depth 4, total: 6/30 correct, target accuracy 0.20, 4342 tokens, 926 critical output tokens
+16 stores depth 0, customer_totals: 0/30 correct, target accuracy 0.03, 11522 tokens, 3476 critical output tokens
+16 stores depth 0, total: 10/30 correct, target accuracy 0.33, 8760 tokens, 2030 critical output tokens
+16 stores depth 1, customer_totals: 0/30 correct, target accuracy 0.00, 8606 tokens, 1342 critical output tokens
+16 stores depth 1, total: 0/30 correct, target accuracy 0.00, 7784 tokens, 751 critical output tokens
+16 stores depth 2, customer_totals: 0/30 correct, target accuracy 0.00, 8643 tokens, 1389 critical output tokens
+16 stores depth 2, total: 2/30 correct, target accuracy 0.07, 7950 tokens, 907 critical output tokens
+16 stores depth 4, customer_totals: 0/30 correct, target accuracy 0.01, 8369 tokens, 1416 critical output tokens
+16 stores depth 4, total: 3/30 correct, target accuracy 0.10, 7801 tokens, 1073 critical output tokens
+16 stores depth 8, customer_totals: 0/30 correct, target accuracy 0.00, 8341 tokens, 1743 critical output tokens
+16 stores depth 8, total: 3/30 correct, target accuracy 0.10, 7785 tokens, 1440 critical output tokens
+Saved 540 results to results/ledger_lead_depth/gemma-3-12b-it_merge-gemma-3-27b-it_plan-gemma-3-27b-it/b16000/hierarchy_schedule.jsonl
+### Sat Nov 28 16:19:35 EST 2026 all done

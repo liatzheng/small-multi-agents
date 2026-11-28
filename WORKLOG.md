@@ -479,11 +479,66 @@ Critical-path output tokens: discover is the fastest model-run system (16-store 
 ### Next tests, in priority order
 
 1. A merge budget proportional to each call's work (values to add), to test whether the 32-store tree collapse is a budgeting artifact.
-2. A better leader: a 27B planner and reconstructor with 12B workers, to see whether a bigger lead fixes the plan and the merge (including the schedule system), compared with the 27B single agent at similar cost.
-3. A deeper hierarchy: one leader, a level of managers who each plan and merge for a group of stores, and workers below them.
+2. A better leader: a 27B planner and reconstructor with 12B workers, to see whether a bigger lead fixes the plan and the merge (including the schedule system), compared with the 27B single agent at similar cost. Run 11-28, below.
+3. A deeper hierarchy: one leader, a level of managers who each plan and merge for a group of stores, and workers below them. Run 11-28, below.
 4. A question where merging needs everything (median sale, distinct customers), where the prediction is that the hierarchy loses. This bounds the claim.
 5. Another model family at similar sizes, once the design is settled.
 6. Bootstrap confidence intervals on the 30-group cells.
+
+## 2026-11-28: better leader and a CEO-manager-worker hierarchy, `results/ledger_lead/`
+
+### Design
+
+- **Per-job models.** `run_ledger.py --plan-model/--merge-model/--manager-model` (with matching `--*-provider`) route the planner, merger (reconstructor), and manager calls to another model; workers stay on `--model`. The output directory names the jobs, e.g. `gemma-3-12b-it_merge-gemma-3-27b-it_plan-gemma-3-27b-it`. The 27B is `deepinfra/fp8`, the 12B `deepinfra/bf16`.
+- **`hierarchy_ceo`.** A CEO sees one ledger and the question and writes an instruction for managers. Each manager gets a group of 4 stores, rewrites the CEO's instruction for its workers, and merges their reports; the CEO merges the managers' reports. Budget: CEO plan B/8, CEO merge B/8, the rest split evenly over groups; within a group the manager's plan gets a quarter of its share and workers split what the plan leaves minus the manager's merge share. Five rounds: CEO plan, manager plans, workers, manager merges, CEO merge.
+- Main problem set (`results/ledger_main/problems.jsonl`, 360 problems: 30 groups x 3 questions x 4/8/16/32 stores), 12B workers. Leaders: 12B everywhere; 27B planner and merger; 27B planner only; 27B merger only. 32k and 16k. The 12B baselines at 32k were rerun here so every budget has a 12B reference.
+- Then `hierarchy_schedule` with a 27B planner and merger on the tenth-link dependence set (`results/ledger_lead_depth/`, 16k).
+- 12:26 to 16:19 on 11-28, no failures besides transient 429s.
+
+### Results
+
+Target accuracy, 4/8/16/32 stores. All rows 32k unless marked; the 27B single agent is 16k, from the main run.
+
+| system | total | average | customer totals | mean |
+|---|---|---|---|---|
+| 12B hierarchy | 0.73/0.80/0.63/0.20 | 0.27/0.17/0.17/0.03 | 0.88/0.67/0.25/0.04 | 0.40 |
+| 27B planner + merger | 0.17/0.10/0.00/0.00 | 0.47/0.33/0.57/0.60 | 0.88/0.55/0.29/0.02 | 0.33 |
+| 27B planner only | 0.23/0.17/0.07/0.03 | 0.50/0.50/0.33/0.33 | 0.86/0.70/0.28/0.10 | 0.34 |
+| 27B merger only | 0.87/0.80/0.53/0.23 | 0.33/0.23/0.33/0.20 | 0.85/0.70/0.39/0.03 | 0.46 |
+| oracle split, 12B model merge | 1.00/0.93/0.87/0.50 | 0.57/0.50/0.47/0.30 | 0.87/0.78/0.35/0.02 | 0.60 |
+| oracle split, 27B model merge | 1.00/0.93/0.73/0.60 | 0.57/0.50/0.43/0.47 | 0.85/0.79/0.43/0.07 | 0.61 |
+| oracle split, code merge | 1.00/0.90/0.87/0.60 | 0.53/0.60/0.43/0.37 | 0.88/0.84/0.69/0.40 | 0.68 |
+| 12B CEO | 0.53/0.33/0.07/0.00 | 0.43/0.40/0.37/0.17 | 0.34/0.63/0.28/0.00 | 0.30 |
+| 27B CEO + merger, 12B managers | 0.40/0.33/0.20/0.00 | 0.47/0.50/0.53/0.03 | 0.26/0.63/0.33/0.00 | 0.31 |
+| 27B single agent, 16k | 1.00/0.90/0.80/0.17 | 1.00/0.83/0.53/0.57 | 0.91/0.83/0.30/0.02 | 0.66 |
+
+At 16k the pattern is the same (means: 12B hierarchy 0.42 in the main run, 27B planner + merger 0.30, planner only 0.30, merger only 0.44, oracle split with 27B model merge 0.63, 12B CEO 0.23, 27B CEO 0.20). Doubling the budget from 16k to 32k changes neither the 12B hierarchy nor the oracle split by more than noise.
+
+Why the 27B planner breaks totals (32k, total questions):
+
+- Workers get their store total right 57% of the time, against 94% under the 12B planner. With every worker right, the merge is right (8/8 for the 27B merger, 70/72 for the 12B).
+- The 27B instructions are long (median about 1,000 characters), 83/120 ask for fields the question does not need (category counts on a total question), 112/120 include a worked example, and 56/120 forbid any text besides the report.
+- Workers obeying "no other text" often skip the running total: wrong 77% of the time without step-by-step adding, 28% with it.
+- Some also drop the `REPORT:` marker the worker protocol requires, so the merger sees `(no report)`. On 11/120 total problems this happened to every worker and the merger answered 0. This is the planner's instruction overriding the fixed protocol, not a parser bug, and it is counted as a leader failure.
+- The same thoroughness helps averages: the 27B plan asks workers for counts, which the average needs and the 12B plan often omits (16 stores: 0.53-0.57 against 0.17).
+
+The CEO system loses accuracy even at 4 stores, where there is a single manager group (customer totals 0.26-0.34 against 0.88 flat). In the problems inspected, the instruction rewritten twice (CEO, then manager) asks for a customer table but no longer tells workers to keep a separate running total per customer, and workers misattribute amounts. Not quantified beyond that.
+
+Schedule with a 27B planner and merger on the tenth set (16k), depths 0/1/2/4/8: accuracy 0.35/0.07/0.08/0.09/0.05 against 0.39/0.10/0.09/0.06/0.02 for 12B. Link recall rises to 0.95-0.99 (12B: 0.88-0.96), precision 0.97-1.00. At depth 0 it invents more dependencies than 12B (12.2 rounds against 7.4).
+
+### Findings
+
+- **A bigger leader does not fix the hierarchy.** The best 27B-led variant (merger only) gains 0.06 mean accuracy over the 12B hierarchy; a 27B planner loses 0.06-0.07. All stay far below the oracle split, so the gap is in the instructions, and a stronger model writes instructions the 12B workers follow worse.
+- **The planner's failure mode changes with size.** The 12B planner under-specifies (averages without counts); the 27B planner over-specifies (extra fields, examples, "no other text") and breaks the worker protocol. What the workers need is short, specific, show-your-work instructions, which is what the oracle instruction is.
+- **A 27B merger helps where merging is the limit.** On oracle-split reports at 32 stores it lifts totals from 0.50 to 0.60 (equal to code merge) and averages from 0.30 to 0.47 (above code merge). It does not fix customer totals at 16-32 stores (0.43/0.07 against code merge's 0.69/0.40).
+- **An extra management layer costs accuracy.** The CEO system is below the flat hierarchy on totals and customer totals at every width, with either leader. Each rewrite of the instruction is another chance to lose the part that matters.
+- **Finding dependencies better does not help.** The 27B schedule planner finds more links but accuracy on linked problems stays at 0.05-0.09.
+
+### Next tests
+
+1. Constrain the planner: tell it workers must add step by step and that its instruction should be short and ask only for what the merge needs. Run with 12B and 27B planners. If the 27B then approaches the oracle split, the leader's problem is prompt style, not ability.
+2. CEO with the CEO's instruction passed to workers unchanged (managers only merge), to separate the cost of rewriting from the cost of an extra merge.
+3. The remaining items from the dependence follow-ups' list (proportional merge budget, merge-needs-everything question, another model family, confidence intervals).
 
 ### Not yet run on the chain task
 
@@ -495,5 +550,5 @@ Critical-path output tokens: discover is the fastest model-run system (16-store 
 - Tell Lily about the switch to Gemma, the wide-task design, and the reversed interdependence prediction.
 - Check with Lia whether her runs depend on anything here. Nothing shared was changed.
 - The OpenRouter key was pasted into the chat. Rotate it after the project.
-- Code and results through 11-28, including the dependence follow-ups, are committed. `.venv-or/` in the repo is a local environment and should not be committed.
+- Code and results through 11-28, including the dependence follow-ups and the leader runs, are committed. `.venv-or/` in the repo is a local environment and should not be committed.
 - `__pycache__/` is tracked since commit b70e92e. It should be untracked and added to `.gitignore`.
