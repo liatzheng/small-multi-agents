@@ -200,6 +200,21 @@ MIN_JSON_WORK_PROMPT = (
     "it. Compute each field as it says. Then write a line starting with REPORT: followed by a "
     "JSON object in the form the instruction shows. Your team sees only what comes after REPORT:."
 )
+# Generic care: every agent that computes is asked to show its process, with nothing about how
+# to do the task. Without it, workers given the correct instruction wrote only the number
+# (median 8 output tokens) and were right on 0.51 of store totals.
+TRACE = ("Work carefully, and write out your process step by step, showing every calculation, "
+         "before you give your result.")
+TRACE_ANSWER_PROMPT = TRACE + " " + MIN_ANSWER_PROMPT
+TRACE_WORK_PROMPT = MIN_WORK_PROMPT.replace("Follow the instruction. ",
+                                            "Follow the instruction. " + TRACE + " ", 1)
+TRACE_JSON_WORK_PROMPT = MIN_JSON_WORK_PROMPT.replace("Compute each field as it says. ",
+                                                      "Compute each field as it says. " + TRACE + " ", 1)
+TRACE_RECONSTRUCT_PROMPT = MIN_RECONSTRUCT_PROMPT.replace(
+    "Combine the reports to answer the question. ",
+    "Combine the reports to answer the question. " + TRACE + " ", 1)
+TRACE_MERGE_PROMPT = MIN_MERGE_PROMPT.replace("covers all of their stores. ",
+                                              "covers all of their stores. " + TRACE + " ", 1)
 PEER_PLAN_PROMPT = MIN_PLAN_PROMPT.replace(
     "You are the orchestrator of a team.",
     "You are one of several peers on a team with no leader. Each peer proposes a worker "
@@ -280,7 +295,10 @@ SYSTEMS = ("single_agent", "ensemble", "hierarchy_oracle", "hierarchy_reconstruc
            "single_agent_min", "ensemble_min", "hierarchy_oracle_min", "hierarchy_min",
            "hierarchy_tree_min", "protocol_check_min", "peers_protocol_min",
            "hierarchy_reconstruct_min", "hierarchy_tree_reconstruct_min", "hierarchy_json_min",
-           "hierarchy_json_tree_min", "peers_tree_min")
+           "hierarchy_json_tree_min", "peers_tree_min", "single_agent_trace", "ensemble_trace",
+           "hierarchy_reconstruct_trace", "hierarchy_tree_reconstruct_trace", "hierarchy_trace",
+           "hierarchy_tree_trace", "hierarchy_json_trace", "hierarchy_json_tree_trace",
+           "peers_tree_trace")
 # The reconstructor's share is held back from the workers so they cannot starve it.
 RECONSTRUCT_SHARE = 4
 PLAN_SHARE = 8
@@ -715,7 +733,8 @@ def json_instructions(protocol):
     return work, work + f"\n\nHow to combine the reports: {protocol['merge']}"
 
 
-def json_steps(problem, budget, seed, tree=False):
+def json_steps(problem, budget, seed, tree=False, work_prompt=MIN_JSON_WORK_PROMPT,
+               merge_prompts=(MIN_RECONSTRUCT_PROMPT, MIN_MERGE_PROMPT)):
     """A planner writes JSON fields and a merge instruction, workers report JSON, agents merge."""
     example = problem["stores"][0]
     messages = [{"role": "system", "content": JSON_PLAN_PROMPT},
@@ -732,21 +751,21 @@ def json_steps(problem, budget, seed, tree=False):
     work, merge = json_instructions(protocol)
     held = budget // RECONSTRUCT_SHARE
     cap = (budget - reply["total_tokens"] - held) // len(problem["stores"])
-    yield from worker_steps(problem, work, cap, seed, calls, MIN_JSON_WORK_PROMPT)
+    yield from worker_steps(problem, work, cap, seed, calls, work_prompt)
     # As in schema_steps, JSON is recognisable on its own, so output without REPORT: still counts.
     reports = [next((c["report"] or (c["final_text"] if c["stop_reason"] == "stop" else None))
                     for c in calls if c["stage"] == "worker" and c["store"] == i)
                for i in range(1, len(problem["stores"]) + 1)]
     prediction, status = yield from merge_steps(
-        problem, merge, reports, budget, seed, calls, tree,
-        (MIN_RECONSTRUCT_PROMPT, MIN_MERGE_PROMPT))
+        problem, merge, reports, budget, seed, calls, tree, merge_prompts)
     fields = {**report_fields(calls), "protocol": protocol, "instruction": work}
     if status != "answered":
         fields["status"] = status
     return finish(problem, budget, calls, prediction, **fields)
 
 
-def peer_prose_steps(problem, budget, seed, tree=True):
+def peer_prose_steps(problem, budget, seed, tree=True, work_prompt=MIN_WORK_PROMPT,
+                     merge_prompts=(MIN_RECONSTRUCT_PROMPT, MIN_MERGE_PROMPT)):
     """No leader: PEERS workers each propose a prose instruction from their own ledger, the same
     peers vote, every store's worker follows the winner, and agents merge the reports."""
     k = len(problem["stores"])
@@ -797,10 +816,9 @@ def peer_prose_steps(problem, budget, seed, tree=True):
     instruction = proposals[winner - 1]
     held = budget // RECONSTRUCT_SHARE
     cap = (budget - sum(c["total_tokens"] for c in calls) - held) // k
-    reports = yield from worker_steps(problem, instruction, cap, seed, calls, MIN_WORK_PROMPT)
+    reports = yield from worker_steps(problem, instruction, cap, seed, calls, work_prompt)
     prediction, status = yield from merge_steps(
-        problem, instruction, reports, budget, seed, calls, tree,
-        (MIN_RECONSTRUCT_PROMPT, MIN_MERGE_PROMPT))
+        problem, instruction, reports, budget, seed, calls, tree, merge_prompts)
     fields = {**report_fields(calls), "instruction": instruction, "proposals": len(proposals),
               "winner": winner, "votes": dict(votes)}
     if status != "answered":
@@ -1510,6 +1528,29 @@ SOLVERS = {
     "hierarchy_json_tree_min": functools.partial(json_steps, tree=True),
     "peers_tree_min": peer_prose_steps,
 }
+_TRACE_MERGE = (TRACE_RECONSTRUCT_PROMPT, TRACE_MERGE_PROMPT)
+SOLVERS.update({
+    "single_agent_trace": functools.partial(single_steps, prompt=TRACE_ANSWER_PROMPT),
+    "ensemble_trace": functools.partial(ensemble_steps, prompt=TRACE_ANSWER_PROMPT),
+    "hierarchy_reconstruct_trace": functools.partial(
+        reconstruct_oracle_steps, work_prompt=TRACE_WORK_PROMPT, merge_prompts=_TRACE_MERGE),
+    "hierarchy_tree_reconstruct_trace": functools.partial(
+        reconstruct_oracle_steps, tree=True, work_prompt=TRACE_WORK_PROMPT,
+        merge_prompts=_TRACE_MERGE),
+    "hierarchy_trace": functools.partial(hierarchy_steps, plan_prompt=MIN_PLAN_PROMPT,
+                                         work_prompt=TRACE_WORK_PROMPT, merge_prompts=_TRACE_MERGE),
+    "hierarchy_tree_trace": functools.partial(hierarchy_steps, tree=True,
+                                              plan_prompt=MIN_PLAN_PROMPT,
+                                              work_prompt=TRACE_WORK_PROMPT,
+                                              merge_prompts=_TRACE_MERGE),
+    "hierarchy_json_trace": functools.partial(json_steps, work_prompt=TRACE_JSON_WORK_PROMPT,
+                                              merge_prompts=_TRACE_MERGE),
+    "hierarchy_json_tree_trace": functools.partial(json_steps, tree=True,
+                                                   work_prompt=TRACE_JSON_WORK_PROMPT,
+                                                   merge_prompts=_TRACE_MERGE),
+    "peers_tree_trace": functools.partial(peer_prose_steps, work_prompt=TRACE_WORK_PROMPT,
+                                          merge_prompts=_TRACE_MERGE),
+})
 
 
 def read_problems(path):
@@ -1585,7 +1626,9 @@ def main():
                "protocol_vote", "hierarchy_tree_checked", "protocol_check_checked",
                "protocol_vote_checked", "hierarchy_min", "hierarchy_tree_min",
                "protocol_check_min", "peers_protocol_min", "hierarchy_json_min",
-               "hierarchy_json_tree_min", "peers_tree_min"} & set(args.systems)
+               "hierarchy_json_tree_min", "peers_tree_min", "hierarchy_trace",
+               "hierarchy_tree_trace", "hierarchy_json_trace", "hierarchy_json_tree_trace",
+               "peers_tree_trace"} & set(args.systems)
     if planned and any(p.get("links") for p in problems):
         parser.error(f"{', '.join(sorted(planned))} cannot run problems with linked rows")
 
