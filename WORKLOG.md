@@ -726,6 +726,99 @@ Target accuracy, 4/8/16/32 stores, 32k, 12B.
 - `protocol_repair`: check, plus a store whose report is unreadable gets one more worker from the unused budget.
 - `protocol_vote`: repair, plus a second worker per store; where the two disagree a third breaks the tie.
 
+## 2026-11-29 afternoon: no designer method, agents do all merging, `results/ledger_min/` and `results/ledger_trace/`
+
+### Decisions (Natalia)
+
+- **No fixed prompt tells an agent how to do the task.** What to compute and how is the planner's job. Generic care is allowed: workers, mergers, and the single agent may be asked to work carefully and show their process.
+- **Merging is done by agents, not code.** Code only formats and routes messages: it turns a JSON protocol into the worker instruction, reads a JSON report written without `REPORT:`, and accepts a merge instruction written as a JSON object. Code-merge results above are references only.
+- **Narrative:** a ladder of self-organisation (single agent, leader with prose, leader with structured messages, leaderless peers, feedback loops) across task families (main set sums, merge-set questions, prose with returns), with accuracy and critical path.
+
+### Code-merge feedback ladder (run before the decision, reference only)
+
+`protocol_check`, `protocol_repair`, `protocol_vote` (designer prompts, code merge), 32k, 12B.
+
+| system | set | mean | crit |
+|---|---|---|---|
+| protocol (reduce) | main | 0.54 | 388 |
+| + check | main | 0.54 | 383 |
+| + repair | main | 0.55 | 375 |
+| + vote (second worker per store, third on disagreement) | main | 0.63 | 821 |
+| protocol (reduce) | merge | 0.44 | 456 |
+| + check | merge | 0.58 | 674 |
+
+- On the main set the 12B never wrote an invalid protocol, so check never fired. The base and check runs therefore sent the same requests with the same seeds. Their means agree (0.54) but per-cell results differ by up to 0.20 (30 problems per cell): this is the provider's run-to-run noise, and differences of that size between single cells are not evidence.
+- On the merge set, code's reason ("combine must be sum, min, or max, not 'count'...") fixed most invalid `distinct` protocols: 38/120 invalid against 120/120, accuracy 0.43 against 0.00.
+- Redundant workers help (+0.08 over repair) at about twice the critical path. `protocol_repair` on the merge set was stopped at 137/360 when code merge was dropped.
+
+### Prompt conditions for the agent-merged systems
+
+- **adding** (every result before this section): "step by step" plus "When you add a list of numbers, add them one at a time, writing each running total" in worker, merger, and single-agent prompts.
+- **none** (`_min` systems): role and communication format only. Planners are told: "Workers do exactly what your instruction says and nothing more, so the instruction must say how to work as well as what to report."
+- **trace** (`_trace` systems): none, plus for workers, mergers, and the single agent: "Work carefully, and write out your process step by step, showing every calculation, before you give your result." Planners as in none.
+
+Systems, all with agent merges: `single_agent`, the correct instruction with a tree of mergers (`hierarchy_tree_reconstruct`, the ceiling), a leader writing prose with a tree (`hierarchy_tree`), a leader writing JSON fields plus a merge instruction with a tree (`hierarchy_json_tree`: kinds `number`, `per_customer`, `names`), and three peers proposing prose instructions and voting, with a tree (`peers_tree`). Flat versions and the ensemble exist but were dropped from the queue for time.
+
+### Results, main set, 32k, 12B
+
+Mean target accuracy. The adding column is the closest earlier run: single agent at 16k (it uses about 2k tokens, so the budget does not bind), ceiling with a flat model merge.
+
+| system | none | trace | adding |
+|---|---|---|---|
+| single agent | 0.44 | 0.49 | 0.30 |
+| correct instruction, tree merge (ceiling) | 0.24 | **0.84** | 0.60 |
+| leader, prose, tree | 0.30 | **0.58** | 0.49 |
+| leader, JSON fields, tree | 0.12 | 0.35 | |
+| peers, prose, tree | 0.30 | running | |
+
+Trace, by width (4/8/16/32 stores):
+
+| system | total | average | customer totals | crit |
+|---|---|---|---|---|
+| single agent | 0.93/0.60/0.03/0.00 | 0.97/0.73/0.43/0.43 | 0.93/0.70/0.14/0.01 | 670 |
+| ceiling, tree | 0.97/0.97/0.87/0.67 | 0.93/0.83/0.93/0.97 | 0.97/0.99/0.93/0.06 | 990 |
+| leader, prose, tree | 0.80/0.77/0.67/0.27 | 0.77/0.50/0.50/0.17 | 0.97/0.86/0.71/0.00 | 1157 |
+| leader, JSON, tree | 0.87/0.67/0.60/0.30 | 0.57/0.27/0.33/0.20 | 0.16/0.17/0.03/0.00 | 1319 |
+
+**Why the team fails with no method.** Workers given the correct instruction ("Add up the amounts of all rows, keeping a running total. Report one line: total = <number>"):
+
+| | adding | none |
+|---|---|---|
+| store totals right | 0.99 | 0.51 |
+| median output tokens | 79 | 8 |
+| outputs with any working (> 40 tokens) | 0.78 | 0.00 |
+
+A typical none output is `REPORT: total = 30` for a true 31. The mergers are fine: when the workers' reports would sum to the right answer, the merger tree is right 0.95 of the time (adding, flat: 0.93), but only 0.23 of problems have right reports (adding: 0.51).
+
+**Why JSON loses once agents merge.** For customer totals, 22 of the 30 four-store protocols asked for a `names` list and one `number`, e.g. `{"customer": ["Kai", "Hana", "Fay", ...], "amount": 31}`, which loses who spent what. The mergers cannot rebuild per-customer totals from it. The prose leader asks for each customer's total (0.97 at 4 stores).
+
+**32-store customer totals** stay low even at the ceiling (0.06): in 1 of 30 problems all 32 workers' tables were right. Per-store slips compound; the mergers are not the limit.
+
+### Designer worker-prompt A/B (scratchpad `ab_checked.py`, recorded for completeness)
+
+Per store, 32-store problems, oracle instructions, scored the way the oracle merge reads reports: plain (adding), checked (adding replaced by "For each row, check every condition the instruction names before you use the row"), and checked plus adding.
+
+| prompt | csv total | csv distinct | prose total | prose distinct |
+|---|---|---|---|---|
+| plain | 0.98 | 0.52 | 0.62 | 0.40 |
+| checked | 0.64 | 0.66 | 0.23 | 0.69 |
+| checked + adding | 0.995 | 0.99 | 0.84 | 0.94 |
+
+Without the adding sentence, checked workers wrote a `REPORT:` line per running total, and the oracle merge read the first. These are designer prompts, so under the decisions above they measure how much the worker layer matters, not a system.
+
+### Findings so far
+
+1. **With generic care, decomposition with agent merges works well.** The ceiling reaches 0.84 against 0.49 for the single agent, above every designer-prompt result (oracle with code merge 0.68, 27B single agent 0.66).
+2. **A self-planned team beats the single agent without any task hints.** The leader's prose tree reaches 0.58 against 0.49. The gain is at 8-16 stores (16-store customer totals 0.71 against 0.14), and it costs 1.7 times the single agent's critical path.
+3. **The gap to the ceiling is planning.** 0.58 against 0.84, mostly averages (0.50 against 0.83-0.93 at 8-16 stores) and 32 stores.
+4. **Showing work is the precondition.** With no method, every split system collapses on totals (0.00-0.10), while the single agent stays at 0.44. The trace sentence adds 0.60 to the ceiling and 0.05 to the single agent.
+5. **Structured messages reverse under agent merging.** With code merge JSON beat prose (0.59 against 0.49); with agents merging and the leader choosing the fields, JSON loses (0.35 against 0.58), because a fixed menu of shapes led the 12B to lossy messages.
+6. **The old adding sentence handicapped the single agent** (0.30 with it, 0.44 without), so earlier hierarchy-vs-single gaps were inflated.
+
+### Running at the time of writing
+
+`core.sh`: peers tree on the main set, then the five core trace systems on the merge set and the prose set, then the remaining no-method runs. Scratchpad queues `minimal.sh`, `agents.sh`, `trace.sh` were stopped and replaced; finished files were kept and resumed.
+
 ### Not yet run on the chain task
 
 - More groups per cell.
@@ -736,5 +829,5 @@ Target accuracy, 4/8/16/32 stores, 32k, 12B.
 - Tell Lily about the switch to Gemma, the wide-task design, and the reversed interdependence prediction.
 - Check with Lia whether her runs depend on anything here. Nothing shared was changed.
 - The OpenRouter key was pasted into the chat. Rotate it after the project.
-- Code and results through 11-28, including the dependence follow-ups, the leader runs, and the protocol runs, are committed. `.venv-or/` in the repo is a local environment and should not be committed.
+- Code and results through 11-29 midday are committed; results of runs still going are committed when they finish. `.venv-or/` in the repo is a local environment and should not be committed.
 - `__pycache__/` is tracked since commit b70e92e. It should be untracked and added to `.gitignore`.
