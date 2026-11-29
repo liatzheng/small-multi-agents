@@ -24,7 +24,19 @@ QUESTION_TYPES = ("total", "average", "customer_totals")
 MERGE_TYPES = ("top_customer", "above", "distinct")
 
 
-def question(kind, category, names, threshold=None, big=None):
+# Prose rows: the same sale written in several ways, and returns that take an amount back.
+SALE_FORMS = ["{n} bought {c} for {a}.", "{n} spent {a} on {c}.", "A {c} sale of {a} to {n}.",
+              "{n} paid {a} for some {c}.", "Sold {c} to {n} for {a}."]
+RETURN_FORMS = ["{n} returned {c} worth {a}.", "Refund of {a} to {n} for {c}.",
+                "{n} brought back {c} and got {a} back."]
+
+
+def prose_row(name, category, amount, rng):
+    forms = SALE_FORMS if amount > 0 else RETURN_FORMS
+    return rng.choice(forms).format(n=name, c=category, a=abs(amount))
+
+
+def question(kind, category, names, threshold=None, big=None, returns=False):
     if kind == "top_customer":
         return ("Which customer has the largest total across all stores?", "Answer: <customer>")
     if kind == "above":
@@ -32,8 +44,12 @@ def question(kind, category, names, threshold=None, big=None):
                 "Answer: <number>")
     if kind == "distinct":
         return (f"How many different customers made at least one {category} purchase with an "
-                f"amount of {big} or more, in any store?", "Answer: <number>")
+                f"amount of {big} or more, in any store?"
+                + (" Returns do not count as purchases." if returns else ""), "Answer: <number>")
     if kind == "total":
+        if returns:
+            return ("What is the net total across all stores, with sales added and returns "
+                    "subtracted?", "Answer: <number>")
         return "What is the total of all amounts across all stores?", "Answer: <number>"
     if kind == "average":
         return (f"What is the average amount of a {category} sale across all stores, "
@@ -42,8 +58,19 @@ def question(kind, category, names, threshold=None, big=None):
             f"{', '.join(names)}.", "Answer: " + ", ".join(f"{n} = <total>" for n in names))
 
 
-def oracle_instruction(kind, category, big=None):
+def oracle_instruction(kind, category, big=None, returns=False):
     """The worker instruction a correct plan gives, and the report line(s) it asks for."""
+    if returns:
+        if kind == "distinct":
+            return (f"Go through the lines and list each customer who has a {category} sale (not "
+                    f"a return) of {big} or more.\n"
+                    "Report one line: customers = <names separated by commas>, or customers = none")
+        if kind == "total":
+            return ("Go through the lines, adding each sale's amount and subtracting each "
+                    "return's amount, keeping a running total.\nReport one line: total = <number>")
+        return ("Keep a separate running total for each customer: go through the lines in order, "
+                "adding each sale's amount to that customer and subtracting each return's.\n"
+                "Report one line per customer who appears: <customer> = <total>")
     if kind == "distinct":
         return (f"Go through the rows and list each customer who has a {category} row with an "
                 f"amount of {big} or more.\n"
@@ -96,7 +123,8 @@ def row_text(name, category, amount, source, link_amount="tenth"):
 
 
 def generate_ledger_problems(groups, seed, stores, rows, customers, max_amount, kinds,
-                             linked=0, depths=(None,), link_amount="tenth"):
+                             linked=0, depths=(None,), link_amount="tenth", style="csv",
+                             returns=0.0):
     """Yield one problem per group, depth, and question type; depth None means no linked rows."""
     if groups < 1 or stores < 2 or rows < 1 or max_amount < 2:
         raise ValueError("--groups and --rows must be positive, --stores at least 2, "
@@ -108,13 +136,22 @@ def generate_ledger_problems(groups, seed, stores, rows, customers, max_amount, 
             raise ValueError("--linked must be 1 to --stores minus 1, and --depths 0 to --linked")
         if "average" in kinds:
             raise ValueError("linked rows support only the total and customer_totals questions")
+    if (style != "csv" or returns) and depths != (None,):
+        raise ValueError("prose rows and returns do not support linked rows")
+    if returns and "average" in kinds:
+        raise ValueError("returns have no agreed average; drop the average question")
     rng = random.Random(seed)
+    # Separate draws, so prose and returns leave the ledgers of the same seed unchanged.
+    style_rng = random.Random(f"{seed}:style")
     group_id = 0
     while group_id < groups:
         names = rng.sample(CUSTOMERS, customers)
         ledgers = [[(rng.choice(names), rng.choice(CATEGORIES), rng.randint(1, max_amount))
                     for _ in range(rows)] for _ in range(stores)]
         category = rng.choice(CATEGORIES)
+        if returns:
+            ledgers = [[(n, c, -a if style_rng.random() < returns else a) for n, c, a in ledger]
+                       for ledger in ledgers]
         # An absent category has no average; draw again.
         if not any(cat == category for ledger in ledgers for _, cat, _ in ledger):
             continue
@@ -146,8 +183,13 @@ def generate_ledger_problems(groups, seed, stores, rows, customers, max_amount, 
                     spent[name] = spent.get(name, 0) + amount
             picked = [a for ledger in full for _, cat, a, _ in ledger if cat == category]
             present = sorted(spent)
-            texts = [f"Store {i}:\n" + "\n".join(row_text(*row, link_amount) for row in ledger)
-                     for i, ledger in enumerate(full, start=1)]
+            if style == "prose":
+                texts = [f"Store {i}:\n" + "\n".join(prose_row(n, c, a, style_rng)
+                                                    for n, c, a, _ in ledger)
+                         for i, ledger in enumerate(full, start=1)]
+            else:
+                texts = [f"Store {i}:\n" + "\n".join(row_text(*row, link_amount) for row in ledger)
+                         for i, ledger in enumerate(full, start=1)]
             # The threshold is the mean customer total, so about half the customers are above it.
             threshold = sum(spent.values()) // len(spent)
             big = max_amount - 1
@@ -161,10 +203,12 @@ def generate_ledger_problems(groups, seed, stores, rows, customers, max_amount, 
                 "customer_totals": (present, [spent[n] for n in present]),
             }
             intro = "Each row is customer, category, amount."
+            if style == "prose":
+                intro = "Each line is one sale or return, written as a sentence."
             if links:
                 intro += " A store's total is the sum of all its amounts."
             for kind in kinds:
-                text, form = question(kind, category, present, threshold, big)
+                text, form = question(kind, category, present, threshold, big, returns > 0)
                 prompt = (f"Below are the sales ledgers of {stores} stores. {intro}\n\n"
                           + "\n\n".join(texts) + f"\n\n{text}")
                 targets, answer = answers[kind]
@@ -173,10 +217,12 @@ def generate_ledger_problems(groups, seed, stores, rows, customers, max_amount, 
                     "customers": customers, "max_amount": max_amount, "category": category,
                     "question": text, "answer_format": form, "prompt": prompt, "stores": texts,
                     "targets": targets, "answer": answer,
-                    "oracle_instruction": oracle_instruction(kind, category, big),
+                    "oracle_instruction": oracle_instruction(kind, category, big, returns > 0),
                 }
                 if kind == "above":
                     record["threshold"] = threshold
+                if style != "csv" or returns:
+                    record.update({"style": style, "returns": returns})
                 if depth is not None:
                     record.update({"linked": linked, "depth": depth, "links": links,
                                    "store_totals": [sum(a for _, _, a, _ in l) for l in full]})
@@ -196,6 +242,10 @@ def main():
     parser.add_argument("--max-amount", type=int, default=9, help="largest sale amount (smallest is 1)")
     parser.add_argument("--types", nargs="+", choices=QUESTION_TYPES + MERGE_TYPES,
                         default=list(QUESTION_TYPES))
+    parser.add_argument("--style", choices=("csv", "prose"), default="csv",
+                        help="rows as 'customer, category, amount' or as varied sentences")
+    parser.add_argument("--returns", type=float, default=0.0,
+                        help="share of rows that are returns, which subtract their amount")
     parser.add_argument("--linked", type=int, default=0,
                         help="stores with a row worth one tenth of another store's total")
     parser.add_argument("--depths", nargs="+", type=int,
@@ -207,7 +257,7 @@ def main():
         for problem in generate_ledger_problems(
                 args.groups, args.seed, args.stores, args.rows, args.customers,
                 args.max_amount, args.types, args.linked, tuple(args.depths or [None]),
-                args.link_amount):
+                args.link_amount, args.style, args.returns):
             print(json.dumps(problem))
     except ValueError as error:
         parser.error(str(error))

@@ -135,6 +135,13 @@ ROWS = ("Go through the ledger one row at a time, in order: for each row, write 
 SCHEMA_ROW_WORK_PROMPT = SCHEMA_WORK_PROMPT.replace("step by step. ", "step by step. " + ROWS, 1)
 ROW_WORK_PROMPT = WORK_PROMPT.replace("step by step. ", "step by step. " + ROWS.replace(
     "of each field it changes", "it changes"), 1)
+# Every wording that made workers copy rows hurt filters (category, amount). Asking them to
+# check each condition helped filters but, without the adding sentence, workers wrote a REPORT:
+# line per running total; with both, 32-store workers were right on 0.99 of csv totals and
+# filters and 0.84-0.94 of prose ones (plain: 0.98, 0.52, 0.62, 0.40).
+CHECK_ROWS = "For each row, check every condition the instruction names before you use the row."
+CHECKED_WORK_PROMPT = WORK_PROMPT.replace(ADDING, ADDING + " " + CHECK_ROWS, 1)
+SCHEMA_CHECKED_WORK_PROMPT = SCHEMA_WORK_PROMPT.replace(ADDING, ADDING + " " + CHECK_ROWS, 1)
 RECONSTRUCT_PROMPT = (
     "You are the reconstructor on a team. Each worker followed the instruction below on one "
     "store's ledger and wrote a report. You cannot see the ledgers. Combine the reports to "
@@ -212,7 +219,9 @@ SYSTEMS = ("single_agent", "ensemble", "hierarchy_oracle", "hierarchy_reconstruc
            "hierarchy_discover", "hierarchy_ceo", "hierarchy_brief", "hierarchy_brief_tree",
            "hierarchy_pilot", "hierarchy_pilot_tree", "hierarchy_schema", "peers_schema",
            "hierarchy_oracle_rows", "hierarchy_tree_rows", "hierarchy_schema_rows",
-           "peers_schema_rows", "hierarchy_protocol", "peers_protocol")
+           "peers_schema_rows", "hierarchy_protocol", "peers_protocol", "protocol_check",
+           "protocol_repair", "protocol_vote", "hierarchy_oracle_checked",
+           "hierarchy_tree_checked", "protocol_check_checked", "protocol_vote_checked")
 # The reconstructor's share is held back from the workers so they cannot starve it.
 RECONSTRUCT_SHARE = 4
 PLAN_SHARE = 8
@@ -714,40 +723,59 @@ def parse_protocol(text, reduce=False):
 
     With reduce, the protocol also says how per-customer formula values become the answer.
     """
+    return check_protocol(text, reduce)[0]
+
+
+def check_protocol(text, reduce=False):
+    """Return (protocol, None), or (None, what is wrong) in words a planner can act on."""
     spec = json_object(text)
     if not spec or not isinstance(spec.get("fields"), list) or not isinstance(spec.get("answer"), str):
-        return None
+        return None, ("no JSON object with a \"fields\" list and an \"answer\" string was found")
     if reduce and spec.get("reduce", "none") not in REDUCES:
-        return None
+        return None, f"\"reduce\" must be one of {', '.join(REDUCES)}, not {spec.get('reduce')!r}"
     fields = {}
     for field in spec["fields"]:
         if not isinstance(field, dict):
-            return None
+            return None, "each entry of \"fields\" must be an object"
         name, kind, combine = field.get("name"), field.get("kind"), field.get("combine", "sum")
-        if not (isinstance(name, str) and name.isidentifier()
-                and kind in ("number", "per_customer") and combine in SCHEMA_COMBINE):
-            return None
+        if not (isinstance(name, str) and name.isidentifier()):
+            return None, f"field name {name!r} is not a short identifier"
+        if kind not in ("number", "per_customer"):
+            return None, f"field {name}: kind must be number or per_customer, not {kind!r}"
+        if combine not in SCHEMA_COMBINE:
+            return None, (f"field {name}: combine must be sum, min, or max, not {combine!r}; "
+                          "to count rows or customers, have workers report counts and sum them, "
+                          "or report 1 or 0 and combine with max")
         fields[name] = {"kind": kind, "combine": combine, "compute": str(field.get("compute", ""))}
+    if not fields:
+        return None, "the protocol has no fields"
     try:
         formula = ast.parse(spec["answer"], mode="eval")
     except SyntaxError:
-        return None
+        return None, f"the answer formula {spec['answer']!r} is not a valid arithmetic expression"
     nodes = list(ast.walk(formula))
     allowed = FORMULA_NODES + ((ast.Compare,) + tuple(COMPARE) if reduce else ())
-    if not fields or not all(isinstance(n, allowed) for n in nodes):
-        return None
+    if any(isinstance(n, ast.Call) for n in nodes):
+        return None, ("the answer formula calls a function; it may use only field names, "
+                      "numbers, + - * /" + (", > >= < <=" if reduce else "") + " and parentheses, "
+                      "because code already combines fields across stores"
+                      + (" and \"reduce\" does any counting or picking" if reduce else ""))
+    if not all(isinstance(n, allowed) for n in nodes):
+        return None, ("the answer formula may use only field names, numbers, + - * /"
+                      + (", > >= < <=" if reduce else "") + " and parentheses")
     if any(isinstance(n, ast.Compare) and len(n.ops) != 1 for n in nodes):
-        return None
-    if any(isinstance(n, ast.Name) and n.id not in fields for n in nodes):
-        return None
+        return None, "the answer formula chains comparisons; use one comparison"
+    unknown = sorted({n.id for n in nodes if isinstance(n, ast.Name) and n.id not in fields})
+    if unknown:
+        return None, f"the answer formula uses {', '.join(unknown)}, which is not a field name"
     if any(isinstance(n, ast.Constant) and (isinstance(n.value, bool)
                                             or not isinstance(n.value, (int, float)))
            for n in nodes):
-        return None
+        return None, "the answer formula has a constant that is not a number"
     protocol = {"fields": fields, "answer": spec["answer"]}
     if reduce:
         protocol["reduce"] = spec.get("reduce", "none")
-    return protocol
+    return protocol, None
 
 
 def protocol_instruction(protocol):
@@ -875,6 +903,111 @@ def schema_steps(problem, budget, seed, work_prompt=SCHEMA_WORK_PROMPT, reduce=F
     fields = {**report_fields(calls), "protocol": protocol, "instruction": instruction,
               "valid_reports": sum(v is not None for v in values) / len(values)}
     if None in values:
+        fields["status"] = "bad_report"
+    elif prediction is None:
+        fields["status"] = "bad_formula"
+    return finish(problem, budget, calls, prediction, **fields)
+
+
+CHECK_PROMPT = ("Code rejected this protocol: {error}. Write the corrected protocol. "
+                "Return only the JSON.")
+
+
+def comparable(values):
+    """A worker's fields with zero entries dropped, so two reports of one store can be compared."""
+    return {n: {c: x for c, x in v.items() if x} if isinstance(v, dict) else v
+            for n, v in values.items()}
+
+
+def ladder_steps(problem, budget, seed, check=False, repair=False, vote=False,
+                 work_prompt=SCHEMA_WORK_PROMPT):
+    """The reduce protocol with code-to-model feedback added step by step.
+
+    check: a rejected protocol goes back to the planner once with code's reason.
+    repair: a store whose report is unreadable gets one more worker from the unused budget.
+    vote: every store gets a second worker; where the two disagree, a third breaks the tie.
+    """
+    k = len(problem["stores"])
+    example = problem["stores"][0]
+    messages = [{"role": "system", "content": PROTOCOL_PROMPT},
+                {"role": "user", "content": f"There are {problem['width']} stores with "
+                                            f"{problem['rows']} rows each. One ledger looks like "
+                                            f"this:\n{example}\n\nQuestion: {problem['question']}"}]
+    (reply,) = yield [{"messages": messages, "cap": budget // PLAN_SHARE, "seed": seed,
+                       "job": "plan"}]
+    calls = [{"stage": "planner", "messages": messages, **reply}]
+    protocol, error = (check_protocol(reply["final_text"], True) if reply["stop_reason"] == "stop"
+                       else (None, None))
+    if protocol is None and check and error:
+        # The cap check counts only a system and a user message, so the retry is one user turn.
+        retry = [messages[0], {"role": "user", "content": messages[1]["content"]
+                               + "\n\nYour protocol:\n" + reply["final_text"] + "\n\n"
+                               + CHECK_PROMPT.format(error=error)}]
+        (reply,) = yield [{"messages": retry, "cap": budget // PLAN_SHARE, "seed": seed + 1,
+                           "job": "plan"}]
+        calls.append({"stage": "planner_retry", "messages": retry, **reply, "error": error})
+        protocol, error = (check_protocol(reply["final_text"], True)
+                           if reply["stop_reason"] == "stop" else (None, None))
+    if protocol is None:
+        status = "invalid_plan" if reply["stop_reason"] == "stop" else reply["stop_reason"]
+        return finish(problem, budget, calls, None, status=status, failed_stage="planner",
+                      plan_error=error)
+    instruction = protocol_instruction(protocol)
+    used = sum(c["total_tokens"] for c in calls)
+    cap = (budget - used) // k
+
+    def run(stores, cap, seed, stage):
+        """One parallel round of workers on the given stores; returns their parsed values."""
+        requests = [{"messages": [{"role": "system", "content": work_prompt},
+                                  {"role": "user",
+                                   "content": f"{instruction}\n\n{problem['stores'][i - 1]}"}],
+                     "cap": cap, "seed": seed + i} for i in stores]
+        replies = yield requests
+        out = {}
+        for i, request, r in zip(stores, requests, replies):
+            report = extract_report(r["final_text"]) if r["stop_reason"] == "stop" else None
+            text = report or (r["final_text"] if r["stop_reason"] == "stop" else None)
+            out[i] = schema_values(text, protocol)
+            calls.append({"stage": stage, "store": i, "messages": request["messages"], **r,
+                          "status": reply_status(r, report), "report": report,
+                          "valid": out[i] is not None})
+        return out
+
+    def left(n):
+        # What the calls so far have not spent, split over n workers, never above the first cap.
+        return min(cap, (budget - sum(c["total_tokens"] for c in calls)) // max(n, 1))
+
+    first = yield from run(range(1, k + 1), cap, seed, "worker")
+    values = dict(first)
+    if vote:
+        second = yield from run(range(1, k + 1), left(k), seed + 1000, "second")
+        split = []
+        for i in range(1, k + 1):
+            a, b = first[i], second[i]
+            if a is not None and b is not None and comparable(a) == comparable(b):
+                continue
+            if a is None and b is not None:
+                values[i] = b
+            # Two readable reports that differ, or two unreadable ones, need a third.
+            if (a is None) == (b is None):
+                split.append(i)
+        if split:
+            third = yield from run(split, left(len(split)), seed + 2000, "tiebreak")
+            for i in split:
+                c, readable = third[i], [v for v in (first[i], second[i]) if v is not None]
+                agree = [v for v in readable if c is not None and comparable(v) == comparable(c)]
+                values[i] = agree[0] if agree else (readable[0] if readable else c)
+    if repair:
+        broken = [i for i in range(1, k + 1) if values[i] is None]
+        if broken and left(len(broken)) > 0:
+            fixed = yield from run(broken, left(len(broken)), seed + 3000, "repair")
+            values.update({i: v for i, v in fixed.items() if v is not None})
+    ordered = [values[i] for i in range(1, k + 1)]
+    prediction = None if None in ordered else schema_answer(problem, protocol, ordered)
+    fields = {**report_fields(calls), "protocol": protocol, "instruction": instruction,
+              "valid_reports": sum(v is not None for v in ordered) / k,
+              "plan_retried": any(c["stage"] == "planner_retry" for c in calls)}
+    if None in ordered:
         fields["status"] = "bad_report"
     elif prediction is None:
         fields["status"] = "bad_formula"
@@ -1158,6 +1291,16 @@ SOLVERS = {
     # The row prompt helps sums but hurt a filter's per-store lists, so these keep the plain one.
     "hierarchy_protocol": functools.partial(schema_steps, reduce=True),
     "peers_protocol": functools.partial(peer_steps, reduce=True),
+    "protocol_check": functools.partial(ladder_steps, check=True),
+    "protocol_repair": functools.partial(ladder_steps, check=True, repair=True),
+    "protocol_vote": functools.partial(ladder_steps, check=True, repair=True, vote=True),
+    "hierarchy_oracle_checked": functools.partial(oracle_steps, work_prompt=CHECKED_WORK_PROMPT),
+    "hierarchy_tree_checked": functools.partial(hierarchy_steps, tree=True,
+                                                work_prompt=CHECKED_WORK_PROMPT),
+    "protocol_check_checked": functools.partial(ladder_steps, check=True,
+                                                work_prompt=SCHEMA_CHECKED_WORK_PROMPT),
+    "protocol_vote_checked": functools.partial(ladder_steps, check=True, repair=True, vote=True,
+                                               work_prompt=SCHEMA_CHECKED_WORK_PROMPT),
 }
 
 
@@ -1230,7 +1373,9 @@ def main():
                "hierarchy_brief_tree", "hierarchy_pilot", "hierarchy_pilot_tree",
                "hierarchy_schema", "peers_schema", "hierarchy_tree_rows",
                "hierarchy_schema_rows", "peers_schema_rows", "hierarchy_protocol",
-               "peers_protocol"} & set(args.systems)
+               "peers_protocol", "protocol_check", "protocol_repair",
+               "protocol_vote", "hierarchy_tree_checked", "protocol_check_checked",
+               "protocol_vote_checked"} & set(args.systems)
     if planned and any(p.get("links") for p in problems):
         parser.error(f"{', '.join(sorted(planned))} cannot run problems with linked rows")
 
