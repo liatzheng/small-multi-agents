@@ -1,6 +1,7 @@
 """Run the single agent, ensemble, and hierarchies on ledger aggregation problems through OpenRouter."""
 
 import argparse
+import ast
 import functools
 import json
 import math
@@ -42,6 +43,64 @@ BRIEF_PLAN_PROMPT = PLAN_PROMPT[:-len("Return only the instruction.")] + (
     "reconstructor needs, nothing more. Workers write out their working and then their report "
     "after REPORT:, so do not tell them to leave out their working or to drop the REPORT: line. "
     "Return only the instruction."
+)
+REVISE_PROMPT = (
+    "You are the orchestrator of a team. The data is the sales ledgers of several stores; each "
+    "row is customer, category, amount. You wrote the instruction below for the workers, and "
+    "one worker tried it on the ledger below. A reconstructor will see the question, the "
+    "instruction, and every worker's report, but not the ledgers, and must answer the question "
+    "from the reports alone. Check the worker's working and report against the ledger: is the "
+    "report correct, and does it hold what the reconstructor needs? Then write the final "
+    "instruction for all workers, fixing anything that went wrong or was unclear. Do not "
+    "answer the question. Return only the final instruction."
+)
+# Code merges schema reports, so the leader writes a protocol rather than prose: fields each
+# worker fills, how each combines across stores, and a formula from the combined fields to the
+# answer. Combining is limited to sum, min, and max, which code can do without the ledgers.
+SCHEMA_PROMPT = (
+    "You are the orchestrator of a team. The data is the sales ledgers of several stores; each "
+    "row is customer, category, amount. Each worker will receive one store's ledger and your "
+    "protocol, nothing else, and report the protocol's fields. Code, not a model, then combines "
+    "the reports: it combines each field across all stores as the field says (sum, min, or "
+    "max), and computes the answer from the combined fields with your formula. Write the "
+    "protocol as JSON with two keys. \"fields\": a list of objects with \"name\" (a short "
+    "identifier), \"kind\" (\"number\", or \"per_customer\" for one number per customer), "
+    "\"combine\" (\"sum\", \"min\", or \"max\"), and \"compute\" (a complete instruction a worker "
+    "can follow with only its ledger: which rows to use and what to add or count). \"answer\": "
+    "an arithmetic formula over the field names using only + - * / and parentheses; write no "
+    "functions such as sum or floor, because code already combines each field across stores "
+    "and rounds the result down to a whole number. If the question asks for one number per "
+    "customer, use per_customer fields: the formula is then applied to each customer, with "
+    "each per_customer field standing for that customer's combined value. A per_customer field "
+    "is one field whose value maps every customer to a number, so do not make one field per "
+    "customer. For example, for "
+    "the question \"What is the largest single amount across all stores?\" a protocol is "
+    "{\"fields\": [{\"name\": \"largest\", \"kind\": \"number\", \"combine\": \"max\", "
+    "\"compute\": \"the largest amount of any row in your ledger\"}], \"answer\": \"largest\"}. "
+    "Do not answer the question. Return only the JSON."
+)
+PEER_PROMPT = SCHEMA_PROMPT.replace(
+    "You are the orchestrator of a team.",
+    "You are one of several peers on a team with no leader. Each peer proposes a protocol from "
+    "the ledger it sees, and the peers then vote for one.", 1)
+VOTE_PROMPT = (
+    "You are one of several peers on a team with no leader. The data is the sales ledgers of "
+    "several stores; each row is customer, category, amount. The peers proposed the protocols "
+    "below. The chosen protocol goes to every worker with one store's ledger, and code then "
+    "combines each field across all stores as the field says and computes the answer with the "
+    "protocol's formula, rounded down. Check each protocol against the question and the ledger "
+    "you see: would it give the right answer? Think it through, then end with a line VOTE: "
+    "<number> naming the best protocol."
+)
+VOTE = re.compile(r"vote[*_\s]*:[*_\s]*#?(\d+)", re.I)
+# Three proposers give a majority without paying for one proposal per store at 32 stores.
+PEERS = 3
+SCHEMA_WORK_PROMPT = (
+    "You are a worker on a team. You see one store's ledger and a list of fields to compute "
+    "from it. Compute each field step by step. " + ADDING + " Then write a line starting with "
+    "REPORT: followed by a JSON object with one key per field name: a number for a number "
+    "field, and for a per_customer field an object mapping each customer who appears in your "
+    "ledger to their number. Your team sees only what comes after REPORT:."
 )
 RECONSTRUCT_PROMPT = (
     "You are the reconstructor on a team. Each worker followed the instruction below on one "
@@ -117,7 +176,8 @@ CEO_MERGE_SHARE = 8
 MANAGER_SHARE = 4
 SYSTEMS = ("single_agent", "ensemble", "hierarchy_oracle", "hierarchy_reconstruct", "hierarchy",
            "hierarchy_tree_reconstruct", "hierarchy_tree", "hierarchy_schedule",
-           "hierarchy_discover", "hierarchy_ceo", "hierarchy_brief", "hierarchy_brief_tree")
+           "hierarchy_discover", "hierarchy_ceo", "hierarchy_brief", "hierarchy_brief_tree",
+           "hierarchy_pilot", "hierarchy_pilot_tree", "hierarchy_schema", "peers_schema")
 # The reconstructor's share is held back from the workers so they cannot starve it.
 RECONSTRUCT_SHARE = 4
 PLAN_SHARE = 8
@@ -265,7 +325,7 @@ def store_total(problem, report):
     return sum(values.values()) if values else None
 
 
-def worker_steps(problem, instruction, cap, seed, calls):
+def worker_steps(problem, instruction, cap, seed, calls, system=WORK_PROMPT):
     """Give every store's ledger to its own worker, one parallel round per link level.
 
     A store with a linked row waits for the store it refers to, and its worker is told that
@@ -287,7 +347,7 @@ def worker_steps(problem, instruction, cap, seed, calls):
                          f"Store {source}'s total is unknown: its report is missing.")
                 content += (f"\n\n{given} It is not a row of this ledger; use it only to work "
                             f"out the amount of the row that refers to Store {source}.")
-            messages = [{"role": "system", "content": WORK_PROMPT},
+            messages = [{"role": "system", "content": system},
                         {"role": "user", "content": content}]
             requests.append({"messages": messages, "cap": cap, "seed": seed + i})
         replies = yield requests
@@ -503,6 +563,305 @@ def hierarchy_steps(problem, budget, seed, tree=False, plan_prompt=PLAN_PROMPT):
     return finish(problem, budget, calls, prediction, **fields)
 
 
+def pilot_steps(problem, budget, seed, tree=False):
+    """As hierarchy, but one worker first tries the draft instruction on the planner's example
+    ledger, and the planner checks that worker's output and revises the instruction."""
+    example = problem["stores"][0]
+    k = len(problem["stores"])
+    messages = [{"role": "system", "content": PLAN_PROMPT},
+                {"role": "user", "content": f"There are {k} stores with {problem['rows']} rows "
+                                            f"each. One ledger looks like this:\n{example}\n\n"
+                                            f"Question: {problem['question']}"}]
+    (reply,) = yield [{"messages": messages, "cap": budget // PLAN_SHARE, "seed": seed,
+                       "job": "plan"}]
+    calls = [{"stage": "planner", "messages": messages, **reply}]
+    draft = reply["final_text"] if reply["stop_reason"] == "stop" else ""
+    if not draft:
+        status = "invalid_plan" if reply["stop_reason"] == "stop" else reply["stop_reason"]
+        return finish(problem, budget, calls, None, status=status, failed_stage="planner")
+    held = budget // RECONSTRUCT_SHARE
+    # The pilot gets a worker's share, counting it as one more store.
+    cap = (budget - reply["total_tokens"] - held - budget // PLAN_SHARE) // (k + 1)
+    messages = [{"role": "system", "content": WORK_PROMPT},
+                {"role": "user", "content": f"{draft}\n\n{example}"}]
+    (pilot,) = yield [{"messages": messages, "cap": cap, "seed": seed + 1}]
+    calls.append({"stage": "pilot", "messages": messages, **pilot,
+                  "status": reply_status(pilot, extract_report(pilot["final_text"] or ""))})
+    output = pilot["final_text"] or ""
+    if pilot["stop_reason"] != "stop":
+        output += "\n(The worker ran out of tokens here.)"
+    messages = [{"role": "system", "content": REVISE_PROMPT},
+                {"role": "user", "content": f"Question: {problem['question']}\n\nYour "
+                                            f"instruction:\n{draft}\n\nThe ledger:\n{example}"
+                                            f"\n\nThe worker's output:\n{output}"}]
+    (revision,) = yield [{"messages": messages, "cap": budget // PLAN_SHARE, "seed": seed + 2,
+                          "job": "plan"}]
+    calls.append({"stage": "reviser", "messages": messages, **revision})
+    # A failed revision leaves the draft in place rather than ending the run.
+    revised = revision["stop_reason"] == "stop" and bool(revision["final_text"].strip())
+    instruction = revision["final_text"] if revised else draft
+    spent = sum(c["total_tokens"] for c in calls)
+    cap = (budget - spent - held) // k
+    reports = yield from worker_steps(problem, instruction, cap, seed + 2, calls)
+    prediction, status = yield from merge_steps(
+        problem, instruction, reports, budget, seed + 2, calls, tree)
+    fields = {**report_fields(calls), "instruction": instruction, "draft_instruction": draft,
+              "revised": revised}
+    if status != "answered":
+        fields["status"] = status
+    return finish(problem, budget, calls, prediction, **fields)
+
+
+SCHEMA_COMBINE = {"sum": sum, "min": min, "max": max}
+FORMULA_NODES = (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Name, ast.Load, ast.Constant,
+                 ast.Add, ast.Sub, ast.Mult, ast.Div, ast.USub)
+ARITHMETIC = {ast.Add: lambda a, b: a + b, ast.Sub: lambda a, b: a - b,
+              ast.Mult: lambda a, b: a * b, ast.Div: lambda a, b: a / b}
+
+
+def json_objects(text):
+    """Yield each top-level JSON object in text, ignoring prose and code fences around them."""
+    decoder = json.JSONDecoder()
+    start = text.find("{")
+    while start != -1:
+        try:
+            value, end = decoder.raw_decode(text, start)
+        except ValueError:
+            value, end = None, start + 1
+        if isinstance(value, dict):
+            yield value
+        start = text.find("{", end)
+
+
+def json_object(text):
+    return next(json_objects(text), None)
+
+
+def as_number(value):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return value
+    if isinstance(value, str):
+        try:
+            return float(value.replace(",", ""))
+        except ValueError:
+            return None
+    return None
+
+
+def parse_protocol(text):
+    """Read a planner's JSON protocol, or None if a field or the answer formula is malformed."""
+    spec = json_object(text)
+    if not spec or not isinstance(spec.get("fields"), list) or not isinstance(spec.get("answer"), str):
+        return None
+    fields = {}
+    for field in spec["fields"]:
+        if not isinstance(field, dict):
+            return None
+        name, kind, combine = field.get("name"), field.get("kind"), field.get("combine", "sum")
+        if not (isinstance(name, str) and name.isidentifier()
+                and kind in ("number", "per_customer") and combine in SCHEMA_COMBINE):
+            return None
+        fields[name] = {"kind": kind, "combine": combine, "compute": str(field.get("compute", ""))}
+    try:
+        formula = ast.parse(spec["answer"], mode="eval")
+    except SyntaxError:
+        return None
+    nodes = list(ast.walk(formula))
+    if not fields or not all(isinstance(n, FORMULA_NODES) for n in nodes):
+        return None
+    if any(isinstance(n, ast.Name) and n.id not in fields for n in nodes):
+        return None
+    if any(isinstance(n, ast.Constant) and (isinstance(n.value, bool)
+                                            or not isinstance(n.value, (int, float)))
+           for n in nodes):
+        return None
+    return {"fields": fields, "answer": spec["answer"]}
+
+
+def protocol_instruction(protocol):
+    """The workers see each field's name, kind, and what to compute, not how code combines it."""
+    lines = [f"- {name} ({f['kind']}): {f['compute']}" for name, f in protocol["fields"].items()]
+    # Workers left out the field name around a per_customer map until shown the exact shape.
+    shape = ", ".join(f'"{name}": ' + ("<number>" if f["kind"] == "number" else
+                                        '{"<customer>": <number>, ...}')
+                      for name, f in protocol["fields"].items())
+    return ("Compute these fields from your store's ledger:\n" + "\n".join(lines)
+            + f"\n\nReport them in exactly this form: {{{shape}}}")
+
+
+def schema_values(report, protocol):
+    """Read a worker's JSON report, or None if any field is missing or not a number.
+
+    Workers sometimes split the report into one object per field, so later objects add to it.
+    """
+    data = {}
+    for obj in json_objects(report or ""):
+        data.update(obj)
+    values = {}
+    for name, field in protocol["fields"].items():
+        value = data.get(name)
+        if field["kind"] == "number":
+            value = as_number(value)
+            if value is None:
+                return None
+        else:
+            if not isinstance(value, dict):
+                return None
+            value = {str(c).strip().lower(): as_number(v) for c, v in value.items()}
+            if None in value.values():
+                return None
+        values[name] = value
+    return values
+
+
+def evaluate(node, env):
+    """Evaluate a formula that parse_protocol has checked holds only arithmetic on fields."""
+    if isinstance(node, ast.Expression):
+        return evaluate(node.body, env)
+    if isinstance(node, ast.Constant):
+        return node.value
+    if isinstance(node, ast.Name):
+        return env[node.id]
+    if isinstance(node, ast.UnaryOp):
+        return -evaluate(node.operand, env)
+    return ARITHMETIC[type(node.op)](evaluate(node.left, env), evaluate(node.right, env))
+
+
+def schema_answer(problem, protocol, values):
+    """Combine every store's fields in code and apply the formula, per customer if asked."""
+    combined = {}
+    for name, field in protocol["fields"].items():
+        combine = SCHEMA_COMBINE[field["combine"]]
+        if field["kind"] == "number":
+            combined[name] = combine(v[name] for v in values)
+        else:
+            customers = {c for v in values for c in v[name]}
+            combined[name] = {c: combine(v[name][c] for v in values if c in v[name])
+                              for c in customers}
+    formula = ast.parse(protocol["answer"], mode="eval")
+
+    def value(env):
+        # A per_customer field in a one-number formula has no single value, so it fails here.
+        try:
+            result = evaluate(formula, env)
+            return math.floor(result) if isinstance(result, (int, float)) else None
+        except (KeyError, TypeError, ZeroDivisionError, OverflowError, ValueError):
+            return None
+
+    if problem["question_type"] == "customer_totals":
+        prediction = [value({n: c.get(t.lower(), 0) if isinstance(c, dict) else c
+                             for n, c in combined.items()}) for t in problem["targets"]]
+        return None if all(p is None for p in prediction) else prediction
+    result = value({n: c for n, c in combined.items() if not isinstance(c, dict)})
+    return None if result is None else [result]
+
+
+def schema_steps(problem, budget, seed):
+    """A planner writes a JSON protocol, workers report its fields as JSON, and code merges."""
+    example = problem["stores"][0]
+    messages = [{"role": "system", "content": SCHEMA_PROMPT},
+                {"role": "user", "content": f"There are {problem['width']} stores with "
+                                            f"{problem['rows']} rows each. One ledger looks like "
+                                            f"this:\n{example}\n\nQuestion: {problem['question']}"}]
+    (reply,) = yield [{"messages": messages, "cap": budget // PLAN_SHARE, "seed": seed,
+                       "job": "plan"}]
+    calls = [{"stage": "planner", "messages": messages, **reply}]
+    protocol = parse_protocol(reply["final_text"]) if reply["stop_reason"] == "stop" else None
+    if protocol is None:
+        status = "invalid_plan" if reply["stop_reason"] == "stop" else reply["stop_reason"]
+        return finish(problem, budget, calls, None, status=status, failed_stage="planner")
+    instruction = protocol_instruction(protocol)
+    # Code merges, so as in the oracle split nothing is held back for a merge call.
+    cap = (budget - reply["total_tokens"]) // len(problem["stores"])
+    yield from worker_steps(problem, instruction, cap, seed, calls, SCHEMA_WORK_PROMPT)
+    # The JSON is checkable on its own, so a worker that left out REPORT: is read from its output.
+    texts = {c["store"]: c["report"] or (c["final_text"] if c["stop_reason"] == "stop" else None)
+             for c in calls if c["stage"] == "worker"}
+    values = [schema_values(texts[i], protocol) for i in range(1, len(problem["stores"]) + 1)]
+    prediction = None if None in values else schema_answer(problem, protocol, values)
+    fields = {**report_fields(calls), "protocol": protocol, "instruction": instruction,
+              "valid_reports": sum(v is not None for v in values) / len(values)}
+    if None in values:
+        fields["status"] = "bad_report"
+    elif prediction is None:
+        fields["status"] = "bad_formula"
+    return finish(problem, budget, calls, prediction, **fields)
+
+
+def peer_steps(problem, budget, seed):
+    """No leader: PEERS workers each propose a protocol from their own ledger, the same peers
+    vote among the valid proposals, and every store reports under the winner for code to merge."""
+    k = len(problem["stores"])
+    peers = range(1, min(PEERS, k) + 1)
+    intro = f"There are {k} stores with {problem['rows']} rows each."
+    requests = []
+    for i in peers:
+        messages = [{"role": "system", "content": PEER_PROMPT},
+                    {"role": "user", "content": f"{intro} The ledger you see:\n"
+                                                f"{problem['stores'][i - 1]}\n\n"
+                                                f"Question: {problem['question']}"}]
+        requests.append({"messages": messages, "cap": budget // (2 * PLAN_SHARE),
+                         "seed": seed + i, "job": "plan"})
+    replies = yield requests
+    calls, proposals = [], []
+    for i, request, reply in zip(peers, requests, replies):
+        protocol = parse_protocol(reply["final_text"]) if reply["stop_reason"] == "stop" else None
+        calls.append({"stage": "proposer", "store": i, "messages": request["messages"], **reply,
+                      "status": "proposed" if protocol else "invalid_plan"})
+        if protocol:
+            proposals.append(protocol)
+    if not proposals:
+        return finish(problem, budget, calls, None, status="invalid_plan", failed_stage="proposer")
+    seed += k + 1
+    votes = Counter()
+    if len(proposals) > 1:
+        # Voters picked the first protocol listed 22 of 24 times in a smoke test, so each voter
+        # sees the ballot rotated by one more place, and its pick is mapped back.
+        requests, orders = [], []
+        for i in peers:
+            order = [(n + i - 1) % len(proposals) for n in range(len(proposals))]
+            orders.append(order)
+            ballot = "\n\n".join(f"Protocol {n}:\n{json.dumps(proposals[j])}"
+                                 for n, j in enumerate(order, start=1))
+            messages = [{"role": "system", "content": VOTE_PROMPT},
+                        {"role": "user", "content": f"{intro} The ledger you see:\n"
+                                                    f"{problem['stores'][i - 1]}\n\nQuestion: "
+                                                    f"{problem['question']}\n\n{ballot}"}]
+            requests.append({"messages": messages, "cap": budget // (2 * PLAN_SHARE),
+                             "seed": seed + i, "job": "plan"})
+        replies = yield requests
+        for i, order, request, reply in zip(peers, orders, requests, replies):
+            picks = [int(n) for n in VOTE.findall(reply["final_text"] or "")]
+            shown = picks[-1] if picks and 1 <= picks[-1] <= len(proposals) else None
+            pick = order[shown - 1] + 1 if shown else None
+            calls.append({"stage": "voter", "store": i, "messages": request["messages"], **reply,
+                          "shown_vote": shown, "vote": pick})
+            if pick:
+                votes[pick] += 1
+        seed += k + 1
+    # Ties, and a round with no readable vote, go to the earliest proposal among the leaders.
+    top = max(votes.values(), default=0)
+    winner = min((n for n in votes if votes[n] == top), default=1)
+    protocol = proposals[winner - 1]
+    instruction = protocol_instruction(protocol)
+    cap = (budget - sum(c["total_tokens"] for c in calls)) // k
+    yield from worker_steps(problem, instruction, cap, seed, calls, SCHEMA_WORK_PROMPT)
+    texts = {c["store"]: c["report"] or (c["final_text"] if c["stop_reason"] == "stop" else None)
+             for c in calls if c["stage"] == "worker"}
+    values = [schema_values(texts[i], protocol) for i in range(1, k + 1)]
+    prediction = None if None in values else schema_answer(problem, protocol, values)
+    fields = {**report_fields(calls), "protocol": protocol, "instruction": instruction,
+              "valid_reports": sum(v is not None for v in values) / len(values),
+              "proposals": len(proposals), "winner": winner, "votes": dict(votes)}
+    if None in values:
+        fields["status"] = "bad_report"
+    elif prediction is None:
+        fields["status"] = "bad_formula"
+    return finish(problem, budget, calls, prediction, **fields)
+
+
 def schedule_steps(problem, budget, seed):
     """A planner reads every ledger, writes the instruction and which stores need which, workers
     run in that order, and a model merges the reports."""
@@ -695,6 +1054,10 @@ SOLVERS = {
     "hierarchy_brief": functools.partial(hierarchy_steps, plan_prompt=BRIEF_PLAN_PROMPT),
     "hierarchy_brief_tree": functools.partial(hierarchy_steps, tree=True,
                                               plan_prompt=BRIEF_PLAN_PROMPT),
+    "hierarchy_pilot": pilot_steps,
+    "hierarchy_pilot_tree": functools.partial(pilot_steps, tree=True),
+    "hierarchy_schema": schema_steps,
+    "peers_schema": peer_steps,
 }
 
 
@@ -764,7 +1127,8 @@ def main():
         parser.error(str(error))
     # The linked store's total is read from the oracle report format, which a planner may not use.
     planned = {"hierarchy", "hierarchy_tree", "hierarchy_ceo", "hierarchy_brief",
-               "hierarchy_brief_tree"} & set(args.systems)
+               "hierarchy_brief_tree", "hierarchy_pilot", "hierarchy_pilot_tree",
+               "hierarchy_schema", "peers_schema"} & set(args.systems)
     if planned and any(p.get("links") for p in problems):
         parser.error(f"{', '.join(sorted(planned))} cannot run problems with linked rows")
 
