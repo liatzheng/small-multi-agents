@@ -636,6 +636,94 @@ Target accuracy, 4/8/16/32 stores. "Crit" is the median critical-path output tok
 2. 27B single agent at 32k, so the 32k systems have a matched baseline.
 3. The remaining items: merge-needs-everything question, another model family, confidence intervals.
 
+## 2026-11-29: worker prompts, non-sum merge questions, `results/ledger_rows/` and `results/ledger_merge/`
+
+Run overnight without supervision, 12B only, as asked: no bigger models, aim to falsify. Scratchpad scripts `ab_worker.py`, `ab_rows.py`, `ab_neutral.py` (per-store worker A/Bs), `rows.sh` and `merge.sh` (queues). 01:13 to 04:14 on 11-29, no failures.
+
+### Per-store worker A/Bs
+
+Each call is one worker on one store's ledger with a fixed instruction; the store's true value is computed from the ledger. "Sum" is the schema instruction for 32-store total questions (8 problems, 256 stores, from the 12B schema run); "filter" is the oracle instruction for 32-store `distinct` questions (below; 256 stores). 950-token cap.
+
+| worker system prompt | sum | filter |
+|---|---|---|
+| plain (`WORK_PROMPT` / `SCHEMA_WORK_PROMPT`) | 0.93 | 0.55 |
+| rows: "for each row, write the row, then the new running total it changes" | 0.97 | 0.12 |
+| generic rows: "...then say whether it matters and what it changes" | 1.00 | 0.32 |
+| neutral: the adding sentence removed | 0.97 | 0.19 |
+| checked: adding sentence replaced by "check every condition the instruction names before you use the row" | 0.98 | 0.68 |
+| oracle instruction, plain prompt (sum only) | 0.98 | |
+
+- The schema workers' 32-store slips were skipped rows: the running total ends one amount short. Copying each row first fixes sums.
+- Every wording that helps sums hurts or barely helps filters except "checked". The rows prompt makes filter workers add everything ("Lea, toys, 4: matters" on a food question); the neutral prompt makes them answer with no working (median 6 output tokens).
+- The same holds in full runs on averages: with the rows prompt, oracle workers' per-store sums are wrong for 952 of 1,800 stores (plain: 454), because they add every row and ignore the category.
+
+### Row workers on the main set
+
+`hierarchy_schema_rows`, `peers_schema_rows`, `hierarchy_tree_rows`, `hierarchy_oracle_rows` are the earlier systems with the rows worker prompt. Target accuracy, 4/8/16/32 stores, 12B.
+
+| system | budget | mean | total | average | customer totals | crit |
+|---|---|---|---|---|---|---|
+| schema, row workers | 32k | **0.75** | 0.93/0.90/0.80/0.80 | 0.80/0.80/0.83/0.80 | 0.93/0.66/0.52/0.24 | 343 |
+| schema, row workers | 16k | 0.65 | 0.90/0.83/0.90/0.63 | 0.83/0.83/0.87/0.00 | 0.81/0.72/0.47/0.00 | 325 |
+| peers, row workers | 32k | 0.67 | 0.90/0.90/0.83/0.67 | 0.73/0.60/0.70/0.87 | 0.76/0.56/0.46/0.12 | 1034 |
+| tree, row workers | 32k | 0.59 | 1.00/0.97/0.97/0.93 | 0.37/0.13/0.30/0.03 | 0.80/0.78/0.66/0.12 | 668 |
+| oracle split, row workers | 32k | 0.60 | 1.00/1.00/1.00/1.00 | 0.23/0.13/0.00/0.03 | 0.85/0.80/0.71/0.49 | 129 |
+| oracle split, row workers | 16k | 0.59 | 1.00/1.00/1.00/1.00 | 0.13/0.10/0.03/0.00 | 0.88/0.79/0.70/0.47 | 129 |
+| schema, plain workers | 32k | 0.59 | 0.87/0.63/0.43/0.07 | 0.73/0.73/0.60/0.67 | 0.92/0.74/0.53/0.13 | 388 |
+| oracle split, plain workers | 32k | 0.68 | 1.00/0.90/0.87/0.60 | 0.53/0.60/0.43/0.37 | 0.88/0.84/0.69/0.40 | |
+| 12B single agent | 16k | 0.30 | 0.40/0.27/0.00/0.00 | 0.73/0.43/0.03/0.10 | 0.88/0.64/0.12/0.03 | 652 |
+| 27B single agent | 16k | 0.66 | 1.00/0.90/0.80/0.17 | 1.00/0.83/0.53/0.57 | 0.91/0.83/0.30/0.02 | 723 |
+
+- Schema with row workers is the first model-planned system above the oracle split with plain workers (0.75 against 0.68) and above the 27B single agent (0.66, at 16k). At 16k it is 0.65, level with the 27B at the same budget; the loss is 32-store averages and customer totals, where 61 of 66 unreadable-report problems are, mostly from workers stopping at the length limit (the worker floor again).
+- Row workers fix totals everywhere (oracle 1.00 at every width; tree 0.93 at 32 stores) and break averages wherever the instruction is prose: oracle 0.00-0.23, tree 0.03-0.37. In the schema the average is two fields (a sum and a count), and averages stay at 0.80-0.83; I have not checked why the row prompt keeps the filter there.
+- So the gain is from the fixed worker layer, and it is specific to sums. The same prompt that lifts the schema to 0.75 drops the oracle split from 0.68 to 0.60.
+
+### New questions whose merge is not a sum, `results/ledger_merge/`
+
+`generate_ledger.py --types top_customer above distinct` (seed 7401, 30 groups, 8 rows, the same 4/8/16/32 stores; answers checked by an independent script):
+
+- `top_customer`: which customer has the largest total. An argmax over customer totals, so small per-store slips often leave it right.
+- `above`: how many customers have a total above T, with T the mean customer total. A threshold count. Answers cluster at 3-5: the constant answer 4 scores 0.50 overall and 0.67 at 32 stores.
+- `distinct`: how many different customers made a category purchase of 8 or more. A union across stores; adding per-store counts overcounts.
+
+The schema language had no way to count customers or pick one, so `hierarchy_protocol` and `peers_protocol` add `"reduce"` (`each`, `count`, `top`, `none`) and comparisons worth 1 or 0 (`spent > 20` with reduce `count`). Plain worker prompt. The original schema systems are unchanged.
+
+Target accuracy, 4/8/16/32 stores, 32k, 12B.
+
+| system | mean | top customer | above | distinct | crit |
+|---|---|---|---|---|---|
+| single agent | 0.57 | 0.87/0.73/0.60/0.63 | 0.70/0.43/0.47/0.10 | 0.93/0.77/0.43/0.23 | 846 |
+| ensemble | 0.53 | 0.97/0.73/0.60/0.33 | 0.70/0.37/0.33/0.13 | 0.90/0.83/0.33/0.17 | 950 |
+| oracle split, code merge | 0.55 | 0.97/0.90/0.83/0.87 | 0.90/0.80/0.63/0.47 | 0.13/0.03/0.03/0.03 | 137 |
+| oracle split, row workers | 0.54 | 0.87/0.90/0.93/0.77 | 0.97/0.73/0.73/0.47 | 0.00/0.00/0.00/0.13 | 160 |
+| oracle split, model merge | 0.47 | 0.93/0.80/0.50/0.53 | 0.83/0.67/0.30/0.27 | 0.17/0.07/0.27/0.27 | 686 |
+| flat hierarchy (prose) | 0.51 | 0.87/0.70/0.70/0.53 | 0.77/0.70/0.20/0.23 | 0.47/0.30/0.30/0.30 | 1000 |
+| tree (prose) | 0.50 | 0.80/0.63/0.73/0.63 | 0.80/0.47/0.63/0.03 | 0.47/0.30/0.23/0.23 | 1262 |
+| protocol (schema + reduce) | 0.44 | 0.90/0.87/0.77/0.13 | 0.93/0.73/0.70/0.20 | 0.00/0.00/0.00/0.00 | 456 |
+| peers, protocol | **0.60** | 0.90/0.93/0.93/0.00 | 0.93/0.87/0.87/0.17 | 0.57/0.57/0.30/0.20 | 1345 |
+
+- **The 12B single agent is much stronger here than on the main set** (0.57 against 0.30), so the calibration that one agent fails the full task does not carry over. No system beats it by much: the best is peers at 0.60, and on `distinct` the single agent beats every split system at 4-16 stores (at 32, 0.23 against 0.20-0.30).
+- **Filtering is the split systems' weak spot.** Oracle workers' `distinct` lists are right for about half the stores (A/B above). 279 oracle workers also wrote `customers = ...` without `REPORT:`; reading that line anyway lifts oracle `distinct` only to 0.17/0.03/0.07/0.13, so the loss is content. The single agent scans the rows with a yes or no each and is right.
+- **Code merge helps where per-store slips are tolerated.** Oracle code merge on `top_customer` holds 0.87 at 32 stores; model merges fall to 0.53-0.63.
+- **Every protocol for `distinct` was invalid** (120/120): the 12B asks for `combine: "count"`, which the language lacks. Peers recover some (3 proposals; 50 invalid problems).
+- **Protocols fail at 32 stores** on `top_customer` and `above` (0.00-0.20): per-customer JSON reports hit the worker cap (93 of 1,920 workers for the single planner, 232 for peers), and one missing report sinks the problem. Peers have less left for workers after proposals and votes, so they fail more.
+- At 32 stores every system is below the constant answer on `above` (0.67).
+- These systems spend a fraction of the budget (protocol 6.0k of 32k on average), so the cap failures are a per-worker split, not a shortage.
+
+### Findings
+
+- **The fixed worker layer matters as much as the hierarchy.** One sentence in the worker prompt moves the schema system from 0.59 to 0.75 and the oracle split from 0.68 to 0.60. A layer designed around sums transfers badly: every wording tried that helps sums hurts filters, except a condition-check sentence.
+- **Hierarchy gains depend on the question family.** On sums of many stores, a 12B schema hierarchy beats a 12B single agent by 0.45 (the single agent uses about 2k tokens at 8k or 16k, so its budget does not bind) and the 27B single agent. On filters and unions the 12B single agent is better, because it filters better than workers do.
+- **The protocol language is part of the system.** A language without a count left every `distinct` protocol invalid; one with a count and comparisons is needed even for `above`.
+
+### Next, running at the time of writing
+
+`ladder.sh`: the reduce protocol with code-to-model feedback added in steps, on both sets at 32k, results in `results/ledger_ladder/` (main set) and `results/ledger_merge/` (merge set).
+
+- `protocol_check`: a rejected protocol goes back to the planner once with code's reason (e.g. "combine must be sum, min, or max, not 'count'; to count rows or customers, have workers report counts and sum them, or report 1 or 0 and combine with max").
+- `protocol_repair`: check, plus a store whose report is unreadable gets one more worker from the unused budget.
+- `protocol_vote`: repair, plus a second worker per store; where the two disagree a third breaks the tie.
+
 ### Not yet run on the chain task
 
 - More groups per cell.
