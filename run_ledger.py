@@ -142,6 +142,8 @@ ROW_WORK_PROMPT = WORK_PROMPT.replace("step by step. ", "step by step. " + ROWS.
 CHECK_ROWS = "For each row, check every condition the instruction names before you use the row."
 CHECKED_WORK_PROMPT = WORK_PROMPT.replace(ADDING, ADDING + " " + CHECK_ROWS, 1)
 SCHEMA_CHECKED_WORK_PROMPT = SCHEMA_WORK_PROMPT.replace(ADDING, ADDING + " " + CHECK_ROWS, 1)
+MIN_SCHEMA_WORK_PROMPT = SCHEMA_WORK_PROMPT.replace(
+    "Compute each field step by step. " + ADDING + " ", "Compute each field as it says. ", 1)
 RECONSTRUCT_PROMPT = (
     "You are the reconstructor on a team. Each worker followed the instruction below on one "
     "store's ledger and wrote a report. You cannot see the ledgers. Combine the reports to "
@@ -156,6 +158,26 @@ MERGE_PROMPT = (
     "line starting with REPORT: followed by the combined report. Your team sees only what comes "
     "after REPORT:."
 )
+# Minimal prompts: no agent is told how to work, only its role and how to communicate. Every
+# other prompt here carries a designer's method (step by step, running totals); with these, how
+# workers work is the planner's to decide, and the single agent gets no method either.
+_RESPONSIBLE = ("Workers do exactly what your instruction says and nothing more, so the "
+                "instruction must say how to work as well as what to report. ")
+MIN_ANSWER_PROMPT = ANSWER_PROMPT.replace("Work through the problem step by step. " + ADDING + " ",
+                                          "", 1)
+MIN_WORK_PROMPT = WORK_PROMPT.replace("instruction step by step. " + ADDING + " ",
+                                      "instruction. ", 1)
+MIN_RECONSTRUCT_PROMPT = RECONSTRUCT_PROMPT.replace(
+    "answer the question, step by step. " + ADDING + " ", "answer the question. ", 1)
+MIN_MERGE_PROMPT = MERGE_PROMPT.replace(", step by step. " + ADDING + " ", ". ", 1)
+MIN_PLAN_PROMPT = PLAN_PROMPT.replace("Do not answer the question.",
+                                      _RESPONSIBLE + "Do not answer the question.", 1)
+_RESPONSIBLE_FIELDS = (_RESPONSIBLE.replace("your instruction says", "each compute instruction says")
+                       .replace("the instruction must", "each must"))
+MIN_PROTOCOL_PROMPT = PROTOCOL_PROMPT.replace(
+    "Do not answer the question.", _RESPONSIBLE_FIELDS + "Do not answer the question.", 1)
+MIN_PEER_PROTOCOL_PROMPT = PEER_PROTOCOL_PROMPT.replace(
+    "Do not answer the question.", _RESPONSIBLE_FIELDS + "Do not answer the question.", 1)
 # For linked rows, every worker also reports its store's total in a fixed form, so code can pass
 # it to the stores that refer to it. Only this line is not left to the planner.
 STORE_TOTAL_LINE = "Also report one line: store total = <the sum of all amounts in your ledger>"
@@ -221,7 +243,9 @@ SYSTEMS = ("single_agent", "ensemble", "hierarchy_oracle", "hierarchy_reconstruc
            "hierarchy_oracle_rows", "hierarchy_tree_rows", "hierarchy_schema_rows",
            "peers_schema_rows", "hierarchy_protocol", "peers_protocol", "protocol_check",
            "protocol_repair", "protocol_vote", "hierarchy_oracle_checked",
-           "hierarchy_tree_checked", "protocol_check_checked", "protocol_vote_checked")
+           "hierarchy_tree_checked", "protocol_check_checked", "protocol_vote_checked",
+           "single_agent_min", "ensemble_min", "hierarchy_oracle_min", "hierarchy_min",
+           "hierarchy_tree_min", "protocol_check_min", "peers_protocol_min")
 # The reconstructor's share is held back from the workers so they cannot starve it.
 RECONSTRUCT_SHARE = 4
 PLAN_SHARE = 8
@@ -331,8 +355,8 @@ def finish(problem, budget, calls, prediction, **fields):
     }
 
 
-def answer_messages(problem):
-    return [{"role": "system", "content": ANSWER_PROMPT.format(form=problem["answer_format"])},
+def answer_messages(problem, prompt=ANSWER_PROMPT):
+    return [{"role": "system", "content": prompt.format(form=problem["answer_format"])},
             {"role": "user", "content": problem["prompt"]}]
 
 
@@ -342,8 +366,8 @@ def reply_status(reply, prediction):
     return "format_error" if prediction is None else "answered"
 
 
-def single_steps(problem, budget, seed):
-    (reply,) = yield [{"messages": answer_messages(problem), "cap": budget, "seed": seed}]
+def single_steps(problem, budget, seed, prompt=ANSWER_PROMPT):
+    (reply,) = yield [{"messages": answer_messages(problem, prompt), "cap": budget, "seed": seed}]
     prediction, format_ok = parse_answer(reply["final_text"], problem)
     status = reply_status(reply, prediction)
     fields = {"format_ok": format_ok}
@@ -352,10 +376,10 @@ def single_steps(problem, budget, seed):
     return finish(problem, budget, [reply], prediction, **fields)
 
 
-def ensemble_steps(problem, budget, seed, attempts=3):
+def ensemble_steps(problem, budget, seed, attempts=3, prompt=ANSWER_PROMPT):
     base, remainder = divmod(budget, attempts)
     caps = [base] * (attempts - remainder) + [base + 1] * remainder
-    replies = yield [{"messages": answer_messages(problem), "cap": cap, "seed": seed + i}
+    replies = yield [{"messages": answer_messages(problem, prompt), "cap": cap, "seed": seed + i}
                      for i, cap in enumerate(caps)]
     width = len(problem["targets"])
     votes = []
@@ -515,8 +539,8 @@ def team_messages(system, problem, instruction, items):
                                         f"{body}"}]
 
 
-def reconstruct_steps(problem, instruction, items, cap, seed, calls):
-    system = RECONSTRUCT_PROMPT.format(form=problem["answer_format"])
+def reconstruct_steps(problem, instruction, items, cap, seed, calls, template=RECONSTRUCT_PROMPT):
+    system = template.format(form=problem["answer_format"])
     messages = team_messages(system, problem, instruction, items)
     (reply,) = yield [{"messages": messages, "cap": cap, "seed": seed, "job": "merge"}]
     prediction, format_ok = parse_answer(reply["final_text"], problem)
@@ -525,7 +549,8 @@ def reconstruct_steps(problem, instruction, items, cap, seed, calls):
     return prediction, reply_status(reply, prediction)
 
 
-def merge_steps(problem, instruction, reports, budget, seed, calls, tree):
+def merge_steps(problem, instruction, reports, budget, seed, calls, tree,
+                prompts=(RECONSTRUCT_PROMPT, MERGE_PROMPT)):
     """Merge worker reports in one reconstructor call, or in a tree of mergers when tree is set.
 
     Each tree level runs its mergers in parallel, and the budget left after the workers is
@@ -546,7 +571,7 @@ def merge_steps(problem, instruction, reports, budget, seed, calls, tree):
         groups = [items[g * FAN_IN:(g + 1) * FAN_IN] for g in range(size)]
         requests = []
         for g, group in enumerate(groups):
-            messages = team_messages(MERGE_PROMPT, problem, instruction,
+            messages = team_messages(prompts[1], problem, instruction,
                                      [(label(*span), r) for span, r in group])
             requests.append({"messages": messages, "cap": left // pending, "seed": seed + g,
                              "job": "merge"})
@@ -564,7 +589,8 @@ def merge_steps(problem, instruction, reports, budget, seed, calls, tree):
         items = merged
     left = budget - sum(c["total_tokens"] for c in calls)
     return (yield from reconstruct_steps(
-        problem, instruction, [(label(*span), r) for span, r in items], left, seed, calls))
+        problem, instruction, [(label(*span), r) for span, r in items], left, seed, calls,
+        prompts[0]))
 
 
 def report_fields(calls):
@@ -602,7 +628,7 @@ def reconstruct_oracle_steps(problem, budget, seed, tree=False):
 
 
 def hierarchy_steps(problem, budget, seed, tree=False, plan_prompt=PLAN_PROMPT,
-                    work_prompt=WORK_PROMPT):
+                    work_prompt=WORK_PROMPT, merge_prompts=(RECONSTRUCT_PROMPT, MERGE_PROMPT)):
     """A planner writes the worker instruction, workers report, and a model merges the reports."""
     example = problem["stores"][0]
     messages = [{"role": "system", "content": plan_prompt},
@@ -620,7 +646,7 @@ def hierarchy_steps(problem, budget, seed, tree=False, plan_prompt=PLAN_PROMPT,
     cap = (budget - reply["total_tokens"] - held) // len(problem["stores"])
     reports = yield from worker_steps(problem, instruction, cap, seed, calls, work_prompt)
     prediction, status = yield from merge_steps(
-        problem, instruction, reports, budget, seed, calls, tree)
+        problem, instruction, reports, budget, seed, calls, tree, merge_prompts)
     fields = {**report_fields(calls), "instruction": instruction}
     if status != "answered":
         fields["status"] = status
@@ -920,7 +946,7 @@ def comparable(values):
 
 
 def ladder_steps(problem, budget, seed, check=False, repair=False, vote=False,
-                 work_prompt=SCHEMA_WORK_PROMPT):
+                 work_prompt=SCHEMA_WORK_PROMPT, plan_prompt=PROTOCOL_PROMPT):
     """The reduce protocol with code-to-model feedback added step by step.
 
     check: a rejected protocol goes back to the planner once with code's reason.
@@ -929,7 +955,7 @@ def ladder_steps(problem, budget, seed, check=False, repair=False, vote=False,
     """
     k = len(problem["stores"])
     example = problem["stores"][0]
-    messages = [{"role": "system", "content": PROTOCOL_PROMPT},
+    messages = [{"role": "system", "content": plan_prompt},
                 {"role": "user", "content": f"There are {problem['width']} stores with "
                                             f"{problem['rows']} rows each. One ledger looks like "
                                             f"this:\n{example}\n\nQuestion: {problem['question']}"}]
@@ -1014,7 +1040,8 @@ def ladder_steps(problem, budget, seed, check=False, repair=False, vote=False,
     return finish(problem, budget, calls, prediction, **fields)
 
 
-def peer_steps(problem, budget, seed, work_prompt=SCHEMA_WORK_PROMPT, reduce=False):
+def peer_steps(problem, budget, seed, work_prompt=SCHEMA_WORK_PROMPT, reduce=False,
+               propose_prompt=None):
     """No leader: PEERS workers each propose a protocol from their own ledger, the same peers
     vote among the valid proposals, and every store reports under the winner for code to merge."""
     k = len(problem["stores"])
@@ -1022,7 +1049,8 @@ def peer_steps(problem, budget, seed, work_prompt=SCHEMA_WORK_PROMPT, reduce=Fal
     intro = f"There are {k} stores with {problem['rows']} rows each."
     requests = []
     for i in peers:
-        messages = [{"role": "system", "content": PEER_PROTOCOL_PROMPT if reduce else PEER_PROMPT},
+        system = propose_prompt or (PEER_PROTOCOL_PROMPT if reduce else PEER_PROMPT)
+        messages = [{"role": "system", "content": system},
                     {"role": "user", "content": f"{intro} The ledger you see:\n"
                                                 f"{problem['stores'][i - 1]}\n\n"
                                                 f"Question: {problem['question']}"}]
@@ -1301,6 +1329,22 @@ SOLVERS = {
                                                 work_prompt=SCHEMA_CHECKED_WORK_PROMPT),
     "protocol_vote_checked": functools.partial(ladder_steps, check=True, repair=True, vote=True,
                                                work_prompt=SCHEMA_CHECKED_WORK_PROMPT),
+    "single_agent_min": functools.partial(single_steps, prompt=MIN_ANSWER_PROMPT),
+    "ensemble_min": functools.partial(ensemble_steps, prompt=MIN_ANSWER_PROMPT),
+    "hierarchy_oracle_min": functools.partial(oracle_steps, work_prompt=MIN_WORK_PROMPT),
+    "hierarchy_min": functools.partial(hierarchy_steps, plan_prompt=MIN_PLAN_PROMPT,
+                                       work_prompt=MIN_WORK_PROMPT,
+                                       merge_prompts=(MIN_RECONSTRUCT_PROMPT, MIN_MERGE_PROMPT)),
+    "hierarchy_tree_min": functools.partial(hierarchy_steps, tree=True, plan_prompt=MIN_PLAN_PROMPT,
+                                            work_prompt=MIN_WORK_PROMPT,
+                                            merge_prompts=(MIN_RECONSTRUCT_PROMPT,
+                                                           MIN_MERGE_PROMPT)),
+    "protocol_check_min": functools.partial(ladder_steps, check=True,
+                                            work_prompt=MIN_SCHEMA_WORK_PROMPT,
+                                            plan_prompt=MIN_PROTOCOL_PROMPT),
+    "peers_protocol_min": functools.partial(peer_steps, reduce=True,
+                                            work_prompt=MIN_SCHEMA_WORK_PROMPT,
+                                            propose_prompt=MIN_PEER_PROTOCOL_PROMPT),
 }
 
 
@@ -1375,7 +1419,8 @@ def main():
                "hierarchy_schema_rows", "peers_schema_rows", "hierarchy_protocol",
                "peers_protocol", "protocol_check", "protocol_repair",
                "protocol_vote", "hierarchy_tree_checked", "protocol_check_checked",
-               "protocol_vote_checked"} & set(args.systems)
+               "protocol_vote_checked", "hierarchy_min", "hierarchy_tree_min",
+               "protocol_check_min", "peers_protocol_min"} & set(args.systems)
     if planned and any(p.get("links") for p in problems):
         parser.error(f"{', '.join(sorted(planned))} cannot run problems with linked rows")
 

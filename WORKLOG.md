@@ -638,6 +638,8 @@ Target accuracy, 4/8/16/32 stores. "Crit" is the median critical-path output tok
 
 ## 2026-11-29: worker prompts, non-sum merge questions, `results/ledger_rows/` and `results/ledger_merge/`
 
+**Caveat, added 11-29 midday (Natalia):** no fixed prompt should tell an agent how to work; that is the planner's job. Every system before the `_min` systems below carries a designer's method in its fixed prompts: the worker, merger, reconstructor, and single-agent prompts all say "step by step" and "When you add a list of numbers, add them one at a time, writing each running total." The row and checked variants in this section add more. So every result above and in this section is "with the designer's adding sentence", and the worker-prompt A/Bs measure how much that layer matters, not a system to propose. The `_min` runs (below, when finished) remove it.
+
 Run overnight without supervision, 12B only, as asked: no bigger models, aim to falsify. Scratchpad scripts `ab_worker.py`, `ab_rows.py`, `ab_neutral.py` (per-store worker A/Bs), `rows.sh` and `merge.sh` (queues). 01:13 to 04:14 on 11-29, no failures.
 
 ### Per-store worker A/Bs
