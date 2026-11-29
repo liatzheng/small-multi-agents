@@ -534,11 +534,41 @@ Schedule with a 27B planner and merger on the tenth set (16k), depths 0/1/2/4/8:
 - **An extra management layer costs accuracy.** The CEO system is below the flat hierarchy on totals and customer totals at every width, with either leader. Each rewrite of the instruction is another chance to lose the part that matters.
 - **Finding dependencies better does not help.** The 27B schedule planner finds more links but accuracy on linked problems stays at 0.05-0.09.
 
+### Follow-up: brief planner and pass-through tree, 32k
+
+- **`hierarchy_brief`** is `hierarchy` with one sentence added to the planner prompt: keep the instruction to a few sentences, ask only for the numbers the reconstructor needs, and do not tell workers to leave out their working or drop the `REPORT:` line. It tests whether the 27B planner's problem is prompt style.
+- **Pass-through CEO.** `hierarchy_tree` already is a CEO whose managers only merge: one planner writes the worker instruction and groups of 4 reports are merged without rewriting. At 16 stores it has the CEO's exact shape (4 group merges, then the final merge). At 16k, from the main run: tree 0.43 mean, flat 0.42, CEO 0.23; 16-store totals 0.70 / 0.67 / 0.00. So it was rerun at 32k with both leaders rather than adding a new system.
+- 16:32 to 17:47 on 11-28, no failures.
+
+Target accuracy, 4/8/16/32 stores, 32k, 12B workers. "Instr" is the median instruction length in characters, "fmt" the share of worker calls with no `REPORT:` line.
+
+| leader | system | mean | total | average | customer totals | instr | fmt |
+|---|---|---|---|---|---|---|---|
+| 12B | flat | 0.40 | 0.73/0.80/0.63/0.20 | 0.27/0.17/0.17/0.03 | 0.88/0.67/0.25/0.04 | 538 | 0.014 |
+| 12B | brief | 0.43 | 1.00/0.73/0.77/0.37 | 0.30/0.10/0.20/0.03 | 0.83/0.50/0.26/0.05 | 153 | 0.001 |
+| 12B | tree | 0.49 | 0.80/0.77/0.60/0.30 | 0.30/0.23/0.27/0.17 | 0.88/0.76/0.56/0.23 | 555 | 0.011 |
+| 12B | CEO | 0.30 | 0.53/0.33/0.07/0.00 | 0.43/0.40/0.37/0.17 | 0.34/0.63/0.28/0.00 | 1280 | 0.056 |
+| 27B | flat | 0.33 | 0.17/0.10/0.00/0.00 | 0.47/0.33/0.57/0.60 | 0.88/0.55/0.29/0.02 | 930 | 0.104 |
+| 27B | brief | 0.38 | 0.57/0.20/0.20/0.10 | 0.47/0.63/0.47/0.23 | 0.82/0.58/0.24/0.02 | 215 | 0.003 |
+| 27B | tree | 0.39 | 0.20/0.10/0.10/0.00 | 0.57/0.43/0.57/0.60 | 0.81/0.71/0.48/0.16 | 925 | 0.120 |
+| 27B | CEO (12B managers) | 0.31 | 0.40/0.33/0.20/0.00 | 0.47/0.50/0.53/0.03 | 0.26/0.63/0.33/0.00 | 1456 | 0.101 |
+| none | oracle split, code merge | 0.68 | 1.00/0.90/0.87/0.60 | 0.53/0.60/0.43/0.37 | 0.88/0.84/0.69/0.40 | | 0.001 |
+
+- The brief prompt does what it says: instructions are 3-4x shorter and the `REPORT:` loss is gone. It lifts totals for both leaders (12B 32 stores 0.20 to 0.37; 27B 4 stores 0.17 to 0.57), but the 27B still asks for numbers the question does not need in 28/120 total instructions (row counts, unique customers) and sometimes reads a total question as per-customer totals. With every worker right, the 27B merger was right 27/27 times. The 27B's 32-store averages fall from 0.60 to 0.23. In a few instructions I read, the counts the average needs are missing; this was not counted.
+- The tree is the best planned system so far (12B, 0.49). Its gain over flat is in customer totals and averages, where each merger combines 4 reports instead of 16-32. The 12B tree went from 0.43 at 16k to 0.49 at 32k, unlike flat, so the tree's mergers were budget-limited at 16k (consistent with test 1 of the dependence follow-ups' list).
+- Tree against CEO: 0.49 / 0.30 (12B) and 0.39 / 0.31 (27B). The extra merge level is not the cost; the managers' rewrite is. One exception: with a 27B leader the CEO beats the tree on totals (4 stores 0.40 against 0.20), because the 12B managers rewrite the 27B's bad total instruction into one workers can follow.
+
+### Findings from the follow-up
+
+- **Prompt style is part of the 27B planner's problem, not all of it.** A brief prompt removes the protocol breakage but the 27B still decides badly what workers should compute. It stays below the 12B planner (0.38 against 0.43 with the same prompt).
+- **Structure helps more than leader size.** A 12B tree beats every 27B-led variant and the 12B flat hierarchy, It still trails the oracle split by 0.19 mean. The gap is smallest on customer totals (16 stores 0.56 against 0.69) and largest on averages (0.16-0.37 lower at every width), where the plan, not the merge, is the limit.
+- **Every rewrite of the instruction is a chance to lose it.** The CEO loses to the tree with either leader; only a bad leader instruction is improved by rewriting.
+
 ### Next tests
 
-1. Constrain the planner: tell it workers must add step by step and that its instruction should be short and ask only for what the merge needs. Run with 12B and 27B planners. If the 27B then approaches the oracle split, the leader's problem is prompt style, not ability.
-2. CEO with the CEO's instruction passed to workers unchanged (managers only merge), to separate the cost of rewriting from the cost of an extra merge.
-3. The remaining items from the dependence follow-ups' list (proportional merge budget, merge-needs-everything question, another model family, confidence intervals).
+1. Brief planner in a tree (`hierarchy_tree` with `BRIEF_PLAN_PROMPT`): the two fixes target different losses (plan vs merge), so they may add.
+2. Merge budget proportional to each merge call's work, now that the tree shows budget limits at 16k.
+3. The remaining items from the dependence follow-ups' list (merge-needs-everything question, another model family, confidence intervals).
 
 ### Not yet run on the chain task
 
