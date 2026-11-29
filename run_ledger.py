@@ -178,6 +178,39 @@ MIN_PROTOCOL_PROMPT = PROTOCOL_PROMPT.replace(
     "Do not answer the question.", _RESPONSIBLE_FIELDS + "Do not answer the question.", 1)
 MIN_PEER_PROTOCOL_PROMPT = PEER_PROTOCOL_PROMPT.replace(
     "Do not answer the question.", _RESPONSIBLE_FIELDS + "Do not answer the question.", 1)
+# Structured messages merged by agents, not code: the planner names the fields workers report
+# as JSON and tells the mergers in words how to combine them. The kinds are generic data shapes.
+JSON_KINDS = {"number": "<number>", "per_customer": '{"<customer>": <number>, ...}',
+              "names": '["<customer>", ...]'}
+JSON_PLAN_PROMPT = (
+    "You are the orchestrator of a team. The data is the sales ledgers of several stores; each "
+    "row is customer, category, amount. Each worker will receive one store's ledger and your "
+    "protocol, nothing else, and report the protocol's fields as JSON. Mergers will then see the "
+    "question, your protocol, and the workers' reports, but not the ledgers, and must combine "
+    "the reports to answer the question. Write the protocol as JSON with two keys. \"fields\": "
+    "a list of objects with \"name\" (a short identifier), \"kind\" (\"number\", "
+    "\"per_customer\" for one number per customer, or \"names\" for a list of customer "
+    "names), and \"compute\" (what a worker computes from its ledger). \"merge\": an "
+    "instruction for the mergers saying how to combine the reports and get the answer. Workers "
+    "and mergers do exactly what your protocol says and nothing more, so it must say how to work "
+    "as well as what to report. Do not answer the question. Return only the JSON."
+)
+MIN_JSON_WORK_PROMPT = (
+    "You are a worker on a team. You see one store's ledger and a list of fields to compute from "
+    "it. Compute each field as it says. Then write a line starting with REPORT: followed by a "
+    "JSON object in the form the instruction shows. Your team sees only what comes after REPORT:."
+)
+PEER_PLAN_PROMPT = MIN_PLAN_PROMPT.replace(
+    "You are the orchestrator of a team.",
+    "You are one of several peers on a team with no leader. Each peer proposes a worker "
+    "instruction from the ledger it sees, and the peers then vote for one.", 1)
+PEER_VOTE_PROMPT = (
+    "You are one of several peers on a team with no leader. The data is the sales ledgers of "
+    "several stores; each row is customer, category, amount. The peers proposed the worker "
+    "instructions below. The chosen instruction goes to every worker with one store's ledger, "
+    "and mergers then combine the workers' reports, without the ledgers, to answer the question. "
+    "Vote for the instruction that would lead to the right answer: end with a line VOTE: <number>."
+)
 # For linked rows, every worker also reports its store's total in a fixed form, so code can pass
 # it to the stores that refer to it. Only this line is not left to the planner.
 STORE_TOTAL_LINE = "Also report one line: store total = <the sum of all amounts in your ledger>"
@@ -245,7 +278,9 @@ SYSTEMS = ("single_agent", "ensemble", "hierarchy_oracle", "hierarchy_reconstruc
            "protocol_repair", "protocol_vote", "hierarchy_oracle_checked",
            "hierarchy_tree_checked", "protocol_check_checked", "protocol_vote_checked",
            "single_agent_min", "ensemble_min", "hierarchy_oracle_min", "hierarchy_min",
-           "hierarchy_tree_min", "protocol_check_min", "peers_protocol_min")
+           "hierarchy_tree_min", "protocol_check_min", "peers_protocol_min",
+           "hierarchy_reconstruct_min", "hierarchy_tree_reconstruct_min", "hierarchy_json_min",
+           "hierarchy_json_tree_min", "peers_tree_min")
 # The reconstructor's share is held back from the workers so they cannot starve it.
 RECONSTRUCT_SHARE = 4
 PLAN_SHARE = 8
@@ -611,16 +646,17 @@ def oracle_steps(problem, budget, seed, work_prompt=WORK_PROMPT):
     return finish(problem, budget, calls, prediction, **fields)
 
 
-def reconstruct_oracle_steps(problem, budget, seed, tree=False):
+def reconstruct_oracle_steps(problem, budget, seed, tree=False, work_prompt=WORK_PROMPT,
+                             merge_prompts=(RECONSTRUCT_PROMPT, MERGE_PROMPT)):
     """Workers follow the correct instruction and a model merges their reports."""
     calls = []
     held = budget // RECONSTRUCT_SHARE
     cap = (budget - held) // len(problem["stores"])
     instruction = problem["oracle_instruction"]
-    reports = yield from worker_steps(problem, instruction, cap, seed, calls)
+    reports = yield from worker_steps(problem, instruction, cap, seed, calls, work_prompt)
     code_merge = merge_reports(problem, reports)
     prediction, status = yield from merge_steps(
-        problem, instruction, reports, budget, seed, calls, tree)
+        problem, instruction, reports, budget, seed, calls, tree, merge_prompts)
     fields = {**report_fields(calls), "code_merge_correct": code_merge == problem["answer"]}
     if status != "answered":
         fields["status"] = status
@@ -648,6 +684,125 @@ def hierarchy_steps(problem, budget, seed, tree=False, plan_prompt=PLAN_PROMPT,
     prediction, status = yield from merge_steps(
         problem, instruction, reports, budget, seed, calls, tree, merge_prompts)
     fields = {**report_fields(calls), "instruction": instruction}
+    if status != "answered":
+        fields["status"] = status
+    return finish(problem, budget, calls, prediction, **fields)
+
+
+def parse_json_protocol(text):
+    """Read a planner's fields and merge instruction, or None if the JSON lacks them."""
+    spec = json_object(text or "")
+    if not spec or not isinstance(spec.get("fields"), list) or not spec.get("merge"):
+        return None
+    # Planners often wrote the merge instruction as an object; the mergers read it as written.
+    merge = spec["merge"] if isinstance(spec["merge"], str) else json.dumps(spec["merge"])
+    fields = []
+    for field in spec["fields"]:
+        if not (isinstance(field, dict) and isinstance(field.get("name"), str)
+                and field["name"].isidentifier() and field.get("kind") in JSON_KINDS):
+            return None
+        fields.append({"name": field["name"], "kind": field["kind"],
+                       "compute": str(field.get("compute", ""))})
+    return {"fields": fields, "merge": merge} if fields else None
+
+
+def json_instructions(protocol):
+    """The workers' instruction, and the mergers' view: the same plus how to combine."""
+    lines = [f"- {f['name']} ({f['kind']}): {f['compute']}" for f in protocol["fields"]]
+    shape = ", ".join(f'"{f["name"]}": {JSON_KINDS[f["kind"]]}' for f in protocol["fields"])
+    work = ("Compute these fields from your store's ledger:\n" + "\n".join(lines)
+            + f"\n\nReport them in exactly this form: {{{shape}}}")
+    return work, work + f"\n\nHow to combine the reports: {protocol['merge']}"
+
+
+def json_steps(problem, budget, seed, tree=False):
+    """A planner writes JSON fields and a merge instruction, workers report JSON, agents merge."""
+    example = problem["stores"][0]
+    messages = [{"role": "system", "content": JSON_PLAN_PROMPT},
+                {"role": "user", "content": f"There are {problem['width']} stores with "
+                                            f"{problem['rows']} rows each. One ledger looks like "
+                                            f"this:\n{example}\n\nQuestion: {problem['question']}"}]
+    (reply,) = yield [{"messages": messages, "cap": budget // PLAN_SHARE, "seed": seed,
+                       "job": "plan"}]
+    calls = [{"stage": "planner", "messages": messages, **reply}]
+    protocol = parse_json_protocol(reply["final_text"]) if reply["stop_reason"] == "stop" else None
+    if protocol is None:
+        status = "invalid_plan" if reply["stop_reason"] == "stop" else reply["stop_reason"]
+        return finish(problem, budget, calls, None, status=status, failed_stage="planner")
+    work, merge = json_instructions(protocol)
+    held = budget // RECONSTRUCT_SHARE
+    cap = (budget - reply["total_tokens"] - held) // len(problem["stores"])
+    yield from worker_steps(problem, work, cap, seed, calls, MIN_JSON_WORK_PROMPT)
+    # As in schema_steps, JSON is recognisable on its own, so output without REPORT: still counts.
+    reports = [next((c["report"] or (c["final_text"] if c["stop_reason"] == "stop" else None))
+                    for c in calls if c["stage"] == "worker" and c["store"] == i)
+               for i in range(1, len(problem["stores"]) + 1)]
+    prediction, status = yield from merge_steps(
+        problem, merge, reports, budget, seed, calls, tree,
+        (MIN_RECONSTRUCT_PROMPT, MIN_MERGE_PROMPT))
+    fields = {**report_fields(calls), "protocol": protocol, "instruction": work}
+    if status != "answered":
+        fields["status"] = status
+    return finish(problem, budget, calls, prediction, **fields)
+
+
+def peer_prose_steps(problem, budget, seed, tree=True):
+    """No leader: PEERS workers each propose a prose instruction from their own ledger, the same
+    peers vote, every store's worker follows the winner, and agents merge the reports."""
+    k = len(problem["stores"])
+    peers = range(1, min(PEERS, k) + 1)
+    intro = f"There are {k} stores with {problem['rows']} rows each."
+    requests = [{"messages": [{"role": "system", "content": PEER_PLAN_PROMPT},
+                              {"role": "user", "content": f"{intro} The ledger you see:\n"
+                                                          f"{problem['stores'][i - 1]}\n\n"
+                                                          f"Question: {problem['question']}"}],
+                 "cap": budget // (2 * PLAN_SHARE), "seed": seed + i, "job": "plan"}
+                for i in peers]
+    replies = yield requests
+    calls, proposals = [], []
+    for i, request, reply in zip(peers, requests, replies):
+        ok = reply["stop_reason"] == "stop" and bool((reply["final_text"] or "").strip())
+        calls.append({"stage": "proposer", "store": i, "messages": request["messages"], **reply,
+                      "status": "proposed" if ok else "invalid_plan"})
+        if ok:
+            proposals.append(reply["final_text"].strip())
+    if not proposals:
+        return finish(problem, budget, calls, None, status="invalid_plan", failed_stage="proposer")
+    seed += k + 1
+    votes = Counter()
+    if len(proposals) > 1:
+        requests, orders = [], []
+        for n, i in enumerate(peers):
+            # Rotated per voter, as in peer_steps, so no instruction is always listed first.
+            order = [(n + j) % len(proposals) for j in range(len(proposals))]
+            ballot = "\n\n".join(f"Instruction {m}:\n{proposals[j]}" for m, j in enumerate(order, 1))
+            requests.append({"messages": [{"role": "system", "content": PEER_VOTE_PROMPT},
+                                          {"role": "user", "content": f"{intro} The ledger you "
+                                           f"see:\n{problem['stores'][i - 1]}\n\nQuestion: "
+                                           f"{problem['question']}\n\n{ballot}"}],
+                             "cap": budget // (2 * PLAN_SHARE), "seed": seed + i, "job": "plan"})
+            orders.append(order)
+        replies = yield requests
+        for i, order, request, reply in zip(peers, orders, requests, replies):
+            picks = [int(n) for n in VOTE.findall(reply["final_text"] or "")]
+            shown = picks[-1] if picks and 1 <= picks[-1] <= len(proposals) else None
+            pick = order[shown - 1] + 1 if shown else None
+            calls.append({"stage": "voter", "store": i, "messages": request["messages"], **reply,
+                          "shown_vote": shown, "vote": pick})
+            if pick:
+                votes[pick] += 1
+        seed += k + 1
+    top = max(votes.values(), default=0)
+    winner = min((n for n in votes if votes[n] == top), default=1)
+    instruction = proposals[winner - 1]
+    held = budget // RECONSTRUCT_SHARE
+    cap = (budget - sum(c["total_tokens"] for c in calls) - held) // k
+    reports = yield from worker_steps(problem, instruction, cap, seed, calls, MIN_WORK_PROMPT)
+    prediction, status = yield from merge_steps(
+        problem, instruction, reports, budget, seed, calls, tree,
+        (MIN_RECONSTRUCT_PROMPT, MIN_MERGE_PROMPT))
+    fields = {**report_fields(calls), "instruction": instruction, "proposals": len(proposals),
+              "winner": winner, "votes": dict(votes)}
     if status != "answered":
         fields["status"] = status
     return finish(problem, budget, calls, prediction, **fields)
@@ -1345,6 +1500,15 @@ SOLVERS = {
     "peers_protocol_min": functools.partial(peer_steps, reduce=True,
                                             work_prompt=MIN_SCHEMA_WORK_PROMPT,
                                             propose_prompt=MIN_PEER_PROTOCOL_PROMPT),
+    "hierarchy_reconstruct_min": functools.partial(
+        reconstruct_oracle_steps, work_prompt=MIN_WORK_PROMPT,
+        merge_prompts=(MIN_RECONSTRUCT_PROMPT, MIN_MERGE_PROMPT)),
+    "hierarchy_tree_reconstruct_min": functools.partial(
+        reconstruct_oracle_steps, tree=True, work_prompt=MIN_WORK_PROMPT,
+        merge_prompts=(MIN_RECONSTRUCT_PROMPT, MIN_MERGE_PROMPT)),
+    "hierarchy_json_min": json_steps,
+    "hierarchy_json_tree_min": functools.partial(json_steps, tree=True),
+    "peers_tree_min": peer_prose_steps,
 }
 
 
@@ -1420,7 +1584,8 @@ def main():
                "peers_protocol", "protocol_check", "protocol_repair",
                "protocol_vote", "hierarchy_tree_checked", "protocol_check_checked",
                "protocol_vote_checked", "hierarchy_min", "hierarchy_tree_min",
-               "protocol_check_min", "peers_protocol_min"} & set(args.systems)
+               "protocol_check_min", "peers_protocol_min", "hierarchy_json_min",
+               "hierarchy_json_tree_min", "peers_tree_min"} & set(args.systems)
     if planned and any(p.get("links") for p in problems):
         parser.error(f"{', '.join(sorted(planned))} cannot run problems with linked rows")
 
