@@ -570,6 +570,72 @@ Target accuracy, 4/8/16/32 stores, 32k, 12B workers. "Instr" is the median instr
 2. Merge budget proportional to each merge call's work, now that the tree shows budget limits at 16k.
 3. The remaining items from the dependence follow-ups' list (merge-needs-everything question, another model family, confidence intervals).
 
+### Brief planner in a tree, and the merge budget
+
+`hierarchy_brief_tree` is `hierarchy_tree` with `BRIEF_PLAN_PROMPT`. 19:24 to 20:14 on 11-28, no failures.
+
+| leader | budget | mean | total | average | customer totals | instr | fmt |
+|---|---|---|---|---|---|---|---|
+| 12B | 32k | 0.44 | 1.00/0.73/0.60/0.30 | 0.23/0.07/0.07/0.17 | 0.81/0.66/0.46/0.20 | 147 | 0.004 |
+| 12B | 16k | 0.44 | 1.00/0.83/0.63/0.27 | 0.23/0.17/0.20/0.13 | 0.74/0.58/0.49/0.00 | 147 | 0.023 |
+| 27B | 32k | 0.40 | 0.60/0.23/0.20/0.07 | 0.40/0.37/0.40/0.40 | 0.80/0.62/0.47/0.20 | 218 | 0.007 |
+
+The fixes do not add. Brief plus tree (0.44) is below the plain 12B tree (0.49). The brief prompt keeps its gain on totals and its loss on averages; the tree's gain on averages is gone.
+
+Test 2 (proportional merge budget) was not run. At 16k with 32 stores the tree's workers alone need about 11.2k and its merges about 5k, more than the budget, so the shortfall is a worker floor, not how the merge share is split. At 32k nothing is starved and 32-store accuracy is still low.
+
+## 2026-11-28: structured messages, a pilot worker, and leaderless peers, `results/ledger_protocol/`
+
+### Why and design
+
+The prose hierarchies lose in the planner's instruction and in the model merge. These systems change how agents communicate instead of adding levels.
+
+- **`hierarchy_schema`.** The planner sees one ledger and returns JSON: a list of fields (name; kind `number` or `per_customer`; combine `sum`/`min`/`max`; a compute instruction) and an answer formula over the field names using only `+ - * /` and parentheses. Code validates the protocol (only those AST nodes, names must be fields), builds the worker instruction with the exact JSON shape to report, combines worker reports, applies the formula (per customer for customer totals), and rounds down. Workers show their working, then `REPORT:` and the JSON. Planner B/8, workers split the rest; no merge call. Statuses: `invalid_plan` (protocol fails validation), `bad_report` (a worker's JSON is missing or lacks a field).
+- **`peers_schema`.** No leader. Three peers each see one ledger (stores 1-3) and propose a protocol (B/16 each). If more than one is valid, each peer votes on the list (B/16 each), with the list rotated per voter because the first-listed protocol won 22/24 smoke votes otherwise. Plurality wins, ties to the earliest. Then workers and code merge as above.
+- **`hierarchy_pilot` / `hierarchy_pilot_tree`.** The planner writes a prose instruction (B/8), one pilot worker runs it on store 1, and the planner sees the pilot's working and report and revises the instruction (B/8). Then workers and the flat or tree model merge.
+- Main problem set, 12B workers. 12B leaders at 32k and 16k; schema and peers with a 27B planner (proposers and voters for peers) at 32k; pilot tree with a 27B planner and merger at 32k.
+- 20:15 to 22:57 on 11-28, no failures.
+
+### Results
+
+Target accuracy, 4/8/16/32 stores. "Crit" is the median critical-path output tokens.
+
+| system | leader | budget | mean | total | average | customer totals | crit |
+|---|---|---|---|---|---|---|---|
+| schema | 12B | 32k | 0.59 | 0.87/0.63/0.43/0.07 | 0.73/0.73/0.60/0.67 | 0.92/0.74/0.53/0.13 | 388 |
+| schema | 12B | 16k | 0.48 | 0.80/0.67/0.40/0.10 | 0.57/0.60/0.57/0.00 | 0.89/0.71/0.44/0.00 | 335 |
+| schema | 27B | 32k | 0.51 | 0.77/0.70/0.43/0.07 | 0.60/0.53/0.60/0.67 | 0.67/0.66/0.43/0.03 | 469 |
+| peers | 12B | 32k | 0.55 | 0.83/0.77/0.53/0.07 | 0.57/0.50/0.33/0.57 | 0.86/0.87/0.69/0.00 | 1101 |
+| peers | 12B | 16k | 0.42 | 0.80/0.60/0.50/0.00 | 0.57/0.40/0.40/0.00 | 0.91/0.84/0.05/0.00 | 866 |
+| peers | 27B | 32k | 0.61 | 0.93/0.67/0.37/0.20 | 0.67/0.70/0.87/0.90 | 0.87/0.75/0.47/0.00 | 1053 |
+| pilot, flat | 12B | 32k | 0.46 | 0.93/0.77/0.60/0.30 | 0.30/0.13/0.20/0.17 | 0.88/0.70/0.47/0.06 | 770 |
+| pilot, tree | 12B | 32k | 0.44 | 0.97/0.53/0.43/0.40 | 0.40/0.23/0.20/0.10 | 0.90/0.70/0.38/0.09 | 836 |
+| pilot, tree | 27B + 27B merger | 32k | 0.38 | 0.17/0.10/0.03/0.00 | 0.40/0.47/0.67/0.63 | 0.82/0.67/0.56/0.10 | 1306 |
+| tree (prose) | 12B | 32k | 0.49 | 0.80/0.77/0.60/0.30 | 0.30/0.23/0.27/0.17 | 0.88/0.76/0.56/0.23 | |
+| oracle split, code merge | none | 32k | 0.68 | 1.00/0.90/0.87/0.60 | 0.53/0.60/0.43/0.37 | 0.88/0.84/0.69/0.40 | |
+| 27B single agent | | 16k | 0.66 | 1.00/0.90/0.80/0.17 | 1.00/0.83/0.53/0.57 | 0.91/0.83/0.30/0.02 | |
+
+- Schema fixes averages: the formula forces the planner to ask for a sum and a count, and code divides. 32-store averages are 0.67 against 0.17 for the prose tree and 0.37 for the oracle split.
+- Schema loses at 32 stores on totals and customer totals. Workers get their per-store totals right 93% of the time, against 98-99% for oracle-split workers, and code merge needs all 32 right (0.93^32 is about 0.1). 20 of the 21 `bad_report`s at 32k are at 32 stores.
+- At 16k, 63 of the schema's 75 `bad_report`s (peers: 88 of 117) are at 32 stores, where each worker gets about 440 tokens and many stop at the length limit before the JSON. This is the same worker floor as the tree.
+- The 27B schema planner fails validation 16/360 times (12B: 1) and its customer-totals protocols are worse even at 4 stores (0.67 against 0.92).
+- Peers with a 27B: 1 invalid protocol against 16 for the single 27B planner, and averages reach 0.87/0.90 at 16/32 stores. With the 12B, peers are below one planner (0.55 against 0.59). Peers' critical path is 2.2-2.8 times the schema's, mostly from the extra vote round.
+- The pilot lifts 32-store totals (flat 0.30, tree 0.40, the best model-planned result) but averages stay low (0.10-0.40, against 0.60-0.73 for the 12B schema). With a 27B, the revised instruction keeps "no additional text" and workers again skip the running total (4-store totals 0.17; in the problem inspected the merger added the worker totals correctly and the sum was 2 off).
+- Partial means were misleading in this run: problems finish roughly in width order, so peers read 0.66 at 275/360 and 27B peers 0.79 at 112/360.
+
+### Findings
+
+- **Structured messages beat prose.** A JSON protocol with code merge is the best single-planner system (12B, 0.59 against 0.49 for the prose tree) and has the shortest critical path in this run. The gain is in averages, where the formula enforces the right fields.
+- **Self-organisation helps only with the bigger model.** Leaderless 27B peers are the best model-planned system (0.61), 0.05 below the 27B single agent, which had half the budget (16k), and 0.07 below the oracle. 12B peers do not beat one 12B planner.
+- **Showing the planner a worker's output does not help.** Both 12B pilot systems are below the plain tree (0.46 and 0.44 against 0.49), and a 27B reviser keeps its over-specification.
+- **No model-planned system beats the 27B single agent at a matched budget.** At 16k the best is the schema at 0.48. The remaining loss is at 32 stores, from per-store worker error that code merge compounds.
+
+### Next tests
+
+1. A sharper compute instruction in the schema protocol (running total), to lift per-store worker accuracy at 32 stores.
+2. 27B single agent at 32k, so the 32k systems have a matched baseline.
+3. The remaining items: merge-needs-everything question, another model family, confidence intervals.
+
 ### Not yet run on the chain task
 
 - More groups per cell.
@@ -580,5 +646,5 @@ Target accuracy, 4/8/16/32 stores, 32k, 12B workers. "Instr" is the median instr
 - Tell Lily about the switch to Gemma, the wide-task design, and the reversed interdependence prediction.
 - Check with Lia whether her runs depend on anything here. Nothing shared was changed.
 - The OpenRouter key was pasted into the chat. Rotate it after the project.
-- Code and results through 11-28, including the dependence follow-ups and the leader runs, are committed. `.venv-or/` in the repo is a local environment and should not be committed.
+- Code and results through 11-28, including the dependence follow-ups, the leader runs, and the protocol runs, are committed. `.venv-or/` in the repo is a local environment and should not be committed.
 - `__pycache__/` is tracked since commit b70e92e. It should be untracked and added to `.gitignore`.
