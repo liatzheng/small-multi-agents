@@ -14,13 +14,25 @@ chains that many stores deep; depth 0 writes the same amounts as plain numbers. 
 import argparse
 import json
 import random
+from collections import Counter
 
 CUSTOMERS = ["Ana", "Ben", "Cora", "Dev", "Eli", "Fay", "Gus", "Hana", "Ivo", "Jun", "Kai", "Lea"]
 CATEGORIES = ["books", "food", "tools", "toys"]
 QUESTION_TYPES = ("total", "average", "customer_totals")
+# Merges that are not a sum of per-store numbers: an argmax over customer totals, a count of
+# customers over a threshold, and a union of customers across stores.
+MERGE_TYPES = ("top_customer", "above", "distinct")
 
 
-def question(kind, category, names):
+def question(kind, category, names, threshold=None, big=None):
+    if kind == "top_customer":
+        return ("Which customer has the largest total across all stores?", "Answer: <customer>")
+    if kind == "above":
+        return (f"How many customers have a total across all stores of more than {threshold}?",
+                "Answer: <number>")
+    if kind == "distinct":
+        return (f"How many different customers made at least one {category} purchase with an "
+                f"amount of {big} or more, in any store?", "Answer: <number>")
     if kind == "total":
         return "What is the total of all amounts across all stores?", "Answer: <number>"
     if kind == "average":
@@ -30,8 +42,12 @@ def question(kind, category, names):
             f"{', '.join(names)}.", "Answer: " + ", ".join(f"{n} = <total>" for n in names))
 
 
-def oracle_instruction(kind, category):
+def oracle_instruction(kind, category, big=None):
     """The worker instruction a correct plan gives, and the report line(s) it asks for."""
+    if kind == "distinct":
+        return (f"Go through the rows and list each customer who has a {category} row with an "
+                f"amount of {big} or more.\n"
+                "Report one line: customers = <names separated by commas>, or customers = none")
     if kind == "total":
         return ("Add up the amounts of all rows, keeping a running total.\n"
                 "Report one line: total = <number>")
@@ -39,6 +55,7 @@ def oracle_instruction(kind, category):
         return (f"Go through the rows and keep only the {category} rows. Add up their amounts "
                 "with a running total, and count them.\n"
                 "Report one line: total = <number>, count = <number>")
+    # top_customer and above need every customer's per-store total, as customer_totals does.
     return ("Keep a separate running total for each customer: go through the rows in order and "
             "add each amount to that row's customer.\n"
             "Report one line per customer who appears: <customer> = <total>")
@@ -101,6 +118,15 @@ def generate_ledger_problems(groups, seed, stores, rows, customers, max_amount, 
         # An absent category has no average; draw again.
         if not any(cat == category for ledger in ledgers for _, cat, _ in ledger):
             continue
+        # A tie for the largest total has no single answer; draw again.
+        if "top_customer" in kinds:
+            spent = Counter()
+            for ledger in ledgers:
+                for name, _, amount in ledger:
+                    spent[name] += amount
+            top = spent.most_common(2)
+            if len(top) > 1 and top[0][1] == top[1][1]:
+                continue
         group_id += 1
         for depth in depths:
             if depth is None:
@@ -122,7 +148,14 @@ def generate_ledger_problems(groups, seed, stores, rows, customers, max_amount, 
             present = sorted(spent)
             texts = [f"Store {i}:\n" + "\n".join(row_text(*row, link_amount) for row in ledger)
                      for i, ledger in enumerate(full, start=1)]
+            # The threshold is the mean customer total, so about half the customers are above it.
+            threshold = sum(spent.values()) // len(spent)
+            big = max_amount - 1
+            buyers = {n for ledger in full for n, cat, a, _ in ledger if cat == category and a >= big}
             answers = {
+                "top_customer": (["top"], [max(spent, key=spent.get)]),
+                "above": (["above"], [sum(v > threshold for v in spent.values())]),
+                "distinct": (["distinct"], [len(buyers)]),
                 "total": (["total"], [sum(spent.values())]),
                 "average": (["average"], [sum(picked) // len(picked)]),
                 "customer_totals": (present, [spent[n] for n in present]),
@@ -131,7 +164,7 @@ def generate_ledger_problems(groups, seed, stores, rows, customers, max_amount, 
             if links:
                 intro += " A store's total is the sum of all its amounts."
             for kind in kinds:
-                text, form = question(kind, category, present)
+                text, form = question(kind, category, present, threshold, big)
                 prompt = (f"Below are the sales ledgers of {stores} stores. {intro}\n\n"
                           + "\n\n".join(texts) + f"\n\n{text}")
                 targets, answer = answers[kind]
@@ -140,8 +173,10 @@ def generate_ledger_problems(groups, seed, stores, rows, customers, max_amount, 
                     "customers": customers, "max_amount": max_amount, "category": category,
                     "question": text, "answer_format": form, "prompt": prompt, "stores": texts,
                     "targets": targets, "answer": answer,
-                    "oracle_instruction": oracle_instruction(kind, category),
+                    "oracle_instruction": oracle_instruction(kind, category, big),
                 }
+                if kind == "above":
+                    record["threshold"] = threshold
                 if depth is not None:
                     record.update({"linked": linked, "depth": depth, "links": links,
                                    "store_totals": [sum(a for _, _, a, _ in l) for l in full]})
@@ -159,7 +194,8 @@ def main():
     parser.add_argument("--rows", type=int, default=12, help="rows per ledger")
     parser.add_argument("--customers", type=int, default=8, help="customers shared across stores")
     parser.add_argument("--max-amount", type=int, default=9, help="largest sale amount (smallest is 1)")
-    parser.add_argument("--types", nargs="+", choices=QUESTION_TYPES, default=list(QUESTION_TYPES))
+    parser.add_argument("--types", nargs="+", choices=QUESTION_TYPES + MERGE_TYPES,
+                        default=list(QUESTION_TYPES))
     parser.add_argument("--linked", type=int, default=0,
                         help="stores with a row worth one tenth of another store's total")
     parser.add_argument("--depths", nargs="+", type=int,
