@@ -117,7 +117,7 @@ CEO_MERGE_SHARE = 8
 MANAGER_SHARE = 4
 SYSTEMS = ("single_agent", "ensemble", "hierarchy_oracle", "hierarchy_reconstruct", "hierarchy",
            "hierarchy_tree_reconstruct", "hierarchy_tree", "hierarchy_schedule",
-           "hierarchy_discover", "hierarchy_ceo", "hierarchy_brief")
+           "hierarchy_discover", "hierarchy_ceo", "hierarchy_brief", "hierarchy_brief_tree")
 # The reconstructor's share is held back from the workers so they cannot starve it.
 RECONSTRUCT_SHARE = 4
 PLAN_SHARE = 8
@@ -693,6 +693,8 @@ SOLVERS = {
     "hierarchy_discover": discover_steps,
     "hierarchy_ceo": ceo_steps,
     "hierarchy_brief": functools.partial(hierarchy_steps, plan_prompt=BRIEF_PLAN_PROMPT),
+    "hierarchy_brief_tree": functools.partial(hierarchy_steps, tree=True,
+                                              plan_prompt=BRIEF_PLAN_PROMPT),
 }
 
 
@@ -761,7 +763,8 @@ def main():
     except (ValueError, OSError) as error:
         parser.error(str(error))
     # The linked store's total is read from the oracle report format, which a planner may not use.
-    planned = {"hierarchy", "hierarchy_tree", "hierarchy_ceo", "hierarchy_brief"} & set(args.systems)
+    planned = {"hierarchy", "hierarchy_tree", "hierarchy_ceo", "hierarchy_brief",
+               "hierarchy_brief_tree"} & set(args.systems)
     if planned and any(p.get("links") for p in problems):
         parser.error(f"{', '.join(sorted(planned))} cannot run problems with linked rows")
 
