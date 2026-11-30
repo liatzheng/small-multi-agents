@@ -1,6 +1,7 @@
 """Select new MuSiQue questions and expand them with the previous pilot's article builder."""
 import argparse
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import random
@@ -17,8 +18,11 @@ N = 60
 SELECTION_SEED = 79307
 
 
-def select(cache):
+def select(cache, selection_seed=SELECTION_SEED, exclude=()):
     pilot = [r for r in map(json.loads, (PILOT/"cases.jsonl").open()) if r["dataset"]=="musique"]
+    for path in exclude:
+        with gzip.open(path, "rt") as source:
+            pilot.extend(map(json.loads, source))
     seen_text = {words(r["question"]) for r in pilot}
     seen_hops = {hop for r in pilot for hop in r["id"].split("__")[1].split("_")}
     candidates = []
@@ -27,7 +31,7 @@ def select(cache):
         if item and len(item["docs"])==20:
             candidates.append(item)
     candidates.sort(key=lambda r:r["id"])
-    random.Random(SELECTION_SEED).shuffle(candidates)
+    random.Random(selection_seed).shuffle(candidates)
     sample = []
     for item in candidates:
         question = words(item["question"])
@@ -49,8 +53,11 @@ def main():
     p.add_argument("--gemma-tokenizer",type=Path,required=True)
     p.add_argument("--qwen-tokenizer",type=Path,required=True)
     p.add_argument("--dir",type=Path,default=ROOT/"results"/"qa_replication")
+    p.add_argument("--selection-seed", type=int, default=SELECTION_SEED)
+    p.add_argument("--exclude", action="append", type=Path, default=[], help="Previously evaluated frozen MuSiQue corpus")
     args = p.parse_args()
-    sample = select(args.cache)
+    sample = select(args.cache, args.selection_seed, args.exclude)
+    custom_sample = bool(args.exclude or args.selection_seed != SELECTION_SEED)
     args.dir.mkdir(exist_ok=True,parents=True)
     paths = (args.gemma_tokenizer,args.qwen_tokenizer)
     encoders = [Tokenizer.from_file(str(t)) for t in paths]
@@ -63,6 +70,8 @@ def main():
             if len(picked)==N:
                 break
             titles = sorted({d["title"] for q in group for d in q["documents"].values()})
+            if custom_sample:
+                cache = cache / hashlib.sha256(json.dumps(titles).encode()).hexdigest()[:16]
             sources = fetch(titles,cache)
             rows = build(group,sources,encoders,tmp/label)
             manifest.update(json.loads((tmp/label/"wiki_revisions.json").read_text()))
@@ -71,7 +80,10 @@ def main():
                 for key,doc in original["documents"].items():
                     assert doc["text"] in case["documents"][key]["text"]
                 full = document_request(case,list(case["documents"]))["messages"]
-                if min(chat.count(full) for chat in clients)<=WINDOW:
+                halves = [document_request(case, group)["messages"] for group in case["layouts"]["split"]]
+                if (min(chat.count(full) for chat in clients) <= WINDOW or
+                        (custom_sample and any(chat.count(half) + 768 + 128 + 64 >= WINDOW
+                                               for chat in clients for half in halves))):
                     excluded.append(case["id"])
                     continue
                 picked.append(case)
@@ -84,7 +96,7 @@ def main():
         (tmp/"long.gz").replace(args.dir/"cases.jsonl.gz")
     used = sorted({d["title"] for c in picked for d in c["documents"].values()})
     (args.dir/"wiki_revisions.json").write_text(json.dumps({t:manifest[t] for t in used},ensure_ascii=False,indent=2)+"\n")
-    print(f"Selected {len(picked)} questions; full bundle fit one window for {excluded}")
+    print(f"Selected {len(picked)} questions; excluded by token-window checks: {excluded}")
     for chat in clients:
         chat.pool.shutdown()
         chat.fetchers.shutdown()
