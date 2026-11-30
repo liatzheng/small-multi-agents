@@ -1,0 +1,1243 @@
+### Sun Nov 29 20:13:53 EST 2026 main set
+=== tree_mergeable, budget 32000, 360 problems
+4 stores group 2 total: correct, 2173 tokens, 12.01s
+4 stores group 1 total: wrong_answer, 3604 tokens, 21.79s
+4 stores group 4 total: correct, 3615 tokens, 27.7s
+4 stores group 2 average: correct, 4048 tokens, 29.72s
+4 stores group 1 average: correct, 4058 tokens, 32.86s
+4 stores group 3 total: correct, 4740 tokens, 30.22s
+4 stores group 1 customer_totals: correct, 4668 tokens, 37.64s
+4 stores group 5 total: correct, 2812 tokens, 22.02s
+4 stores group 3 customer_totals: correct, 4801 tokens, 39.3s
+4 stores group 3 average: wrong_answer, 4858 tokens, 39.43s
+4 stores group 4 average: correct, 4912 tokens, 38.94s
+4 stores group 6 total: correct, 2780 tokens, 16.94s
+4 stores group 2 customer_totals: correct, 5275 tokens, 44.61s
+4 stores group 5 average: correct, 4000 tokens, 31.38s
+4 stores group 4 customer_totals: correct, 6315 tokens, 55.98s
+4 stores group 8 total: correct, 2746 tokens, 16.28s
+4 stores group 7 total: wrong_answer, 3300 tokens, 20.86s
+4 stores group 6 average: correct, 4083 tokens, 28.42s
+4 stores group 9 total: wrong_answer, 2695 tokens, 15.55s
+4 stores group 5 customer_totals: correct, 4871 tokens, 38.25s
+4 stores group 8 average: wrong_answer, 4153 tokens, 24.78s
+4 stores group 6 customer_totals: correct, 4207 tokens, 36.72s
+4 stores group 7 average: correct, 5387 tokens, 36.11s
+4 stores group 10 total: wrong_answer, 3138 tokens, 22.9s
+4 stores group 7 customer_totals: correct, 4921 tokens, 40.96s
+4 stores group 8 customer_totals: correct, 4171 tokens, 34.73s
+4 stores group 11 total: correct, 2634 tokens, 17.11s
+4 stores group 10 average: correct, 4094 tokens, 25.95s
+4 stores group 9 average: correct, 4790 tokens, 32.92s
+4 stores group 12 total: correct, 2947 tokens, 18.78s
+4 stores group 9 customer_totals: correct, 4354 tokens, 36.34s
+4 stores group 11 average: correct, 3779 tokens, 30.97s
+4 stores group 12 average: correct, 3483 tokens, 25.3s
+4 stores group 13 total: correct, 3174 tokens, 22.04s
+4 stores group 11 customer_totals: correct, 4321 tokens, 34.1s
+4 stores group 10 customer_totals: correct, 4617 tokens, 44.66s
+4 stores group 14 total: correct, 3414 tokens, 24.96s
+4 stores group 13 average: correct, 4225 tokens, 29.12s
+4 stores group 15 total: correct, 3375 tokens, 19.49s
+4 stores group 12 customer_totals: correct, 3901 tokens, 35.8s
+4 stores group 14 average: correct, 4858 tokens, 31.35s
+4 stores group 15 average: correct, 3672 tokens, 23.78s
+4 stores group 13 customer_totals: correct, 4451 tokens, 38.88s
+4 stores group 16 total: correct, 3698 tokens, 24.29s
+4 stores group 16 average: correct, 3697 tokens, 24.15s
+4 stores group 17 total: correct, 2822 tokens, 17.31s
+4 stores group 14 customer_totals: correct, 5002 tokens, 37.21s
+4 stores group 15 customer_totals: wrong_answer, 4870 tokens, 38.03s
+4 stores group 17 average: correct, 3819 tokens, 27.53s
+4 stores group 18 average: correct, 3839 tokens, 25.87s
+4 stores group 18 total: correct, 3852 tokens, 31.49s
+4 stores group 20 total: correct, 3403 tokens, 20.82s
+4 stores group 16 customer_totals: correct, 5431 tokens, 42.43s
+4 stores group 17 customer_totals: correct, 4685 tokens, 37.71s
+4 stores group 19 total: correct, 4275 tokens, 30.54s
+4 stores group 21 total: correct, 3171 tokens, 17.46s
+4 stores group 19 average: wrong_answer, 4126 tokens, 31.64s
+4 stores group 20 average: correct, 4479 tokens, 34.44s
+4 stores group 18 customer_totals: correct, 5891 tokens, 42.89s
+4 stores group 22 total: wrong_answer, 2923 tokens, 18.29s
+4 stores group 22 average: correct, 3644 tokens, 30.28s
+4 stores group 20 customer_totals: correct, 4927 tokens, 43.85s
+4 stores group 21 customer_totals: correct, 4314 tokens, 36.07s
+4 stores group 23 average: correct, 3923 tokens, 28.59s
+4 stores group 24 total: wrong_answer, 3409 tokens, 23.01s
+4 stores group 23 total: correct, 5012 tokens, 35.21s
+4 stores group 22 customer_totals: correct, 5110 tokens, 41.17s
+4 stores group 21 average: correct, 5842 tokens, 47.76s
+4 stores group 25 total: correct, 3182 tokens, 17.67s
+4 stores group 24 average: correct, 4502 tokens, 40.67s
+4 stores group 26 average: wrong_answer, 3412 tokens, 25.43s
+4 stores group 26 total: wrong_answer, 4346 tokens, 27.0s
+4 stores group 19 customer_totals: wrong_answer, 7506 tokens, 88.89s
+4 stores group 25 average: correct, 5124 tokens, 34.77s
+4 stores group 27 total: correct, 4827 tokens, 28.49s
+4 stores group 27 average: correct, 3833 tokens, 30.12s
+4 stores group 23 customer_totals: correct, 5248 tokens, 65.73s
+4 stores group 28 total: correct, 2787 tokens, 21.26s
+4 stores group 25 customer_totals: wrong_answer, 4458 tokens, 46.58s
+4 stores group 26 customer_totals: correct, 4937 tokens, 41.75s
+4 stores group 24 customer_totals: correct, 6314 tokens, 63.53s
+4 stores group 27 customer_totals: correct, 4393 tokens, 38.59s
+4 stores group 29 total: wrong_answer, 2972 tokens, 20.2s
+4 stores group 28 average: correct, 4018 tokens, 30.87s
+4 stores group 29 average: correct, 3932 tokens, 29.99s
+4 stores group 30 average: correct, 3646 tokens, 26.06s
+4 stores group 30 total: correct, 3648 tokens, 27.71s
+8 stores group 1 total: wrong_answer, 6522 tokens, 28.8s
+4 stores group 28 customer_totals: correct, 5025 tokens, 48.32s
+4 stores group 30 customer_totals: correct, 4361 tokens, 37.5s
+8 stores group 2 total: correct, 6094 tokens, 30.39s
+8 stores group 1 average: correct, 7214 tokens, 36.25s
+8 stores group 3 total: correct, 6934 tokens, 29.44s
+4 stores group 29 customer_totals: correct, 5293 tokens, 60.36s
+8 stores group 4 total: wrong_answer, 5405 tokens, 20.46s
+8 stores group 2 average: correct, 8851 tokens, 49.48s
+8 stores group 1 customer_totals: correct, 10494 tokens, 57.68s
+8 stores group 3 average: correct, 10088 tokens, 47.82s
+8 stores group 2 customer_totals: correct, 10449 tokens, 59.31s
+8 stores group 5 average: correct, 8192 tokens, 38.32s
+8 stores group 3 customer_totals: correct, 9328 tokens, 60.67s
+8 stores group 4 average: correct, 9256 tokens, 52.62s
+8 stores group 7 total: correct, 6254 tokens, 27.61s
+8 stores group 6 total: correct, 9302 tokens, 43.78s
+8 stores group 8 total: correct, 5765 tokens, 24.53s
+8 stores group 5 customer_totals: correct, 10124 tokens, 55.87s
+8 stores group 4 customer_totals: wrong_answer, 10132 tokens, 69.91s
+8 stores group 6 average: correct, 8542 tokens, 51.25s
+8 stores group 5 total: correct, 12571 tokens, 68.56s
+8 stores group 6 customer_totals: correct, 8215 tokens, 52.86s
+8 stores group 7 average: correct, 7982 tokens, 43.99s
+8 stores group 9 total: wrong_answer, 6826 tokens, 33.91s
+8 stores group 10 total: correct, 5292 tokens, 23.43s
+8 stores group 8 average: wrong_answer, 9758 tokens, 56.44s
+8 stores group 11 total: correct, 6421 tokens, 35.76s
+8 stores group 8 customer_totals: wrong_answer, 8967 tokens, 66.09s
+8 stores group 10 average: correct, 9168 tokens, 44.11s
+8 stores group 9 average: correct, 9062 tokens, 56.53s
+8 stores group 11 average: correct, 7610 tokens, 43.9s
+8 stores group 7 customer_totals: correct, 12385 tokens, 85.73s
+8 stores group 12 total: correct, 6340 tokens, 37.02s
+8 stores group 12 average: correct, 7611 tokens, 40.25s
+8 stores group 10 customer_totals: correct, 10792 tokens, 66.73s
+8 stores group 13 total: wrong_answer, 6339 tokens, 34.41s
+8 stores group 9 customer_totals: wrong_answer, 11013 tokens, 83.97s
+8 stores group 14 total: correct, 6315 tokens, 34.65s
+8 stores group 13 average: wrong_answer, 7725 tokens, 43.42s
+8 stores group 11 customer_totals: correct, 11405 tokens, 84.52s
+8 stores group 15 total: correct, 6765 tokens, 36.07s
+8 stores group 13 customer_totals: correct, 11543 tokens, 61.09s
+8 stores group 16 total: wrong_answer, 6374 tokens, 32.35s
+8 stores group 14 average: correct, 9634 tokens, 59.84s
+8 stores group 15 average: correct, 8408 tokens, 44.87s
+8 stores group 16 average: correct, 7404 tokens, 34.96s
+8 stores group 12 customer_totals: correct, 12488 tokens, 84.65s
+8 stores group 17 total: correct, 6126 tokens, 29.4s
+8 stores group 17 average: correct, 6987 tokens, 29.43s
+8 stores group 14 customer_totals: correct, 12893 tokens, 68.81s
+8 stores group 15 customer_totals: correct, 10912 tokens, 57.14s
+8 stores group 18 total: wrong_answer, 6582 tokens, 34.09s
+8 stores group 16 customer_totals: correct, 9416 tokens, 59.13s
+8 stores group 19 total: wrong_answer, 5877 tokens, 27.18s
+8 stores group 17 customer_totals: correct, 8510 tokens, 56.72s
+8 stores group 20 total: correct, 6867 tokens, 31.44s
+8 stores group 18 average: wrong_answer, 8467 tokens, 46.33s
+8 stores group 19 average: correct, 7803 tokens, 43.53s
+8 stores group 21 total: wrong_answer, 6070 tokens, 31.8s
+8 stores group 20 average: correct, 9010 tokens, 43.42s
+8 stores group 20 customer_totals: correct, 9678 tokens, 53.39s
+8 stores group 21 average: correct, 8210 tokens, 38.16s
+8 stores group 22 total: wrong_answer, 9473 tokens, 47.05s
+8 stores group 19 customer_totals: wrong_answer, 9916 tokens, 69.36s
+8 stores group 23 total: correct, 8202 tokens, 36.28s
+8 stores group 21 customer_totals: correct, 10219 tokens, 56.71s
+8 stores group 18 customer_totals: correct, 10983 tokens, 85.66s
+8 stores group 22 average: correct, 8651 tokens, 43.22s
+8 stores group 23 average: wrong_answer, 9257 tokens, 54.12s
+8 stores group 25 total: correct, 5761 tokens, 25.94s
+8 stores group 24 average: correct, 7733 tokens, 41.02s
+8 stores group 24 total: wrong_answer, 11863 tokens, 63.63s
+8 stores group 22 customer_totals: correct, 11726 tokens, 73.46s
+8 stores group 26 total: correct, 6596 tokens, 32.78s
+8 stores group 23 customer_totals: wrong_answer, 10438 tokens, 68.44s
+8 stores group 25 average: correct, 9906 tokens, 62.02s
+8 stores group 24 customer_totals: correct, 11194 tokens, 69.69s
+8 stores group 27 total: correct, 7331 tokens, 41.23s
+8 stores group 26 average: correct, 8894 tokens, 57.01s
+8 stores group 25 customer_totals: correct, 10522 tokens, 70.56s
+8 stores group 27 average: wrong_answer, 9090 tokens, 47.17s
+8 stores group 28 total: correct, 6360 tokens, 33.19s
+8 stores group 26 customer_totals: correct, 8439 tokens, 65.36s
+8 stores group 29 total: correct, 6632 tokens, 37.29s
+8 stores group 30 total: wrong_answer, 6288 tokens, 34.46s
+8 stores group 28 average: wrong_answer, 10530 tokens, 60.6s
+8 stores group 29 average: correct, 8344 tokens, 41.26s
+8 stores group 28 customer_totals: correct, 8793 tokens, 68.49s
+8 stores group 27 customer_totals: correct, 13785 tokens, 84.17s
+16 stores group 1 average: wrong_answer, 14568 tokens, 40.44s
+16 stores group 1 total: wrong_answer, 12729 tokens, 41.47s
+8 stores group 30 average: correct, 8348 tokens, 52.6s
+8 stores group 29 customer_totals: correct, 9458 tokens, 67.26s
+8 stores group 30 customer_totals: wrong_answer, 10706 tokens, 74.68s
+16 stores group 1 customer_totals: wrong_answer, 20356 tokens, 83.43s
+16 stores group 2 total: wrong_answer, 21709 tokens, 63.05s
+16 stores group 2 customer_totals: correct, 19670 tokens, 70.44s
+16 stores group 3 average: wrong_answer, 15910 tokens, 50.39s
+16 stores group 4 total: wrong_answer, 12097 tokens, 39.12s
+16 stores group 2 average: wrong_answer, 18543 tokens, 73.6s
+16 stores group 3 total: wrong_answer, 14973 tokens, 66.02s
+16 stores group 4 average: correct, 16722 tokens, 63.83s
+16 stores group 4 customer_totals: correct, 17148 tokens, 64.3s
+16 stores group 3 customer_totals: correct, 21702 tokens, 80.19s
+16 stores group 6 total: wrong_answer, 11390 tokens, 34.89s
+16 stores group 5 average: wrong_answer, 14818 tokens, 53.95s
+16 stores group 5 total: correct, 17445 tokens, 61.84s
+16 stores group 7 total: wrong_answer, 12599 tokens, 34.56s
+16 stores group 7 average: correct, 14433 tokens, 47.76s
+16 stores group 6 average: correct, 15293 tokens, 51.5s
+16 stores group 5 customer_totals: wrong_answer, 19276 tokens, 68.58s
+16 stores group 7 customer_totals: correct, 16282 tokens, 69.71s
+16 stores group 8 average: correct, 15164 tokens, 43.58s
+16 stores group 8 total: wrong_answer, 22525 tokens, 61.66s
+16 stores group 9 average: correct, 16386 tokens, 44.93s
+16 stores group 6 customer_totals: correct, 22152 tokens, 86.79s
+16 stores group 10 total: correct, 12135 tokens, 40.6s
+16 stores group 9 total: wrong_answer, 22572 tokens, 64.6s
+16 stores group 9 customer_totals: correct, 17919 tokens, 59.36s
+16 stores group 11 total: wrong_answer, 12308 tokens, 31.25s
+16 stores group 10 average: correct, 14970 tokens, 58.06s
+16 stores group 12 total: correct, 11290 tokens, 29.2s
+16 stores group 8 customer_totals: wrong_answer, 20813 tokens, 106.89s
+16 stores group 11 average: correct, 15357 tokens, 52.89s
+16 stores group 13 total: wrong_answer, 10611 tokens, 28.91s
+16 stores group 10 customer_totals: wrong_answer, 19472 tokens, 78.56s
+16 stores group 12 average: correct, 17281 tokens, 52.66s
+16 stores group 13 average: correct, 14064 tokens, 45.39s
+16 stores group 14 total: correct, 15325 tokens, 57.17s
+16 stores group 11 customer_totals: wrong_answer, 20218 tokens, 88.45s
+16 stores group 15 total: wrong_answer, 11808 tokens, 37.07s
+16 stores group 14 average: wrong_answer, 15851 tokens, 49.19s
+16 stores group 13 customer_totals: wrong_answer, 18912 tokens, 62.17s
+16 stores group 12 customer_totals: correct, 20282 tokens, 88.01s
+16 stores group 16 total: wrong_answer, 13760 tokens, 35.62s
+16 stores group 15 average: correct, 15068 tokens, 45.5s
+16 stores group 14 customer_totals: correct, 20414 tokens, 75.97s
+16 stores group 17 total: wrong_answer, 11270 tokens, 32.06s
+16 stores group 15 customer_totals: wrong_answer, 19412 tokens, 74.27s
+16 stores group 16 average: correct, 17733 tokens, 65.68s
+16 stores group 17 average: correct, 13559 tokens, 47.56s
+16 stores group 16 customer_totals: wrong_answer, 16650 tokens, 72.48s
+16 stores group 18 total: correct, 20053 tokens, 59.5s
+16 stores group 19 average: wrong_answer, 16913 tokens, 44.49s
+16 stores group 18 average: correct, 15701 tokens, 69.4s
+16 stores group 20 total: wrong_answer, 13868 tokens, 40.94s
+16 stores group 19 total: correct, 21173 tokens, 67.66s
+16 stores group 20 average: correct, 14466 tokens, 44.07s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+16 stores group 17 customer_totals: correct, 23288 tokens, 108.86s
+16 stores group 18 customer_totals: wrong_answer, 26760 tokens, 92.14s
+16 stores group 19 customer_totals: correct, 18958 tokens, 82.35s
+16 stores group 21 total: wrong_answer, 13015 tokens, 48.62s
+16 stores group 21 average: correct, 13551 tokens, 44.39s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+16 stores group 20 customer_totals: wrong_answer, 21946 tokens, 103.22s
+16 stores group 22 average: wrong_answer, 17330 tokens, 52.04s
+16 stores group 22 total: wrong_answer, 23602 tokens, 66.64s
+16 stores group 24 total: wrong_answer, 9776 tokens, 29.75s
+16 stores group 23 average: wrong_answer, 14917 tokens, 47.63s
+16 stores group 23 total: wrong_answer, 19593 tokens, 69.66s
+16 stores group 21 customer_totals: correct, 21537 tokens, 104.86s
+16 stores group 22 customer_totals: wrong_answer, 21127 tokens, 97.22s
+16 stores group 24 average: wrong_answer, 15189 tokens, 55.74s
+16 stores group 25 total: correct, 20536 tokens, 68.58s
+16 stores group 26 total: wrong_answer, 11097 tokens, 43.78s
+16 stores group 27 total: wrong_answer, 11488 tokens, 33.01s
+16 stores group 25 average: correct, 15819 tokens, 64.81s
+16 stores group 26 average: wrong_answer, 14336 tokens, 47.32s
+16 stores group 23 customer_totals: wrong_answer, 23953 tokens, 123.83s
+16 stores group 25 customer_totals: wrong_answer, 20588 tokens, 80.75s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+16 stores group 24 customer_totals: wrong_answer, 26176 tokens, 121.33s
+16 stores group 28 total: correct, 15951 tokens, 45.59s
+16 stores group 27 average: wrong_answer, 19076 tokens, 66.97s
+16 stores group 28 average: wrong_answer, 17020 tokens, 52.58s
+16 stores group 29 total: wrong_answer, 9613 tokens, 25.32s
+16 stores group 27 customer_totals: correct, 20451 tokens, 81.19s
+16 stores group 26 customer_totals: correct, 23197 tokens, 118.53s
+16 stores group 30 total: wrong_answer, 10933 tokens, 27.57s
+16 stores group 29 average: wrong_answer, 14714 tokens, 42.2s
+16 stores group 28 customer_totals: correct, 23855 tokens, 105.65s
+16 stores group 30 average: wrong_answer, 31675 tokens, 80.59s
+32 stores group 1 customer_totals: wrong_answer, 26971 tokens, 44.92s
+16 stores group 30 customer_totals: wrong_answer, 17346 tokens, 75.06s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+16 stores group 29 customer_totals: correct, 25549 tokens, 114.77s
+32 stores group 1 average: wrong_answer, 30532 tokens, 55.3s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 3 total: wrong_answer, 31800 tokens, 33.71s
+32 stores group 1 total: wrong_answer, 30659 tokens, 63.57s
+32 stores group 2 customer_totals: wrong_answer, 31735 tokens, 41.32s
+32 stores group 2 average: correct, 31248 tokens, 50.19s
+32 stores group 2 total: wrong_answer, 30799 tokens, 88.62s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 2s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 3 average: correct, 28946 tokens, 58.71s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 3 customer_totals: wrong_answer, 31347 tokens, 37.11s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 2s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 2s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 5 average: wrong_answer, 31800 tokens, 40.95s
+32 stores group 4 total: wrong_answer, 26222 tokens, 66.94s
+32 stores group 5 total: wrong_answer, 31194 tokens, 65.43s
+32 stores group 5 customer_totals: length_limit, 32000 tokens, 42.86s
+32 stores group 6 average: wrong_answer, 28268 tokens, 53.66s
+32 stores group 4 customer_totals: length_limit, 32000 tokens, 54.28s
+32 stores group 6 customer_totals: wrong_answer, 30804 tokens, 55.12s
+32 stores group 4 average: wrong_answer, 28543 tokens, 72.71s
+32 stores group 7 average: wrong_answer, 31736 tokens, 39.89s
+32 stores group 7 total: wrong_answer, 21759 tokens, 45.71s
+32 stores group 6 total: wrong_answer, 26749 tokens, 88.13s
+32 stores group 8 total: wrong_answer, 21117 tokens, 37.97s
+32 stores group 7 customer_totals: wrong_answer, 31936 tokens, 63.24s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 8 customer_totals: wrong_answer, 31770 tokens, 42.43s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 2s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 4s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 9 customer_totals: wrong_answer, 31803 tokens, 40.02s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 8 average: correct, 31008 tokens, 60.89s
+32 stores group 9 average: wrong_answer, 31758 tokens, 56.23s
+32 stores group 9 total: wrong_answer, 24550 tokens, 71.88s
+32 stores group 10 total: wrong_answer, 30758 tokens, 69.84s
+32 stores group 10 average: correct, 29357 tokens, 70.25s
+32 stores group 11 total: correct, 25619 tokens, 44.68s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 10 customer_totals: wrong_answer, 31003 tokens, 85.37s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 2s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 2s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 2s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 2s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 11 average: wrong_answer, 31967 tokens, 53.82s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 2s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 2s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 11 customer_totals: wrong_answer, 31928 tokens, 44.46s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 12 average: wrong_answer, 31617 tokens, 54.31s
+32 stores group 12 total: wrong_answer, 27002 tokens, 70.4s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 13 total: wrong_answer, 22595 tokens, 41.6s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 12 customer_totals: wrong_answer, 31248 tokens, 58.76s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 13 customer_totals: length_limit, 32000 tokens, 43.21s
+32 stores group 13 average: correct, 30167 tokens, 59.2s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 14 average: wrong_answer, 31930 tokens, 48.11s
+32 stores group 14 customer_totals: wrong_answer, 31652 tokens, 56.11s
+32 stores group 14 total: wrong_answer, 25046 tokens, 92.26s
+32 stores group 15 total: wrong_answer, 25863 tokens, 65.61s
+32 stores group 15 customer_totals: wrong_answer, 31573 tokens, 48.39s
+32 stores group 15 average: correct, 31739 tokens, 53.77s
+32 stores group 16 customer_totals: wrong_answer, 31434 tokens, 42.48s
+32 stores group 16 total: wrong_answer, 29365 tokens, 56.73s
+32 stores group 16 average: correct, 29609 tokens, 70.87s
+32 stores group 17 total: wrong_answer, 24861 tokens, 61.05s
+32 stores group 17 customer_totals: wrong_answer, 31579 tokens, 45.08s
+32 stores group 18 average: wrong_answer, 31694 tokens, 41.53s
+32 stores group 17 average: wrong_answer, 30437 tokens, 79.37s
+32 stores group 18 total: wrong_answer, 24010 tokens, 62.4s
+32 stores group 18 customer_totals: wrong_answer, 31604 tokens, 45.41s
+32 stores group 19 total: wrong_answer, 24199 tokens, 48.79s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 19 customer_totals: wrong_answer, 31650 tokens, 37.34s
+32 stores group 19 average: wrong_answer, 31699 tokens, 45.82s
+32 stores group 20 customer_totals: wrong_answer, 31275 tokens, 31.58s
+32 stores group 20 average: length_limit, 32000 tokens, 47.42s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 2s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 21 total: wrong_answer, 20511 tokens, 34.65s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 20 total: wrong_answer, 31070 tokens, 58.74s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 2s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 22 total: wrong_answer, 31217 tokens, 23.88s
+32 stores group 21 average: wrong_answer, 29847 tokens, 58.8s
+32 stores group 21 customer_totals: wrong_answer, 31653 tokens, 59.22s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 2s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 22 customer_totals: length_limit, 32000 tokens, 45.54s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 2s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 22 average: correct, 30115 tokens, 78.89s
+32 stores group 24 total: wrong_answer, 31803 tokens, 40.81s
+32 stores group 23 average: correct, 28605 tokens, 76.92s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 23 total: wrong_answer, 26507 tokens, 80.94s
+32 stores group 23 customer_totals: wrong_answer, 31570 tokens, 85.51s
+32 stores group 24 average: wrong_answer, 29423 tokens, 69.56s
+32 stores group 25 customer_totals: wrong_answer, 31711 tokens, 47.72s
+32 stores group 24 customer_totals: wrong_answer, 31822 tokens, 70.4s
+32 stores group 25 average: length_limit, 32000 tokens, 52.36s
+32 stores group 25 total: wrong_answer, 27951 tokens, 65.05s
+32 stores group 26 total: wrong_answer, 25760 tokens, 48.62s
+32 stores group 26 average: correct, 26657 tokens, 62.4s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 26 customer_totals: wrong_answer, 31048 tokens, 54.8s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+32 stores group 27 average: wrong_answer, 31774 tokens, 44.66s
+32 stores group 27 customer_totals: wrong_answer, 31988 tokens, 28.11s
+32 stores group 28 customer_totals: wrong_answer, 30287 tokens, 30.09s
+32 stores group 27 total: wrong_answer, 28704 tokens, 79.95s
+32 stores group 28 average: wrong_answer, 31844 tokens, 41.22s
+32 stores group 29 customer_totals: length_limit, 32000 tokens, 41.32s
+32 stores group 29 average: length_limit, 32000 tokens, 45.14s
+32 stores group 28 total: wrong_answer, 28061 tokens, 75.08s
+32 stores group 30 customer_totals: wrong_answer, 12240 tokens, 38.58s
+32 stores group 29 total: wrong_answer, 28400 tokens, 68.22s
+32 stores group 30 total: wrong_answer, 25274 tokens, 64.3s
+32 stores group 30 average: correct, 30763 tokens, 69.95s
+4 stores, average: 26/30 correct, target accuracy 0.87, 4208 tokens, 929 critical output tokens
+4 stores, customer_totals: 27/30 correct, target accuracy 0.97, 4955 tokens, 1346 critical output tokens
+4 stores, total: 22/30 correct, target accuracy 0.73, 3382 tokens, 654 critical output tokens
+8 stores, average: 24/30 correct, target accuracy 0.80, 8591 tokens, 1363 critical output tokens
+8 stores, customer_totals: 24/30 correct, target accuracy 0.95, 10497 tokens, 2007 critical output tokens
+8 stores, total: 19/30 correct, target accuracy 0.63, 6985 tokens, 1002 critical output tokens
+16 stores, average: 16/30 correct, target accuracy 0.53, 16214 tokens, 1495 critical output tokens
+16 stores, customer_totals: 15/30 correct, target accuracy 0.76, 20847 tokens, 2533 critical output tokens
+16 stores, total: 8/30 correct, target accuracy 0.27, 14908 tokens, 1301 critical output tokens
+32 stores, average: 11/30 correct, target accuracy 0.37, 30636 tokens, 1525 critical output tokens
+32 stores, customer_totals: 0/30 correct, target accuracy 0.00, 30788 tokens, 1273 critical output tokens
+32 stores, total: 1/30 correct, target accuracy 0.03, 26981 tokens, 1662 critical output tokens
+Saved 360 results to results/ledger_trace/gemma-3-12b-it/b32000/tree_mergeable.jsonl
+### Sun Nov 29 20:55:03 EST 2026 merge set
+=== tree_mergeable, budget 32000, 360 problems
+4 stores group 1 distinct: correct, 3723 tokens, 24.11s
+4 stores group 3 distinct: correct, 4373 tokens, 26.64s
+4 stores group 1 above: correct, 4443 tokens, 31.85s
+4 stores group 4 top_customer: correct, 4247 tokens, 32.87s
+4 stores group 4 distinct: correct, 5483 tokens, 29.83s
+4 stores group 1 top_customer: correct, 4921 tokens, 31.39s
+4 stores group 2 distinct: correct, 4920 tokens, 33.14s
+4 stores group 2 top_customer: correct, 4208 tokens, 37.0s
+4 stores group 3 top_customer: correct, 5000 tokens, 38.46s
+4 stores group 2 above: correct, 5360 tokens, 40.46s
+4 stores group 3 above: correct, 4860 tokens, 38.88s
+4 stores group 4 above: correct, 5652 tokens, 50.29s
+4 stores group 5 distinct: correct, 3766 tokens, 21.28s
+4 stores group 5 top_customer: correct, 5104 tokens, 31.31s
+4 stores group 7 distinct: correct, 4628 tokens, 22.31s
+4 stores group 6 distinct: correct, 5090 tokens, 29.24s
+4 stores group 7 above: correct, 4222 tokens, 28.12s
+4 stores group 7 top_customer: correct, 4516 tokens, 30.0s
+4 stores group 6 top_customer: correct, 4216 tokens, 34.96s
+4 stores group 8 above: correct, 5073 tokens, 34.43s
+4 stores group 8 distinct: correct, 4288 tokens, 25.56s
+4 stores group 9 distinct: correct, 4326 tokens, 22.83s
+4 stores group 5 above: correct, 5667 tokens, 55.36s
+4 stores group 9 above: correct, 4464 tokens, 30.49s
+4 stores group 10 distinct: correct, 3897 tokens, 22.96s
+4 stores group 9 top_customer: correct, 6100 tokens, 35.99s
+4 stores group 6 above: correct, 6226 tokens, 56.16s
+4 stores group 10 above: correct, 4416 tokens, 28.39s
+4 stores group 8 top_customer: correct, 5398 tokens, 53.17s
+4 stores group 10 top_customer: correct, 5394 tokens, 32.84s
+4 stores group 11 distinct: correct, 3953 tokens, 21.63s
+4 stores group 11 top_customer: correct, 4940 tokens, 34.67s
+4 stores group 12 top_customer: correct, 4212 tokens, 23.89s
+4 stores group 12 distinct: correct, 4376 tokens, 23.88s
+4 stores group 13 distinct: correct, 4437 tokens, 24.96s
+4 stores group 11 above: correct, 5690 tokens, 38.79s
+4 stores group 12 above: correct, 4936 tokens, 32.16s
+4 stores group 14 distinct: correct, 4108 tokens, 24.24s
+4 stores group 15 distinct: correct, 4085 tokens, 21.35s
+4 stores group 14 top_customer: correct, 5230 tokens, 35.41s
+4 stores group 15 above: correct, 4036 tokens, 26.99s
+4 stores group 15 top_customer: correct, 5336 tokens, 33.17s
+4 stores group 14 above: correct, 5981 tokens, 37.93s
+4 stores group 13 top_customer: correct, 6265 tokens, 43.34s
+4 stores group 16 distinct: correct, 4609 tokens, 19.77s
+4 stores group 13 above: correct, 7713 tokens, 51.33s
+4 stores group 16 top_customer: correct, 4699 tokens, 31.98s
+4 stores group 17 top_customer: correct, 5248 tokens, 30.92s
+4 stores group 17 distinct: correct, 4246 tokens, 22.58s
+4 stores group 19 distinct: correct, 3557 tokens, 18.78s
+4 stores group 19 top_customer: correct, 3949 tokens, 25.04s
+4 stores group 18 above: correct, 4372 tokens, 29.32s
+4 stores group 16 above: correct, 6773 tokens, 46.08s
+4 stores group 17 above: correct, 6497 tokens, 40.42s
+4 stores group 19 above: correct, 4353 tokens, 30.9s
+4 stores group 18 distinct: correct, 5518 tokens, 36.64s
+4 stores group 20 above: correct, 5059 tokens, 29.26s
+4 stores group 21 top_customer: correct, 3694 tokens, 21.64s
+4 stores group 21 distinct: correct, 4816 tokens, 22.81s
+4 stores group 18 top_customer: correct, 6063 tokens, 50.67s
+4 stores group 21 above: wrong_answer, 3814 tokens, 28.32s
+4 stores group 20 distinct: wrong_answer, 5902 tokens, 34.53s
+4 stores group 22 top_customer: correct, 4480 tokens, 28.25s
+4 stores group 22 distinct: correct, 5025 tokens, 25.62s
+4 stores group 20 top_customer: correct, 6467 tokens, 50.95s
+4 stores group 23 top_customer: correct, 6264 tokens, 30.68s
+4 stores group 23 distinct: wrong_answer, 4731 tokens, 25.15s
+4 stores group 22 above: wrong_answer, 4494 tokens, 38.39s
+4 stores group 24 distinct: correct, 4600 tokens, 20.3s
+4 stores group 23 above: correct, 6893 tokens, 37.07s
+4 stores group 24 top_customer: correct, 5005 tokens, 32.46s
+4 stores group 25 distinct: correct, 4655 tokens, 21.01s
+4 stores group 25 top_customer: correct, 5278 tokens, 29.09s
+4 stores group 26 distinct: correct, 4053 tokens, 20.44s
+4 stores group 27 distinct: correct, 3691 tokens, 15.64s
+4 stores group 25 above: correct, 6177 tokens, 38.04s
+4 stores group 26 above: correct, 4537 tokens, 29.75s
+4 stores group 28 above: wrong_answer, 3813 tokens, 19.03s
+4 stores group 24 above: correct, 6407 tokens, 45.33s
+4 stores group 26 top_customer: correct, 7173 tokens, 37.99s
+4 stores group 27 top_customer: correct, 4783 tokens, 28.22s
+4 stores group 27 above: correct, 4612 tokens, 28.14s
+4 stores group 28 distinct: correct, 4400 tokens, 21.79s
+4 stores group 28 top_customer: correct, 4699 tokens, 25.92s
+4 stores group 29 distinct: correct, 4156 tokens, 20.28s
+4 stores group 29 top_customer: correct, 5398 tokens, 30.5s
+4 stores group 30 top_customer: correct, 4226 tokens, 20.7s
+4 stores group 30 distinct: correct, 4289 tokens, 20.1s
+4 stores group 29 above: correct, 4563 tokens, 34.56s
+4 stores group 30 above: correct, 4778 tokens, 30.27s
+8 stores group 1 distinct: correct, 7667 tokens, 27.33s
+8 stores group 2 distinct: correct, 8718 tokens, 29.03s
+8 stores group 3 distinct: correct, 8134 tokens, 26.46s
+8 stores group 1 top_customer: correct, 10469 tokens, 45.37s
+8 stores group 1 above: wrong_answer, 9194 tokens, 43.17s
+8 stores group 3 top_customer: correct, 8968 tokens, 37.14s
+8 stores group 2 top_customer: correct, 11752 tokens, 48.3s
+8 stores group 2 above: correct, 11267 tokens, 54.88s
+8 stores group 4 distinct: correct, 8806 tokens, 29.02s
+8 stores group 5 distinct: wrong_answer, 8188 tokens, 30.31s
+8 stores group 3 above: wrong_answer, 11812 tokens, 61.35s
+8 stores group 5 top_customer: correct, 9115 tokens, 47.95s
+8 stores group 4 top_customer: correct, 11825 tokens, 62.25s
+8 stores group 6 distinct: wrong_answer, 9791 tokens, 35.98s
+8 stores group 5 above: wrong_answer, 9774 tokens, 56.08s
+8 stores group 4 above: wrong_answer, 13433 tokens, 67.04s
+8 stores group 7 distinct: correct, 8844 tokens, 30.72s
+8 stores group 6 above: correct, 9977 tokens, 44.44s
+8 stores group 7 top_customer: correct, 9469 tokens, 48.52s
+8 stores group 6 top_customer: format_error, 12366 tokens, 56.4s
+8 stores group 8 distinct: correct, 8663 tokens, 32.18s
+8 stores group 7 above: wrong_answer, 11264 tokens, 56.49s
+8 stores group 8 above: correct, 8499 tokens, 45.05s
+8 stores group 9 distinct: correct, 10324 tokens, 35.7s
+8 stores group 10 distinct: correct, 9207 tokens, 33.39s
+8 stores group 9 top_customer: correct, 10841 tokens, 49.4s
+8 stores group 10 top_customer: correct, 9872 tokens, 45.6s
+8 stores group 8 top_customer: correct, 11753 tokens, 65.14s
+8 stores group 11 distinct: correct, 10004 tokens, 34.68s
+8 stores group 11 above: wrong_answer, 8558 tokens, 38.99s
+8 stores group 10 above: correct, 10997 tokens, 55.49s
+8 stores group 12 distinct: correct, 8372 tokens, 25.45s
+8 stores group 11 top_customer: correct, 10202 tokens, 55.61s
+8 stores group 9 above: correct, 10557 tokens, 66.0s
+8 stores group 12 top_customer: correct, 9668 tokens, 41.28s
+8 stores group 13 distinct: correct, 9183 tokens, 29.96s
+8 stores group 14 distinct: correct, 7654 tokens, 24.87s
+8 stores group 13 above: wrong_answer, 10686 tokens, 49.4s
+8 stores group 15 distinct: correct, 8977 tokens, 28.78s
+8 stores group 13 top_customer: correct, 10157 tokens, 60.32s
+8 stores group 14 above: wrong_answer, 9046 tokens, 42.87s
+8 stores group 15 top_customer: correct, 9515 tokens, 44.67s
+8 stores group 14 top_customer: correct, 10120 tokens, 51.35s
+8 stores group 15 above: wrong_answer, 9545 tokens, 45.87s
+8 stores group 16 top_customer: correct, 10393 tokens, 48.73s
+8 stores group 16 distinct: wrong_answer, 9616 tokens, 35.1s
+8 stores group 12 above: wrong_answer, 15954 tokens, 88.03s
+8 stores group 17 distinct: correct, 9205 tokens, 34.81s
+8 stores group 16 above: wrong_answer, 12002 tokens, 56.0s
+8 stores group 18 distinct: correct, 9862 tokens, 40.76s
+8 stores group 17 top_customer: correct, 11925 tokens, 66.37s
+8 stores group 18 top_customer: correct, 9558 tokens, 48.92s
+8 stores group 19 distinct: correct, 8406 tokens, 37.55s
+8 stores group 17 above: correct, 11300 tokens, 65.4s
+8 stores group 18 above: correct, 9535 tokens, 56.6s
+8 stores group 20 distinct: correct, 7714 tokens, 33.66s
+8 stores group 19 above: wrong_answer, 11301 tokens, 64.37s
+8 stores group 19 top_customer: correct, 9854 tokens, 74.34s
+8 stores group 21 top_customer: correct, 9551 tokens, 63.6s
+8 stores group 21 distinct: wrong_answer, 8607 tokens, 46.03s
+8 stores group 20 above: wrong_answer, 11638 tokens, 78.93s
+8 stores group 22 distinct: correct, 10147 tokens, 42.31s
+8 stores group 22 above: correct, 8611 tokens, 49.22s
+8 stores group 23 distinct: correct, 8736 tokens, 30.83s
+8 stores group 22 top_customer: correct, 10242 tokens, 53.57s
+8 stores group 20 top_customer: correct, 11702 tokens, 91.76s
+8 stores group 23 above: correct, 8865 tokens, 50.66s
+8 stores group 24 distinct: correct, 7527 tokens, 23.63s
+8 stores group 25 distinct: wrong_answer, 7180 tokens, 26.64s
+8 stores group 23 top_customer: correct, 10877 tokens, 61.94s
+8 stores group 24 above: wrong_answer, 9012 tokens, 39.35s
+8 stores group 24 top_customer: correct, 12370 tokens, 54.91s
+8 stores group 21 above: wrong_answer, 13261 tokens, 97.12s
+8 stores group 26 distinct: correct, 9136 tokens, 29.67s
+8 stores group 25 top_customer: correct, 11985 tokens, 51.18s
+8 stores group 26 top_customer: correct, 9013 tokens, 43.61s
+8 stores group 26 above: correct, 9404 tokens, 44.13s
+8 stores group 25 above: correct, 13016 tokens, 63.62s
+8 stores group 27 distinct: correct, 8196 tokens, 35.76s
+8 stores group 28 distinct: correct, 10118 tokens, 36.59s
+8 stores group 27 top_customer: correct, 10200 tokens, 54.83s
+8 stores group 27 above: wrong_answer, 10271 tokens, 53.75s
+8 stores group 28 above: wrong_answer, 9924 tokens, 54.78s
+8 stores group 29 distinct: correct, 10238 tokens, 40.1s
+8 stores group 28 top_customer: correct, 12617 tokens, 64.6s
+8 stores group 29 above: wrong_answer, 10980 tokens, 56.95s
+8 stores group 30 distinct: wrong_answer, 11067 tokens, 39.77s
+8 stores group 29 top_customer: correct, 11603 tokens, 64.72s
+8 stores group 30 above: correct, 13397 tokens, 59.02s
+8 stores group 30 top_customer: wrong_answer, 11357 tokens, 67.33s
+16 stores group 1 distinct: correct, 18004 tokens, 38.08s
+16 stores group 1 above: correct, 19819 tokens, 63.54s
+16 stores group 2 distinct: correct, 17915 tokens, 32.53s
+16 stores group 1 top_customer: correct, 22447 tokens, 70.14s
+16 stores group 3 top_customer: correct, 17243 tokens, 45.59s
+16 stores group 2 top_customer: correct, 18403 tokens, 54.36s
+16 stores group 3 distinct: correct, 16522 tokens, 28.81s
+16 stores group 4 distinct: wrong_answer, 16169 tokens, 33.44s
+16 stores group 3 above: wrong_answer, 17822 tokens, 48.5s
+16 stores group 2 above: wrong_answer, 19362 tokens, 60.97s
+16 stores group 4 top_customer: wrong_answer, 20546 tokens, 51.73s
+16 stores group 5 distinct: correct, 16268 tokens, 33.22s
+16 stores group 4 above: wrong_answer, 24700 tokens, 70.32s
+16 stores group 5 top_customer: correct, 20004 tokens, 66.46s
+16 stores group 6 distinct: correct, 19367 tokens, 33.4s
+16 stores group 5 above: wrong_answer, 22486 tokens, 76.04s
+16 stores group 7 distinct: correct, 18347 tokens, 32.91s
+16 stores group 7 top_customer: correct, 15929 tokens, 44.19s
+16 stores group 7 above: wrong_answer, 19854 tokens, 49.0s
+16 stores group 6 top_customer: wrong_answer, 22082 tokens, 68.07s
+16 stores group 6 above: correct, 20939 tokens, 68.14s
+16 stores group 8 distinct: wrong_answer, 18990 tokens, 29.88s
+16 stores group 8 above: wrong_answer, 27652 tokens, 55.23s
+16 stores group 8 top_customer: wrong_answer, 30112 tokens, 52.61s
+16 stores group 9 distinct: correct, 17440 tokens, 25.3s
+16 stores group 9 above: wrong_answer, 18404 tokens, 38.59s
+16 stores group 9 top_customer: correct, 21507 tokens, 56.56s
+16 stores group 10 top_customer: correct, 24646 tokens, 46.71s
+16 stores group 10 distinct: correct, 15194 tokens, 24.56s
+16 stores group 11 distinct: wrong_answer, 15727 tokens, 28.75s
+16 stores group 10 above: wrong_answer, 17687 tokens, 48.73s
+16 stores group 11 above: correct, 19632 tokens, 56.73s
+16 stores group 11 top_customer: wrong_answer, 26134 tokens, 56.95s
+16 stores group 12 top_customer: correct, 21328 tokens, 43.0s
+16 stores group 12 distinct: correct, 16014 tokens, 28.15s
+16 stores group 13 top_customer: correct, 16263 tokens, 42.7s
+16 stores group 13 distinct: correct, 16422 tokens, 27.36s
+16 stores group 12 above: wrong_answer, 29639 tokens, 63.19s
+16 stores group 14 top_customer: correct, 16475 tokens, 44.88s
+16 stores group 13 above: correct, 17363 tokens, 37.61s
+16 stores group 14 distinct: correct, 16906 tokens, 33.44s
+16 stores group 14 above: correct, 18508 tokens, 63.1s
+16 stores group 15 distinct: correct, 18657 tokens, 36.23s
+16 stores group 16 distinct: correct, 15483 tokens, 28.12s
+16 stores group 15 top_customer: wrong_answer, 20334 tokens, 44.48s
+16 stores group 16 top_customer: correct, 17445 tokens, 43.62s
+16 stores group 16 above: correct, 16880 tokens, 45.85s
+16 stores group 15 above: wrong_answer, 22544 tokens, 57.26s
+16 stores group 17 distinct: correct, 18568 tokens, 38.99s
+16 stores group 17 above: wrong_answer, 17944 tokens, 41.92s
+16 stores group 17 top_customer: correct, 21988 tokens, 55.41s
+16 stores group 18 top_customer: correct, 16835 tokens, 46.08s
+16 stores group 18 above: wrong_answer, 17943 tokens, 47.5s
+16 stores group 18 distinct: correct, 18591 tokens, 38.11s
+16 stores group 19 top_customer: correct, 18579 tokens, 53.68s
+16 stores group 19 distinct: wrong_answer, 18837 tokens, 32.71s
+16 stores group 19 above: wrong_answer, 20561 tokens, 54.48s
+16 stores group 20 distinct: correct, 15360 tokens, 26.36s
+16 stores group 20 above: correct, 18284 tokens, 37.92s
+16 stores group 20 top_customer: correct, 22384 tokens, 64.74s
+16 stores group 21 top_customer: wrong_answer, 29449 tokens, 49.55s
+16 stores group 21 distinct: correct, 18689 tokens, 31.32s
+16 stores group 23 distinct: correct, 15104 tokens, 27.72s
+16 stores group 22 distinct: correct, 14798 tokens, 28.56s
+16 stores group 21 above: wrong_answer, 17526 tokens, 48.84s
+16 stores group 22 top_customer: correct, 18489 tokens, 55.9s
+16 stores group 22 above: wrong_answer, 25409 tokens, 72.91s
+16 stores group 24 distinct: format_error, 13039 tokens, 25.64s
+16 stores group 23 top_customer: wrong_answer, 28803 tokens, 64.47s
+16 stores group 23 above: correct, 18573 tokens, 58.87s
+16 stores group 25 distinct: correct, 15503 tokens, 29.01s
+16 stores group 24 top_customer: correct, 20788 tokens, 80.13s
+16 stores group 25 above: wrong_answer, 21632 tokens, 44.85s
+16 stores group 24 above: wrong_answer, 17308 tokens, 57.85s
+16 stores group 25 top_customer: correct, 20142 tokens, 66.54s
+16 stores group 26 distinct: wrong_answer, 18903 tokens, 36.68s
+16 stores group 27 distinct: correct, 15975 tokens, 27.02s
+16 stores group 26 top_customer: correct, 22378 tokens, 47.31s
+16 stores group 26 above: correct, 18985 tokens, 44.33s
+16 stores group 28 above: correct, 16517 tokens, 32.62s
+16 stores group 27 above: wrong_answer, 17349 tokens, 55.07s
+16 stores group 27 top_customer: correct, 24700 tokens, 58.51s
+16 stores group 28 top_customer: correct, 18770 tokens, 60.1s
+16 stores group 29 distinct: correct, 16476 tokens, 30.62s
+16 stores group 28 distinct: correct, 16863 tokens, 27.88s
+16 stores group 29 top_customer: correct, 18538 tokens, 50.25s
+16 stores group 29 above: correct, 19368 tokens, 57.51s
+16 stores group 30 distinct: correct, 16813 tokens, 29.55s
+32 stores group 1 top_customer: format_error, 31433 tokens, 27.56s
+32 stores group 1 above: wrong_answer, 31471 tokens, 21.03s
+16 stores group 30 top_customer: correct, 20177 tokens, 41.24s
+32 stores group 2 top_customer: wrong_answer, 26783 tokens, 21.95s
+16 stores group 30 above: wrong_answer, 20546 tokens, 53.96s
+32 stores group 1 distinct: wrong_answer, 31044 tokens, 26.66s
+32 stores group 2 distinct: wrong_answer, 29940 tokens, 30.67s
+32 stores group 3 top_customer: length_limit, 32000 tokens, 32.21s
+32 stores group 4 top_customer: format_error, 31877 tokens, 17.21s
+32 stores group 4 distinct: wrong_answer, 31772 tokens, 20.55s
+32 stores group 3 distinct: length_limit, 32000 tokens, 34.39s
+32 stores group 5 above: wrong_answer, 31173 tokens, 24.2s
+32 stores group 5 top_customer: format_error, 31137 tokens, 29.01s
+32 stores group 2 above: length_limit, 32000 tokens, 63.38s
+32 stores group 4 above: wrong_answer, 31547 tokens, 41.61s
+32 stores group 6 top_customer: format_error, 31556 tokens, 23.7s
+32 stores group 5 distinct: wrong_answer, 31365 tokens, 33.97s
+32 stores group 6 above: wrong_answer, 31738 tokens, 21.14s
+32 stores group 3 above: wrong_answer, 13305 tokens, 42.35s
+32 stores group 7 top_customer: format_error, 26562 tokens, 17.69s
+32 stores group 6 distinct: wrong_answer, 31773 tokens, 22.4s
+32 stores group 7 above: wrong_answer, 31391 tokens, 30.34s
+32 stores group 8 top_customer: format_error, 31817 tokens, 22.68s
+32 stores group 8 distinct: wrong_answer, 30387 tokens, 21.46s
+32 stores group 7 distinct: wrong_answer, 31459 tokens, 22.22s
+32 stores group 8 above: wrong_answer, 31214 tokens, 25.91s
+32 stores group 10 above: wrong_answer, 31687 tokens, 18.76s
+32 stores group 9 top_customer: format_error, 30804 tokens, 27.14s
+32 stores group 10 top_customer: format_error, 31516 tokens, 24.6s
+32 stores group 9 distinct: wrong_answer, 30540 tokens, 29.09s
+32 stores group 10 distinct: wrong_answer, 31587 tokens, 25.81s
+32 stores group 9 above: wrong_answer, 31062 tokens, 30.29s
+32 stores group 11 top_customer: wrong_answer, 31370 tokens, 44.21s
+32 stores group 12 above: wrong_answer, 31429 tokens, 26.1s
+32 stores group 11 above: wrong_answer, 30888 tokens, 30.5s
+32 stores group 12 distinct: wrong_answer, 31759 tokens, 24.79s
+32 stores group 13 top_customer: format_error, 31805 tokens, 20.04s
+32 stores group 11 distinct: wrong_answer, 31095 tokens, 33.86s
+32 stores group 13 above: wrong_answer, 30763 tokens, 30.81s
+32 stores group 12 top_customer: correct, 31450 tokens, 34.4s
+32 stores group 13 distinct: wrong_answer, 29408 tokens, 32.59s
+32 stores group 14 above: wrong_answer, 31650 tokens, 25.86s
+32 stores group 14 distinct: length_limit, 32000 tokens, 25.79s
+32 stores group 14 top_customer: wrong_answer, 31198 tokens, 39.11s
+32 stores group 16 above: wrong_answer, 31172 tokens, 19.62s
+32 stores group 15 above: wrong_answer, 31176 tokens, 24.77s
+32 stores group 15 distinct: wrong_answer, 31756 tokens, 25.56s
+32 stores group 15 top_customer: wrong_answer, 31062 tokens, 30.48s
+32 stores group 16 top_customer: length_limit, 32000 tokens, 23.24s
+32 stores group 17 top_customer: format_error, 30406 tokens, 20.71s
+32 stores group 16 distinct: wrong_answer, 31781 tokens, 35.57s
+32 stores group 17 above: wrong_answer, 31526 tokens, 38.27s
+32 stores group 18 top_customer: length_limit, 32000 tokens, 33.4s
+32 stores group 18 above: wrong_answer, 31098 tokens, 24.84s
+32 stores group 18 distinct: wrong_answer, 31818 tokens, 23.21s
+32 stores group 17 distinct: wrong_answer, 30518 tokens, 37.5s
+32 stores group 20 top_customer: format_error, 31847 tokens, 21.96s
+32 stores group 20 above: wrong_answer, 30996 tokens, 29.96s
+32 stores group 19 above: wrong_answer, 31280 tokens, 26.17s
+32 stores group 19 distinct: wrong_answer, 31121 tokens, 34.52s
+32 stores group 20 distinct: wrong_answer, 29726 tokens, 32.57s
+32 stores group 22 above: wrong_answer, 31823 tokens, 22.97s
+32 stores group 22 top_customer: format_error, 31869 tokens, 21.77s
+32 stores group 19 top_customer: correct, 31750 tokens, 52.83s
+32 stores group 21 distinct: wrong_answer, 31855 tokens, 31.28s
+32 stores group 21 top_customer: format_error, 31613 tokens, 34.56s
+32 stores group 22 distinct: wrong_answer, 31382 tokens, 26.99s
+32 stores group 21 above: wrong_answer, 31623 tokens, 46.21s
+32 stores group 24 above: wrong_answer, 31778 tokens, 25.6s
+32 stores group 23 top_customer: format_error, 31267 tokens, 43.84s
+32 stores group 24 top_customer: correct, 31767 tokens, 41.53s
+32 stores group 23 distinct: length_limit, 32000 tokens, 41.3s
+32 stores group 25 above: wrong_answer, 31003 tokens, 27.26s
+32 stores group 25 distinct: wrong_answer, 31701 tokens, 31.9s
+32 stores group 24 distinct: wrong_answer, 31566 tokens, 38.12s
+32 stores group 23 above: wrong_answer, 31936 tokens, 63.72s
+32 stores group 25 top_customer: format_error, 30644 tokens, 45.01s
+32 stores group 26 top_customer: length_limit, 32000 tokens, 40.72s
+32 stores group 26 distinct: wrong_answer, 31870 tokens, 33.84s
+32 stores group 27 above: wrong_answer, 30552 tokens, 28.31s
+32 stores group 26 above: length_limit, 32000 tokens, 54.26s
+32 stores group 27 top_customer: format_error, 31447 tokens, 28.36s
+32 stores group 28 above: wrong_answer, 31251 tokens, 25.09s
+32 stores group 28 top_customer: format_error, 31856 tokens, 24.99s
+32 stores group 27 distinct: wrong_answer, 30758 tokens, 30.39s
+32 stores group 29 top_customer: format_error, 31943 tokens, 22.9s
+32 stores group 29 distinct: wrong_answer, 26509 tokens, 21.65s
+32 stores group 28 distinct: correct, 29923 tokens, 37.09s
+32 stores group 29 above: wrong_answer, 31660 tokens, 26.78s
+32 stores group 30 top_customer: format_error, 31420 tokens, 23.0s
+32 stores group 30 above: wrong_answer, 31036 tokens, 30.77s
+32 stores group 30 distinct: wrong_answer, 31884 tokens, 24.67s
+4 stores, above: 27/30 correct, target accuracy 0.90, 5196 tokens, 1466 critical output tokens
+4 stores, distinct: 28/30 correct, target accuracy 0.93, 4457 tokens, 947 critical output tokens
+4 stores, top_customer: 30/30 correct, target accuracy 1.00, 5084 tokens, 1341 critical output tokens
+8 stores, above: 12/30 correct, target accuracy 0.40, 10769 tokens, 2152 critical output tokens
+8 stores, distinct: 24/30 correct, target accuracy 0.80, 8943 tokens, 1218 critical output tokens
+8 stores, top_customer: 28/30 correct, target accuracy 0.93, 10645 tokens, 2092 critical output tokens
+16 stores, above: 11/30 correct, target accuracy 0.37, 20041 tokens, 2388 critical output tokens
+16 stores, distinct: 24/30 correct, target accuracy 0.80, 16898 tokens, 1325 critical output tokens
+16 stores, top_customer: 23/30 correct, target accuracy 0.77, 21097 tokens, 2380 critical output tokens
+32 stores, above: 0/30 correct, target accuracy 0.00, 30774 tokens, 1304 critical output tokens
+32 stores, distinct: 1/30 correct, target accuracy 0.03, 31077 tokens, 1201 critical output tokens
+32 stores, top_customer: 3/30 correct, target accuracy 0.10, 31207 tokens, 1224 critical output tokens
+Saved 360 results to results/ledger_merge/gemma-3-12b-it/b32000/tree_mergeable.jsonl
+### Sun Nov 29 21:25:24 EST 2026 prose set
+=== tree_mergeable, budget 32000, 360 problems
+4 stores group 2 total: wrong_answer, 3867 tokens, 17.37s
+4 stores group 3 distinct: correct, 3919 tokens, 17.96s
+4 stores group 2 distinct: correct, 4427 tokens, 19.15s
+4 stores group 4 distinct: wrong_answer, 4298 tokens, 19.78s
+4 stores group 1 total: correct, 4141 tokens, 20.38s
+4 stores group 1 distinct: correct, 4232 tokens, 23.03s
+4 stores group 3 top_customer: correct, 4720 tokens, 25.49s
+4 stores group 4 top_customer: correct, 5023 tokens, 28.3s
+4 stores group 3 total: correct, 5913 tokens, 28.56s
+4 stores group 1 top_customer: correct, 5601 tokens, 29.81s
+4 stores group 5 total: correct, 4113 tokens, 14.87s
+4 stores group 4 total: correct, 8977 tokens, 39.78s
+4 stores group 6 total: wrong_answer, 4337 tokens, 22.45s
+4 stores group 7 distinct: correct, 3788 tokens, 16.19s
+4 stores group 5 distinct: correct, 4905 tokens, 26.36s
+4 stores group 6 distinct: correct, 4720 tokens, 22.74s
+4 stores group 8 total: wrong_answer, 4094 tokens, 18.35s
+4 stores group 6 top_customer: correct, 6378 tokens, 30.14s
+4 stores group 2 top_customer: wrong_answer, 8074 tokens, 49.4s
+4 stores group 8 top_customer: correct, 5586 tokens, 24.09s
+4 stores group 5 top_customer: correct, 9135 tokens, 40.57s
+4 stores group 8 distinct: correct, 4139 tokens, 19.96s
+4 stores group 9 distinct: correct, 4941 tokens, 20.63s
+4 stores group 10 total: wrong_answer, 4565 tokens, 21.69s
+4 stores group 7 top_customer: correct, 7695 tokens, 40.36s
+4 stores group 9 top_customer: correct, 4730 tokens, 24.48s
+4 stores group 9 total: wrong_answer, 6358 tokens, 28.25s
+4 stores group 10 distinct: correct, 4889 tokens, 23.35s
+4 stores group 11 total: wrong_answer, 5298 tokens, 22.53s
+4 stores group 11 top_customer: correct, 4680 tokens, 22.11s
+4 stores group 11 distinct: wrong_answer, 4479 tokens, 21.32s
+4 stores group 12 total: wrong_answer, 5789 tokens, 25.86s
+4 stores group 10 top_customer: correct, 6658 tokens, 36.31s
+4 stores group 12 distinct: correct, 4340 tokens, 18.86s
+4 stores group 13 total: wrong_answer, 4170 tokens, 21.42s
+4 stores group 12 top_customer: correct, 3838 tokens, 26.34s
+4 stores group 13 distinct: correct, 4598 tokens, 25.34s
+4 stores group 14 distinct: correct, 4487 tokens, 21.47s
+4 stores group 13 top_customer: correct, 5108 tokens, 30.66s
+4 stores group 15 total: correct, 3778 tokens, 20.48s
+4 stores group 14 total: wrong_answer, 5321 tokens, 28.59s
+4 stores group 7 total: wrong_answer, 8945 tokens, 77.95s
+4 stores group 14 top_customer: wrong_answer, 6496 tokens, 32.76s
+4 stores group 15 distinct: correct, 4175 tokens, 25.03s
+4 stores group 16 distinct: correct, 4130 tokens, 21.59s
+4 stores group 17 total: correct, 4335 tokens, 20.41s
+4 stores group 16 total: wrong_answer, 6212 tokens, 30.46s
+4 stores group 16 top_customer: correct, 5130 tokens, 28.65s
+4 stores group 17 distinct: correct, 4603 tokens, 18.88s
+4 stores group 15 top_customer: correct, 6398 tokens, 34.21s
+4 stores group 19 total: wrong_answer, 3874 tokens, 19.69s
+4 stores group 18 distinct: correct, 4424 tokens, 23.67s
+4 stores group 18 total: wrong_answer, 4673 tokens, 29.61s
+4 stores group 18 top_customer: correct, 5598 tokens, 30.16s
+4 stores group 19 distinct: correct, 3611 tokens, 21.94s
+4 stores group 20 distinct: correct, 4071 tokens, 20.43s
+4 stores group 17 top_customer: correct, 5893 tokens, 40.04s
+4 stores group 21 distinct: correct, 4208 tokens, 18.63s
+4 stores group 20 top_customer: correct, 4527 tokens, 27.59s
+4 stores group 19 top_customer: correct, 7344 tokens, 38.35s
+4 stores group 22 total: wrong_answer, 4357 tokens, 22.65s
+4 stores group 20 total: correct, 5735 tokens, 33.56s
+4 stores group 21 total: wrong_answer, 6085 tokens, 31.72s
+4 stores group 22 distinct: correct, 4178 tokens, 22.16s
+4 stores group 23 total: correct, 4128 tokens, 19.49s
+4 stores group 21 top_customer: correct, 6446 tokens, 36.36s
+4 stores group 23 top_customer: correct, 4262 tokens, 26.45s
+4 stores group 24 total: wrong_answer, 4264 tokens, 20.96s
+4 stores group 23 distinct: correct, 4986 tokens, 26.75s
+4 stores group 24 distinct: correct, 4808 tokens, 22.27s
+4 stores group 26 distinct: correct, 3988 tokens, 20.36s
+4 stores group 25 total: correct, 5350 tokens, 27.96s
+4 stores group 25 distinct: correct, 4935 tokens, 36.41s
+4 stores group 25 top_customer: correct, 6430 tokens, 38.08s
+4 stores group 27 distinct: correct, 4444 tokens, 21.52s
+4 stores group 24 top_customer: wrong_answer, 6719 tokens, 43.47s
+4 stores group 26 total: correct, 5924 tokens, 33.86s
+4 stores group 28 total: wrong_answer, 5622 tokens, 29.07s
+4 stores group 27 total: wrong_answer, 6736 tokens, 35.54s
+4 stores group 28 distinct: correct, 4616 tokens, 24.6s
+4 stores group 29 distinct: correct, 4200 tokens, 23.24s
+4 stores group 30 top_customer: correct, 4584 tokens, 28.41s
+4 stores group 29 total: wrong_answer, 5671 tokens, 30.79s
+4 stores group 26 top_customer: correct, 8555 tokens, 64.84s
+4 stores group 27 top_customer: correct, 7959 tokens, 57.71s
+4 stores group 22 top_customer: wrong_answer, 14730 tokens, 94.04s
+4 stores group 29 top_customer: correct, 4948 tokens, 37.19s
+4 stores group 28 top_customer: wrong_answer, 7389 tokens, 48.52s
+4 stores group 30 total: wrong_answer, 5363 tokens, 36.89s
+4 stores group 30 distinct: correct, 4508 tokens, 25.11s
+8 stores group 1 total: wrong_answer, 8499 tokens, 35.23s
+8 stores group 1 distinct: correct, 8617 tokens, 26.36s
+8 stores group 3 distinct: correct, 8223 tokens, 22.89s
+8 stores group 1 top_customer: wrong_answer, 9859 tokens, 50.44s
+8 stores group 2 distinct: correct, 9219 tokens, 29.91s
+8 stores group 3 total: wrong_answer, 8817 tokens, 30.96s
+8 stores group 4 total: correct, 9447 tokens, 30.77s
+8 stores group 2 total: wrong_answer, 9513 tokens, 41.5s
+8 stores group 4 distinct: correct, 9768 tokens, 31.42s
+8 stores group 3 top_customer: wrong_answer, 11150 tokens, 41.31s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+8 stores group 5 distinct: correct, 9721 tokens, 30.29s
+8 stores group 4 top_customer: wrong_answer, 12002 tokens, 67.13s
+8 stores group 6 distinct: correct, 11366 tokens, 37.74s
+8 stores group 7 total: wrong_answer, 11195 tokens, 40.52s
+8 stores group 5 top_customer: wrong_answer, 11945 tokens, 67.91s
+8 stores group 7 top_customer: correct, 11182 tokens, 43.27s
+8 stores group 2 top_customer: wrong_answer, 17229 tokens, 89.37s
+8 stores group 7 distinct: wrong_answer, 10985 tokens, 53.6s
+8 stores group 6 total: wrong_answer, 17205 tokens, 70.79s
+8 stores group 8 distinct: correct, 9988 tokens, 35.67s
+8 stores group 9 distinct: correct, 8950 tokens, 31.33s
+8 stores group 9 total: correct, 10876 tokens, 38.86s
+8 stores group 8 total: wrong_answer, 13677 tokens, 75.05s
+8 stores group 5 total: wrong_answer, 22478 tokens, 115.45s
+8 stores group 10 total: correct, 11613 tokens, 47.83s
+8 stores group 6 top_customer: wrong_answer, 15201 tokens, 109.37s
+8 stores group 8 top_customer: wrong_answer, 14686 tokens, 80.28s
+8 stores group 10 distinct: correct, 10560 tokens, 52.37s
+8 stores group 10 top_customer: wrong_answer, 10718 tokens, 56.63s
+8 stores group 11 distinct: wrong_answer, 9406 tokens, 37.83s
+8 stores group 12 distinct: correct, 8479 tokens, 39.64s
+8 stores group 11 total: wrong_answer, 12992 tokens, 72.6s
+8 stores group 13 total: wrong_answer, 9788 tokens, 52.86s
+8 stores group 12 total: wrong_answer, 13159 tokens, 77.39s
+8 stores group 14 distinct: correct, 9091 tokens, 41.7s
+8 stores group 11 top_customer: correct, 12120 tokens, 83.33s
+8 stores group 13 distinct: wrong_answer, 10086 tokens, 53.13s
+8 stores group 14 top_customer: wrong_answer, 11771 tokens, 68.88s
+8 stores group 14 total: wrong_answer, 13922 tokens, 75.18s
+8 stores group 12 top_customer: correct, 15141 tokens, 110.09s
+8 stores group 15 distinct: correct, 9507 tokens, 40.79s
+8 stores group 16 total: correct, 9493 tokens, 48.13s
+8 stores group 15 total: wrong_answer, 9619 tokens, 61.49s
+8 stores group 13 top_customer: correct, 19421 tokens, 109.08s
+8 stores group 15 top_customer: correct, 13349 tokens, 79.77s
+8 stores group 16 distinct: correct, 11668 tokens, 51.3s
+8 stores group 9 top_customer: correct, 25269 tokens, 173.03s
+8 stores group 17 distinct: wrong_answer, 7805 tokens, 42.52s
+8 stores group 18 distinct: correct, 8290 tokens, 38.09s
+8 stores group 18 total: wrong_answer, 8810 tokens, 52.05s
+8 stores group 17 top_customer: correct, 10341 tokens, 67.53s
+8 stores group 17 total: wrong_answer, 14207 tokens, 90.26s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+8 stores group 19 top_customer: correct, 10134 tokens, 60.52s
+8 stores group 19 distinct: correct, 9716 tokens, 55.04s
+8 stores group 20 distinct: correct, 8100 tokens, 43.68s
+8 stores group 20 total: wrong_answer, 10472 tokens, 73.38s
+8 stores group 21 distinct: correct, 8115 tokens, 41.23s
+8 stores group 16 top_customer: wrong_answer, 23068 tokens, 140.26s
+8 stores group 20 top_customer: correct, 12592 tokens, 81.49s
+8 stores group 21 total: wrong_answer, 11259 tokens, 73.47s
+8 stores group 22 distinct: wrong_answer, 10973 tokens, 62.8s
+8 stores group 22 total: wrong_answer, 12712 tokens, 78.58s
+8 stores group 18 top_customer: correct, 16497 tokens, 148.21s
+8 stores group 21 top_customer: correct, 14300 tokens, 97.88s
+8 stores group 23 distinct: correct, 8203 tokens, 41.91s
+8 stores group 19 total: wrong_answer, 14225 tokens, 148.02s
+8 stores group 24 distinct: correct, 9163 tokens, 47.46s
+8 stores group 22 top_customer: correct, 16241 tokens, 99.84s
+8 stores group 25 distinct: wrong_answer, 7620 tokens, 39.15s
+8 stores group 24 total: wrong_answer, 16960 tokens, 88.29s
+8 stores group 23 total: wrong_answer, 16409 tokens, 119.22s
+8 stores group 23 top_customer: correct, 14155 tokens, 103.68s
+8 stores group 26 distinct: wrong_answer, 8498 tokens, 39.52s
+8 stores group 26 total: wrong_answer, 12257 tokens, 50.69s
+8 stores group 24 top_customer: correct, 15164 tokens, 99.76s
+8 stores group 27 total: wrong_answer, 9654 tokens, 35.87s
+8 stores group 25 total: correct, 12245 tokens, 73.23s
+8 stores group 26 top_customer: correct, 12779 tokens, 63.74s
+8 stores group 27 top_customer: wrong_answer, 9618 tokens, 48.59s
+8 stores group 27 distinct: correct, 9438 tokens, 35.93s
+8 stores group 28 total: wrong_answer, 8846 tokens, 39.21s
+8 stores group 28 distinct: correct, 8695 tokens, 34.31s
+8 stores group 25 top_customer: wrong_answer, 18770 tokens, 109.82s
+8 stores group 30 total: wrong_answer, 11137 tokens, 47.66s
+8 stores group 28 top_customer: correct, 10406 tokens, 62.39s
+8 stores group 29 distinct: correct, 12073 tokens, 44.89s
+8 stores group 30 distinct: correct, 9353 tokens, 39.23s
+8 stores group 29 top_customer: correct, 12104 tokens, 61.22s
+16 stores group 1 total: wrong_answer, 13107 tokens, 41.9s
+8 stores group 29 total: wrong_answer, 16544 tokens, 73.76s
+16 stores group 1 top_customer: wrong_answer, 20642 tokens, 58.21s
+16 stores group 1 distinct: wrong_answer, 18822 tokens, 57.07s
+16 stores group 2 distinct: correct, 14433 tokens, 36.23s
+16 stores group 2 total: correct, 24444 tokens, 58.39s
+16 stores group 3 total: wrong_answer, 21661 tokens, 50.71s
+16 stores group 4 distinct: correct, 14936 tokens, 33.4s
+16 stores group 4 total: wrong_answer, 15888 tokens, 45.38s
+16 stores group 3 distinct: wrong_answer, 19251 tokens, 62.38s
+8 stores group 30 top_customer: wrong_answer, 25455 tokens, 148.71s
+16 stores group 3 top_customer: wrong_answer, 21821 tokens, 86.63s
+16 stores group 5 total: wrong_answer, 19421 tokens, 55.39s
+16 stores group 5 distinct: correct, 20998 tokens, 46.03s
+16 stores group 6 total: wrong_answer, 16981 tokens, 37.85s
+16 stores group 2 top_customer: wrong_answer, 24930 tokens, 112.8s
+16 stores group 7 total: wrong_answer, 15162 tokens, 35.57s
+16 stores group 6 distinct: wrong_answer, 18548 tokens, 37.86s
+16 stores group 4 top_customer: correct, 25029 tokens, 99.73s
+16 stores group 5 top_customer: wrong_answer, 24784 tokens, 80.97s
+16 stores group 6 top_customer: wrong_answer, 31345 tokens, 67.79s
+16 stores group 7 distinct: correct, 15990 tokens, 33.47s
+16 stores group 8 distinct: correct, 17261 tokens, 34.75s
+16 stores group 8 total: wrong_answer, 19581 tokens, 48.28s
+16 stores group 7 top_customer: wrong_answer, 30758 tokens, 87.36s
+16 stores group 9 distinct: correct, 17317 tokens, 40.52s
+16 stores group 9 top_customer: wrong_answer, 29839 tokens, 62.17s
+16 stores group 10 total: wrong_answer, 27345 tokens, 63.21s
+16 stores group 9 total: wrong_answer, 21488 tokens, 72.09s
+16 stores group 10 distinct: wrong_answer, 19410 tokens, 50.82s
+16 stores group 11 total: wrong_answer, 17965 tokens, 40.8s
+16 stores group 11 distinct: correct, 17953 tokens, 34.62s
+16 stores group 10 top_customer: correct, 21885 tokens, 68.66s
+16 stores group 11 top_customer: wrong_answer, 18702 tokens, 62.61s
+16 stores group 8 top_customer: correct, 28073 tokens, 123.72s
+16 stores group 12 total: wrong_answer, 19235 tokens, 43.15s
+16 stores group 13 total: wrong_answer, 17911 tokens, 46.08s
+16 stores group 12 distinct: wrong_answer, 21290 tokens, 60.28s
+16 stores group 13 distinct: correct, 19185 tokens, 42.87s
+16 stores group 13 top_customer: correct, 30587 tokens, 71.88s
+16 stores group 14 distinct: correct, 17423 tokens, 45.84s
+16 stores group 12 top_customer: correct, 23495 tokens, 102.61s
+16 stores group 14 total: wrong_answer, 24370 tokens, 70.22s
+16 stores group 15 total: wrong_answer, 20501 tokens, 60.72s
+16 stores group 15 distinct: correct, 17731 tokens, 50.1s
+16 stores group 15 top_customer: correct, 28901 tokens, 74.01s
+16 stores group 16 total: correct, 21409 tokens, 58.7s
+16 stores group 14 top_customer: correct, 24148 tokens, 96.26s
+16 stores group 16 distinct: correct, 18928 tokens, 49.97s
+16 stores group 16 top_customer: correct, 27981 tokens, 70.43s
+16 stores group 17 total: wrong_answer, 21308 tokens, 49.9s
+16 stores group 17 top_customer: format_error, 31141 tokens, 55.72s
+16 stores group 18 distinct: correct, 17250 tokens, 37.89s
+16 stores group 17 distinct: wrong_answer, 21265 tokens, 43.06s
+16 stores group 18 total: wrong_answer, 17207 tokens, 51.04s
+16 stores group 19 total: wrong_answer, 19252 tokens, 48.24s
+16 stores group 19 distinct: wrong_answer, 19499 tokens, 38.42s
+16 stores group 20 total: wrong_answer, 16603 tokens, 32.56s
+16 stores group 19 top_customer: format_error, 30348 tokens, 72.43s
+16 stores group 20 distinct: correct, 16579 tokens, 33.04s
+16 stores group 18 top_customer: correct, 26950 tokens, 75.45s
+16 stores group 21 distinct: correct, 17945 tokens, 37.26s
+16 stores group 22 total: wrong_answer, 17178 tokens, 38.77s
+16 stores group 21 top_customer: correct, 21276 tokens, 57.89s
+16 stores group 21 total: wrong_answer, 20121 tokens, 53.99s
+16 stores group 20 top_customer: wrong_answer, 27615 tokens, 64.4s
+16 stores group 22 top_customer: format_error, 30992 tokens, 44.81s
+16 stores group 22 distinct: correct, 15850 tokens, 35.2s
+16 stores group 23 total: wrong_answer, 16178 tokens, 42.69s
+16 stores group 23 distinct: wrong_answer, 18232 tokens, 41.74s
+16 stores group 23 top_customer: correct, 21665 tokens, 55.91s
+16 stores group 24 total: wrong_answer, 22830 tokens, 46.55s
+16 stores group 24 distinct: wrong_answer, 15978 tokens, 32.31s
+16 stores group 26 total: correct, 14424 tokens, 25.53s
+16 stores group 24 top_customer: correct, 19876 tokens, 60.2s
+16 stores group 25 distinct: wrong_answer, 16365 tokens, 35.08s
+16 stores group 26 distinct: correct, 17570 tokens, 31.83s
+16 stores group 25 top_customer: wrong_answer, 19901 tokens, 49.41s
+16 stores group 27 distinct: correct, 16283 tokens, 29.07s
+16 stores group 25 total: wrong_answer, 28883 tokens, 64.58s
+16 stores group 26 top_customer: wrong_answer, 25321 tokens, 70.23s
+16 stores group 27 total: wrong_answer, 28372 tokens, 47.09s
+16 stores group 28 total: wrong_answer, 19618 tokens, 41.46s
+16 stores group 27 top_customer: correct, 21550 tokens, 54.49s
+16 stores group 28 distinct: correct, 19257 tokens, 41.21s
+16 stores group 29 distinct: correct, 16332 tokens, 35.52s
+16 stores group 28 top_customer: correct, 28043 tokens, 68.77s
+16 stores group 29 top_customer: correct, 26128 tokens, 72.63s
+16 stores group 29 total: wrong_answer, 27047 tokens, 76.87s
+16 stores group 30 total: wrong_answer, 22000 tokens, 62.53s
+16 stores group 30 top_customer: correct, 21378 tokens, 57.83s
+16 stores group 30 distinct: wrong_answer, 20139 tokens, 53.0s
+32 stores group 1 top_customer: format_error, 31739 tokens, 29.6s
+32 stores group 2 total: wrong_answer, 31573 tokens, 25.09s
+32 stores group 1 distinct: wrong_answer, 30622 tokens, 33.21s
+32 stores group 1 total: wrong_answer, 31559 tokens, 48.23s
+32 stores group 2 top_customer: format_error, 31556 tokens, 39.3s
+32 stores group 3 total: wrong_answer, 26540 tokens, 30.37s
+32 stores group 3 top_customer: format_error, 27796 tokens, 46.31s
+32 stores group 2 distinct: wrong_answer, 31764 tokens, 35.16s
+32 stores group 3 distinct: wrong_answer, 26906 tokens, 30.1s
+32 stores group 4 top_customer: format_error, 31865 tokens, 31.06s
+32 stores group 4 total: wrong_answer, 31699 tokens, 34.65s
+32 stores group 5 top_customer: format_error, 31998 tokens, 22.19s
+32 stores group 5 total: wrong_answer, 31792 tokens, 25.49s
+32 stores group 4 distinct: wrong_answer, 31938 tokens, 25.62s
+32 stores group 5 distinct: wrong_answer, 31232 tokens, 24.11s
+32 stores group 6 total: wrong_answer, 31979 tokens, 32.96s
+32 stores group 6 top_customer: length_limit, 32000 tokens, 23.02s
+32 stores group 7 top_customer: correct, 31919 tokens, 22.53s
+32 stores group 7 total: wrong_answer, 31671 tokens, 25.95s
+32 stores group 7 distinct: wrong_answer, 31860 tokens, 23.8s
+32 stores group 6 distinct: wrong_answer, 30985 tokens, 33.45s
+32 stores group 8 total: wrong_answer, 31676 tokens, 25.06s
+32 stores group 10 top_customer: format_error, 31226 tokens, 14.5s
+32 stores group 8 top_customer: format_error, 31438 tokens, 25.27s
+32 stores group 9 top_customer: wrong_answer, 27201 tokens, 38.8s
+32 stores group 8 distinct: correct, 28081 tokens, 36.14s
+32 stores group 10 total: wrong_answer, 31780 tokens, 26.25s
+32 stores group 9 distinct: wrong_answer, 31680 tokens, 32.92s
+32 stores group 9 total: wrong_answer, 31171 tokens, 40.71s
+32 stores group 11 top_customer: format_error, 30506 tokens, 16.95s
+32 stores group 12 total: wrong_answer, 31649 tokens, 26.99s
+32 stores group 10 distinct: wrong_answer, 31506 tokens, 32.04s
+32 stores group 11 distinct: wrong_answer, 30891 tokens, 34.11s
+32 stores group 11 total: wrong_answer, 31403 tokens, 33.16s
+32 stores group 12 distinct: wrong_answer, 31901 tokens, 30.18s
+32 stores group 12 top_customer: wrong_answer, 11670 tokens, 37.83s
+32 stores group 13 top_customer: format_error, 31741 tokens, 22.91s
+32 stores group 13 total: wrong_answer, 31650 tokens, 23.25s
+32 stores group 13 distinct: wrong_answer, 31637 tokens, 23.93s
+32 stores group 14 total: wrong_answer, 31748 tokens, 32.11s
+32 stores group 14 top_customer: format_error, 13370 tokens, 33.92s
+32 stores group 14 distinct: wrong_answer, 31157 tokens, 29.01s
+32 stores group 16 top_customer: format_error, 31234 tokens, 14.67s
+32 stores group 15 top_customer: format_error, 31612 tokens, 22.06s
+32 stores group 15 total: wrong_answer, 31462 tokens, 21.74s
+32 stores group 16 total: wrong_answer, 31352 tokens, 26.25s
+32 stores group 15 distinct: wrong_answer, 30145 tokens, 30.07s
+32 stores group 17 total: wrong_answer, 31854 tokens, 18.79s
+32 stores group 16 distinct: wrong_answer, 30507 tokens, 31.12s
+32 stores group 17 top_customer: format_error, 31938 tokens, 20.52s
+32 stores group 18 total: length_limit, 32000 tokens, 17.42s
+32 stores group 17 distinct: wrong_answer, 31397 tokens, 29.01s
+32 stores group 18 distinct: wrong_answer, 31015 tokens, 35.79s
+32 stores group 19 total: wrong_answer, 31858 tokens, 26.0s
+32 stores group 19 top_customer: format_error, 31543 tokens, 23.65s
+32 stores group 18 top_customer: length_limit, 32000 tokens, 41.99s
+32 stores group 19 distinct: wrong_answer, 30985 tokens, 34.71s
+32 stores group 20 top_customer: wrong_answer, 31774 tokens, 36.05s
+32 stores group 20 total: wrong_answer, 14127 tokens, 42.54s
+32 stores group 22 total: length_limit, 32000 tokens, 16.33s
+32 stores group 21 top_customer: format_error, 31946 tokens, 20.0s
+32 stores group 20 distinct: wrong_answer, 30229 tokens, 32.4s
+32 stores group 23 top_customer: format_error, 31956 tokens, 21.56s
+32 stores group 22 top_customer: format_error, 30695 tokens, 24.38s
+32 stores group 23 total: wrong_answer, 31744 tokens, 33.48s
+32 stores group 22 distinct: wrong_answer, 27058 tokens, 31.62s
+32 stores group 21 distinct: wrong_answer, 30049 tokens, 49.14s
+32 stores group 21 total: wrong_answer, 31568 tokens, 50.84s
+32 stores group 24 total: wrong_answer, 31955 tokens, 20.03s
+32 stores group 25 total: wrong_answer, 31894 tokens, 23.39s
+32 stores group 26 total: wrong_answer, 31794 tokens, 21.09s
+32 stores group 25 distinct: wrong_answer, 31241 tokens, 24.79s
+32 stores group 23 distinct: wrong_answer, 31748 tokens, 31.62s
+32 stores group 24 distinct: wrong_answer, 28726 tokens, 29.87s
+32 stores group 24 top_customer: format_error, 31844 tokens, 31.76s
+32 stores group 25 top_customer: format_error, 13608 tokens, 38.41s
+32 stores group 26 top_customer: format_error, 30496 tokens, 12.75s
+32 stores group 26 distinct: length_limit, 32000 tokens, 27.95s
+32 stores group 27 total: wrong_answer, 31767 tokens, 19.11s
+32 stores group 27 distinct: format_error, 30151 tokens, 32.62s
+32 stores group 27 top_customer: wrong_answer, 31568 tokens, 40.92s
+32 stores group 28 total: wrong_answer, 30870 tokens, 21.76s
+32 stores group 29 distinct: wrong_answer, 31889 tokens, 19.14s
+32 stores group 28 distinct: wrong_answer, 30994 tokens, 27.83s
+32 stores group 28 top_customer: format_error, 31658 tokens, 30.97s
+32 stores group 29 top_customer: format_error, 31456 tokens, 26.31s
+32 stores group 30 top_customer: format_error, 26275 tokens, 17.62s
+32 stores group 30 total: wrong_answer, 29973 tokens, 26.74s
+32 stores group 30 distinct: wrong_answer, 31721 tokens, 24.26s
+32 stores group 29 total: wrong_answer, 13707 tokens, 39.44s
+4 stores, distinct: 28/30 correct, target accuracy 0.93, 4402 tokens, 934 critical output tokens
+4 stores, top_customer: 25/30 correct, target accuracy 0.83, 6354 tokens, 1619 critical output tokens
+4 stores, total: 10/30 correct, target accuracy 0.33, 5266 tokens, 1195 critical output tokens
+8 stores, distinct: 23/30 correct, target accuracy 0.77, 9389 tokens, 1304 critical output tokens
+8 stores, top_customer: 17/30 correct, target accuracy 0.57, 14422 tokens, 2792 critical output tokens
+8 stores, total: 5/30 correct, target accuracy 0.17, 12268 tokens, 2091 critical output tokens
+16 stores, distinct: 19/30 correct, target accuracy 0.63, 17934 tokens, 1524 critical output tokens
+16 stores, top_customer: 16/30 correct, target accuracy 0.53, 25503 tokens, 2728 critical output tokens
+16 stores, total: 3/30 correct, target accuracy 0.10, 20250 tokens, 1875 critical output tokens
+32 stores, distinct: 1/30 correct, target accuracy 0.03, 30734 tokens, 1215 critical output tokens
+32 stores, top_customer: 1/30 correct, target accuracy 0.03, 29254 tokens, 1092 critical output tokens
+32 stores, total: 0/30 correct, target accuracy 0.00, 30260 tokens, 1110 critical output tokens
+Saved 360 results to results/ledger_prose/gemma-3-12b-it/b32000/tree_mergeable.jsonl
+### Sun Nov 29 21:58:22 EST 2026 all done

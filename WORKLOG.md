@@ -829,5 +829,94 @@ Without the adding sentence, checked workers wrote a `REPORT:` line per running 
 - Tell Lily about the switch to Gemma, the wide-task design, and the reversed interdependence prediction.
 - Check with Lia whether her runs depend on anything here. Nothing shared was changed.
 - The OpenRouter key was pasted into the chat. Rotate it after the project.
-- Code and results through 11-29 midday are committed; results of runs still going are committed when they finish. `.venv-or/` in the repo is a local environment and should not be committed.
+- Code and results through 11-29 evening are committed. `.venv-or/` in the repo is a local environment and should not be committed.
 - `__pycache__/` is tracked since commit b70e92e. It should be untracked and added to `.gitignore`.
+
+## 2026-11-29 evening: full trace runs on three task families, 27B baseline, costs, `results/ledger_trace/`, `results/ledger_merge/`, `results/ledger_prose/`
+
+Everything here is 12B at 32k unless marked 27B. Every agent prompt carries only the generic trace sentence. Agents do every merge. 360 problems per set (4/8/16/32 stores, 30 groups, three question types). The 32k budget is shared by the whole team.
+
+### Accuracy on each set
+
+| system | main (sums) | merge (top, above, distinct) | prose with returns |
+|---|---|---|---|
+| single agent, 12B | 0.49 | 0.54 | 0.44 |
+| single agent, 27B | 0.59 | 0.55 | 0.42 |
+| ensemble of 3, majority vote, 12B | 0.47 | - | - |
+| leader writes a prose plan, tree of mergers | 0.58 | 0.50 | 0.46 |
+| leader plan plus the further-processing rule | 0.58 | 0.59 | 0.41 |
+| peers vote on a plan, tree of mergers | 0.46 | 0.50 | 0.42 |
+| leader picks JSON fields, tree of mergers | 0.35 | 0.29 | 0.21 |
+| team given the correct plan (ceiling) | 0.84 | 0.68 | 0.57 |
+
+### The 27B and the ensemble
+
+- **The ensemble spends 3x the tokens (6.2k against 2.1k) and gains nothing (0.47 against 0.49).** 160 of 360 problems had no majority. Spending more by repeating does not help; spending it on splitting does.
+- **The 27B beats the 12B single agent only on the main set** (+0.10 [+0.06, +0.14]). On the merge set it is level (+0.01), and on prose with returns it is level (-0.02). Prose totals defeat both (27B 0.33/0.10/0.00/0.00).
+
+### Can 12B teams beat the 27B? Paired bootstrap, 360 problems per set
+
+| set | rule team - 27B | leader - 27B | rule team - leader |
+|---|---|---|---|
+| main | -0.02 [-0.07, +0.03] | -0.01 [-0.08, +0.05] | -0.01 [-0.06, +0.05] |
+| merge | +0.03 [-0.03, +0.09] | -0.05 [-0.11, +0.00] | +0.08 [+0.04, +0.13] |
+| prose | -0.01 [-0.06, +0.05] | +0.04 [-0.01, +0.11] | -0.05 [-0.10, -0.00] |
+
+No team beats the 27B reliably on any set. The best self-planned teams match it, at 5-6x the dollar cost.
+
+On the 120-problem subsets (groups 1-10), the rule team had looked ahead: on the merge set by +0.07 [-0.04, +0.18], and on the main set level with the 27B (-0.01) while beating the leader by 0.05. On the main set the full run erased the gain over the leader. Subset gaps of this size are within run-to-run noise.
+
+### The further-processing rule
+
+The rule has two parts.
+
+- **For the leader:** "Ask workers for quantities that can be processed further across stores, such as sums, counts, or lists, not values that are already divided, rounded, or filtered by the question's final condition; the reconstructor does that last step once, at the end."
+- **For middle mergers:** "Keep the combined report in the same form as the inputs, with nothing divided, rounded, or left out; the question's final step is done only at the end, not by you."
+
+The rule is a generic decomposition principle, not a task method, but it is designer-written. Label it as such on the poster.
+
+It fixes the lossy messages it targets:
+- main-set averages rise to 0.80/0.53/0.37 at 8/16/32 stores, from 0.50/0.50/0.17;
+- merge-set "above" rises to 0.40/0.37 at 8/16 stores, from 0.03/0.03;
+- merge-set "distinct" at 16 stores rises to 0.80, from 0.63.
+
+It breaks totals: main-set totals fall to 0.63/0.27/0.03, from 0.77/0.67/0.27. The cause is the merger sentence "same form as the inputs, nothing left out". Mergers pass per-store lines up instead of partial sums, and the final agent drops stores from the long list (one case summed 13 of 16 stores). At 16 stores, 14 of 30 final mergers under the rule were handed per-store lists, against 2 of 30 for the plain leader. The same happens on prose totals (0.33 against 0.50 at 4 stores). Next to try: the leader rule alone, with the plain trace merger, on fresh groups.
+
+### Planner aids that failed (main-set subset, 120 problems)
+
+The leader tree scores 0.554 on this subset. Every aid scored lower:
+- backward planning (write the final step first, then what each worker must report): 0.468;
+- rehearsal (the leader runs its instruction on the example ledger and revises it): 0.504;
+- both: 0.476.
+
+Rehearsal on one small example did not catch the lossy-message failures, plausibly because they only show up when reports from many stores are merged.
+
+### Task families
+
+- **The JSON leader collapses on every family** (0.35, 0.29, 0.21), so the result from the earlier section holds beyond sums. On prose, 23 of 360 plans were invalid.
+- **Peers voting on a plan never beat the single leader** (0.46, 0.50, 0.42 against 0.58, 0.50, 0.46). They cost more and take longer (critical path about 1700 tokens against 1200-1300).
+- **Prose with returns is where splitting helps least.** The ceiling is 0.57 and prose totals are low even with the correct plan (0.57/0.33/0.10/0.00). Likely per-worker reading of returns, not merging (per-store prose totals were 0.62-0.84 in the designer A/B above); not checked on these runs.
+- **At 32 stores, self-planned teams run out of the shared budget** (29-31k of 32k tokens on average). This causes most length-limit and format errors there. The ceiling uses about 23k and keeps 0.39-0.56 at 32 stores.
+
+### Cost on the main set
+
+OpenRouter prices: 12B $0.05 in / $0.15 out per million tokens; 27B $0.08 / $0.16. The compute proxy is tokens times billions of parameters, per problem, in thousands.
+
+| system | $ per 1k problems | compute proxy |
+|---|---|---|
+| 12B single agent | 0.206 | 25 |
+| 27B single agent | 0.226 | 53 |
+| leader tree | 1.265 | 174 |
+| correct-plan team | 1.202 | 129 |
+| peers | 1.523 | 210 |
+
+On this task the 27B is the cheapest way to the accuracy the best 12B teams reach. The teams are also slower: their critical path is about 2x the single agent's.
+
+### Findings so far
+
+1. **Splitting can beat model size, but only with a good plan.** The correct-plan 12B team beats the 27B on every set (0.84, 0.68, 0.57 against 0.59, 0.55, 0.42).
+2. **A self-planned 12B team at best matches the 27B.** Its gains over the 12B single agent are real on sums (+0.09 [+0.03, +0.15]) but do not reach the 27B. The leader's plans are the bottleneck.
+3. **The leader's failures are lossy messages:** rounded per-store averages, names without amounts, thresholds applied before merging, partial sums replaced by long lists. Each rule that fixes one loss can create another.
+4. **Ensembles, peer voting, JSON fields, backward planning, and rehearsal do not help a 12B leader.**
+
+Figures: `make_figures.py` writes `figures/fig1_headline` to `fig5_time` (main set, PNG and PDF).
