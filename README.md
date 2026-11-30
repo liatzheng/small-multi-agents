@@ -1,5 +1,9 @@
 # Small multi-agent experiments
 
+## Small-context question answering
+
+On 60 fresh MuSiQue questions, one agent taking notes answered more questions correctly than the split-reader team at all three seeds for both models and both note limits. The Gemma team scored higher on strict exact match. [Per-seed results](results/qa_replication/RESULTS.md) · [Reproduction instructions](results/qa_replication/README.md#reproduce-the-per-seed-results)
+
 ## Run on Google Colab
 
 [Open the notebook in Colab](https://colab.research.google.com/github/liatzheng/small-multi-agents/blob/main/colab.ipynb)
