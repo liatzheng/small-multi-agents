@@ -920,3 +920,62 @@ On this task the 27B is the cheapest way to the accuracy the best 12B teams reac
 4. **Ensembles, peer voting, JSON fields, backward planning, and rehearsal do not help a 12B leader.**
 
 Figures: `make_figures.py` writes `figures/fig1_headline` to `fig5_time` (main set, PNG and PDF).
+
+## 2026-11-30: which hierarchy is best where the single agent breaks, `results/ledger_shape/`
+
+### Setup
+
+- **Problems:** a fresh set (seeds 7616/7632 main questions, 7716/7732 merge questions), 20 groups at 16 and 32 stores. Generated with the generator default of **12 rows per store**, not the 8 of the earlier sets. That was an oversight, so this set is harder per store than the earlier ones and is not a replication of them. Every system ran on the same problems, so comparisons within the set hold.
+- **Budget:** 2k tokens per store (32k at 16 stores, 64k at 32), so teams are not starved at 32 stores.
+- **Prompts:** the trace sentence everywhere, and agents do every merge.
+- **New systems:**
+  - `hierarchy_tree2_*`: a merge tree with 2 inputs per merger instead of 4.
+  - `hierarchy_ceo_trace`: a CEO instructs managers, each manager instructs and merges a group of 4 workers, and the CEO merges the group reports.
+  - `tree_leader_rule`: the further-processing rule for the leader only, with plain trace mergers.
+
+### Accuracy, 16 / 32 stores
+
+| system | main | merge |
+|---|---|---|
+| 27B single agent | 0.22 / 0.19 | 0.52 / 0.27 |
+| 12B single agent | 0.14 / 0.07 | 0.28 / 0.27 |
+| correct plan, one merger | 0.63 / 0.36 | 0.65 / 0.58 |
+| correct plan, tree of 4 | 0.86 / 0.74 | 0.60 / 0.57 |
+| correct plan, tree of 2 | 0.84 / 0.71 | 0.55 / 0.50 |
+| leader, one merger | 0.26 / 0.12 | 0.48 / 0.40 |
+| leader, tree of 4 | 0.35 / 0.30 | 0.35 / 0.37 |
+| leader, tree of 2 | 0.14 / 0.14 | 0.35 / 0.37 |
+| CEO, managers, workers | 0.15 / 0.10 | 0.30 / 0.27 |
+| peers vote, tree of 4 | 0.25 / 0.28 | 0.42 / 0.30 |
+| leader rule only, tree of 4 | 0.33 / 0.18 | 0.60 / 0.45 |
+| leader rule + merger rule, tree of 4 | 0.38 / 0.29 | 0.60 / 0.57 |
+
+### Paired bootstrap, 16 and 32 stores pooled, both question sets
+
+| comparison | difference |
+|---|---|
+| rule team - 27B | +0.16 [+0.09, +0.23] |
+| leader tree - 27B | +0.05 [-0.03, +0.12] |
+| leader tree - 12B single | +0.15 [+0.08, +0.23] |
+| rule team - leader tree | +0.12 [+0.04, +0.19] |
+| rule team - leader rule only | +0.07 [+0.01, +0.12] |
+| CEO - leader tree | -0.14 [-0.21, -0.07] |
+| leader, tree of 2 - tree of 4 | -0.10 [-0.16, -0.03] |
+| peers - leader tree | -0.03 [-0.10, +0.04] |
+| correct plan: tree of 4 - one merger | main +0.30 [+0.20, +0.40]; merge -0.03 [-0.12, +0.06] |
+| correct plan: tree of 2 - tree of 4 | -0.04 [-0.10, +0.01] |
+
+Per set, the rule team beats the 27B by +0.13 [+0.04, +0.23] on main and +0.19 [+0.08, +0.30] on merge.
+
+### Findings
+
+1. **With the single agent broken, a 12B team beats the 27B.** The best team is a leader with the further-processing rule plus mergers told to keep the inputs' form (`tree_mergeable`). The rule was chosen on the earlier sets, and this set was generated afterwards, so this is a fresh confirmation, though on 12-row stores. The team costs about 7x the 27B's tokens and about 2x its critical path.
+2. **One planner beats more planners.** Adding a manager layer (CEO) costs 0.14. Peers voting on a plan gain nothing. Every extra agent who rewrites the instruction is another chance to lose something.
+3. **Shape matters for sums, not for the other merges.** With the correct plan, a tree of mergers beats a single merger on sums (+0.30) but not on top, above, and distinct questions. Fan-in 2 is no better than fan-in 4, and slower. With a self-planned leader, the deeper tree loses 0.10, since each extra merge hop passes the leader's lossy format along again.
+4. **The merger sentence helps here.** It broke totals on the 8-row sets, but here totals are lost earlier, at the workers (next point). What remains is its gain on averages and thresholds.
+5. **On 12-row stores, totals fail at the workers, because the leader names no method.**
+   - Under leader plans, workers' store totals are right 0.38-0.45 of the time; under the correct instruction ("keeping a running total"), 0.997.
+   - Of the wrong reports in the leader tree on main-set totals, 155 of 173 copied every amount correctly and then added the 12 numbers in one line wrongly, usually by 1.
+   - The leader's instruction asks for the total and says nothing about how to add (1 of 20 instructions mentions a method), so the trace sentence alone does not stop the slip at 12 terms.
+
+   This is the clearest case so far of the gap between self-planned and correct plans being a missing working method in the plan.
