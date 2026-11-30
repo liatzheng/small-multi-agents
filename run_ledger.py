@@ -239,6 +239,15 @@ MERGEABLE_MERGE_PROMPT = TRACE_MERGE_PROMPT.replace(
     "Keep the combined report in the same form as the inputs, with nothing divided, rounded, or "
     "left out; the question's final step is done only at the end, not by you. Then write a line "
     "starting with REPORT:", 1)
+# A general rule about slips, not a task method: the leader still decides how workers work.
+# Workers given only "compute the total" added 12 numbers in one line and were off by one in
+# over half of stores, while the correct instruction (a running total) was right on 0.997.
+STEPS = ("Workers slip when they do a long calculation in one go, so say how they should break "
+         "their work into small steps and write down each intermediate result. ")
+STEPS_PLAN_PROMPT = MIN_PLAN_PROMPT.replace("Do not answer the question.",
+                                            STEPS + "Do not answer the question.", 1)
+MERGEABLE_STEPS_PLAN_PROMPT = MERGEABLE_PLAN_PROMPT.replace(
+    "Do not answer the question.", STEPS + "Do not answer the question.", 1)
 REHEARSE_PROMPT = (
     "You are the orchestrator of a team. The data is the sales ledgers of several stores; each "
     "row is customer, category, amount. You wrote the worker instruction below. As a rehearsal, "
@@ -344,7 +353,7 @@ SYSTEMS = ("single_agent", "ensemble", "hierarchy_oracle", "hierarchy_reconstruc
            "hierarchy_tree_trace", "hierarchy_json_trace", "hierarchy_json_tree_trace",
            "peers_tree_trace", "tree_backward", "tree_rehearse", "tree_backward_rehearse",
            "tree_mergeable", "tree_leader_rule", "hierarchy_tree2_reconstruct_trace",
-           "hierarchy_tree2_trace", "hierarchy_ceo_trace")
+           "hierarchy_tree2_trace", "hierarchy_ceo_trace", "tree_steps", "tree_mergeable_steps")
 # The reconstructor's share is held back from the workers so they cannot starve it.
 RECONSTRUCT_SHARE = 4
 PLAN_SHARE = 8
@@ -1682,6 +1691,12 @@ SOLVERS.update({
                                                plan_prompt=MIN_PLAN_PROMPT,
                                                work_prompt=TRACE_WORK_PROMPT,
                                                merge_prompts=_TRACE_MERGE),
+    "tree_steps": functools.partial(hierarchy_steps, tree=True, plan_prompt=STEPS_PLAN_PROMPT,
+                                    work_prompt=TRACE_WORK_PROMPT, merge_prompts=_TRACE_MERGE),
+    "tree_mergeable_steps": functools.partial(
+        hierarchy_steps, tree=True, plan_prompt=MERGEABLE_STEPS_PLAN_PROMPT,
+        work_prompt=TRACE_WORK_PROMPT, merge_prompts=(TRACE_RECONSTRUCT_PROMPT,
+                                                      MERGEABLE_MERGE_PROMPT)),
     "hierarchy_ceo_trace": functools.partial(
         ceo_steps, manager_plan_prompt=TRACE_MANAGER_PLAN_PROMPT, work_prompt=TRACE_WORK_PROMPT,
         manager_merge_prompt=TRACE_MANAGER_MERGE_PROMPT, ceo_merge_prompt=TRACE_CEO_MERGE_PROMPT),
@@ -1765,7 +1780,8 @@ def main():
                "hierarchy_tree_trace", "hierarchy_json_trace", "hierarchy_json_tree_trace",
                "peers_tree_trace", "tree_backward", "tree_rehearse",
                "tree_backward_rehearse", "tree_mergeable", "tree_leader_rule",
-               "hierarchy_tree2_trace", "hierarchy_ceo_trace"} & set(args.systems)
+               "hierarchy_tree2_trace", "hierarchy_ceo_trace", "tree_steps",
+               "tree_mergeable_steps"} & set(args.systems)
     if planned and any(p.get("links") for p in problems):
         parser.error(f"{', '.join(sorted(planned))} cannot run problems with linked rows")
 
