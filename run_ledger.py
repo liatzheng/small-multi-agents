@@ -225,6 +225,20 @@ BACKWARD_PLAN_PROMPT = MIN_PLAN_PROMPT.replace(
     "reconstructor needs is missing, and only then write the instruction. End with the "
     "instruction after a line FINAL INSTRUCTION:. Do not answer the question.", 1).replace(
     "Return only the instruction.", "", 1).strip()
+# A general rule for splitting work, not a task method: partial results must combine without
+# loss. Leaders asked for per-store averages (rounded) or names without amounts, and middle
+# mergers applied the question's final condition to partial sums.
+MERGEABLE = ("Ask workers for quantities that can be processed further across stores, such as "
+             "sums, counts, or lists, not values that are already divided, rounded, or filtered "
+             "by the question's final condition; the reconstructor does that last step once, at "
+             "the end. ")
+MERGEABLE_PLAN_PROMPT = MIN_PLAN_PROMPT.replace("Do not answer the question.",
+                                                MERGEABLE + "Do not answer the question.", 1)
+MERGEABLE_MERGE_PROMPT = TRACE_MERGE_PROMPT.replace(
+    "Then write a line starting with REPORT:",
+    "Keep the combined report in the same form as the inputs, with nothing divided, rounded, or "
+    "left out; the question's final step is done only at the end, not by you. Then write a line "
+    "starting with REPORT:", 1)
 REHEARSE_PROMPT = (
     "You are the orchestrator of a team. The data is the sales ledgers of several stores; each "
     "row is customer, category, amount. You wrote the worker instruction below. As a rehearsal, "
@@ -320,7 +334,8 @@ SYSTEMS = ("single_agent", "ensemble", "hierarchy_oracle", "hierarchy_reconstruc
            "hierarchy_json_tree_min", "peers_tree_min", "single_agent_trace", "ensemble_trace",
            "hierarchy_reconstruct_trace", "hierarchy_tree_reconstruct_trace", "hierarchy_trace",
            "hierarchy_tree_trace", "hierarchy_json_trace", "hierarchy_json_tree_trace",
-           "peers_tree_trace", "tree_backward", "tree_rehearse", "tree_backward_rehearse")
+           "peers_tree_trace", "tree_backward", "tree_rehearse", "tree_backward_rehearse",
+           "tree_mergeable")
 # The reconstructor's share is held back from the workers so they cannot starve it.
 RECONSTRUCT_SHARE = 4
 PLAN_SHARE = 8
@@ -857,12 +872,13 @@ def after_marker(text):
     return (text[found[-1].end():].strip().strip("`").strip() or None) if found else None
 
 
-def rehearse_steps(problem, budget, seed, backward=False, rehearse=True, tree=True):
+def rehearse_steps(problem, budget, seed, backward=False, rehearse=True, tree=True,
+                   plan_prompt=MIN_PLAN_PROMPT, merge_prompts=None):
     """A leader plans (optionally backwards), rehearses the plan on two stores and revises it,
     then every store's worker follows it and a tree of agents merges. Trace prompts throughout."""
     k = len(problem["stores"])
     example = problem["stores"][0]
-    messages = [{"role": "system", "content": BACKWARD_PLAN_PROMPT if backward else MIN_PLAN_PROMPT},
+    messages = [{"role": "system", "content": BACKWARD_PLAN_PROMPT if backward else plan_prompt},
                 {"role": "user", "content": f"There are {problem['width']} stores with "
                                             f"{problem['rows']} rows each. One ledger looks like "
                                             f"this:\n{example}\n\nQuestion: {problem['question']}"}]
@@ -905,7 +921,7 @@ def rehearse_steps(problem, budget, seed, backward=False, rehearse=True, tree=Tr
     cap = (budget - sum(c["total_tokens"] for c in calls) - held) // k
     reports = yield from worker_steps(problem, instruction, cap, seed, calls, TRACE_WORK_PROMPT)
     prediction, status = yield from merge_steps(problem, instruction, reports, budget, seed, calls,
-                                                tree, _TRACE_MERGE)
+                                                tree, merge_prompts or _TRACE_MERGE)
     fields = {**report_fields(calls), "instruction": instruction, "draft_instruction": draft,
               "revised": instruction != draft}
     if status != "answered":
@@ -1619,6 +1635,9 @@ SOLVERS.update({
     "tree_backward": functools.partial(rehearse_steps, backward=True, rehearse=False),
     "tree_rehearse": rehearse_steps,
     "tree_backward_rehearse": functools.partial(rehearse_steps, backward=True),
+    "tree_mergeable": functools.partial(
+        rehearse_steps, rehearse=False, plan_prompt=MERGEABLE_PLAN_PROMPT,
+        merge_prompts=(TRACE_RECONSTRUCT_PROMPT, MERGEABLE_MERGE_PROMPT)),
     "single_agent_trace": functools.partial(single_steps, prompt=TRACE_ANSWER_PROMPT),
     "ensemble_trace": functools.partial(ensemble_steps, prompt=TRACE_ANSWER_PROMPT),
     "hierarchy_reconstruct_trace": functools.partial(
@@ -1718,7 +1737,7 @@ def main():
                "hierarchy_json_tree_min", "peers_tree_min", "hierarchy_trace",
                "hierarchy_tree_trace", "hierarchy_json_trace", "hierarchy_json_tree_trace",
                "peers_tree_trace", "tree_backward", "tree_rehearse",
-               "tree_backward_rehearse"} & set(args.systems)
+               "tree_backward_rehearse", "tree_mergeable"} & set(args.systems)
     if planned and any(p.get("links") for p in problems):
         parser.error(f"{', '.join(sorted(planned))} cannot run problems with linked rows")
 
