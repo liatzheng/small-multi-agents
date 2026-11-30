@@ -315,6 +315,14 @@ CEO_MERGE_PROMPT = (
     "question, step by step. " + ADDING + " End your response with the final answer on its own "
     "line in the form {form}"
 )
+# The CEO hierarchy with only role, format, and the trace sentence. Managers write the workers'
+# instruction, so they get the planner's reminder that workers do only what it says.
+TRACE_MANAGER_PLAN_PROMPT = MANAGER_PLAN_PROMPT.replace(
+    "Do not answer the question.", _RESPONSIBLE + "Do not answer the question.", 1)
+TRACE_MANAGER_MERGE_PROMPT = MANAGER_MERGE_PROMPT.replace(
+    ", step by step. " + ADDING + " ", ". " + TRACE + " ", 1)
+TRACE_CEO_MERGE_PROMPT = CEO_MERGE_PROMPT.replace(", step by step. " + ADDING + " ",
+                                                  ". " + TRACE + " ", 1)
 # The CEO's merge sees one report per group rather than per store, so it holds back less.
 CEO_MERGE_SHARE = 8
 # A manager's planning call carries its prompt, so it takes a quarter of the group's budget, and
@@ -335,7 +343,8 @@ SYSTEMS = ("single_agent", "ensemble", "hierarchy_oracle", "hierarchy_reconstruc
            "hierarchy_reconstruct_trace", "hierarchy_tree_reconstruct_trace", "hierarchy_trace",
            "hierarchy_tree_trace", "hierarchy_json_trace", "hierarchy_json_tree_trace",
            "peers_tree_trace", "tree_backward", "tree_rehearse", "tree_backward_rehearse",
-           "tree_mergeable")
+           "tree_mergeable", "tree_leader_rule", "hierarchy_tree2_reconstruct_trace",
+           "hierarchy_tree2_trace", "hierarchy_ceo_trace")
 # The reconstructor's share is held back from the workers so they cannot starve it.
 RECONSTRUCT_SHARE = 4
 PLAN_SHARE = 8
@@ -640,7 +649,7 @@ def reconstruct_steps(problem, instruction, items, cap, seed, calls, template=RE
 
 
 def merge_steps(problem, instruction, reports, budget, seed, calls, tree,
-                prompts=(RECONSTRUCT_PROMPT, MERGE_PROMPT)):
+                prompts=(RECONSTRUCT_PROMPT, MERGE_PROMPT), fan_in=FAN_IN):
     """Merge worker reports in one reconstructor call, or in a tree of mergers when tree is set.
 
     Each tree level runs its mergers in parallel, and the budget left after the workers is
@@ -651,14 +660,14 @@ def merge_steps(problem, instruction, reports, budget, seed, calls, tree,
 
     items = [((i, i), r) for i, r in enumerate(reports, start=1)]
     sizes, m = [], len(items)
-    while tree and m > FAN_IN:
-        m = math.ceil(m / FAN_IN)
+    while tree and m > fan_in:
+        m = math.ceil(m / fan_in)
         sizes.append(m)
     pending = sum(sizes) + 1
     seed += 1 + len(reports)
     for level, size in enumerate(sizes, start=1):
         left = budget - sum(c["total_tokens"] for c in calls)
-        groups = [items[g * FAN_IN:(g + 1) * FAN_IN] for g in range(size)]
+        groups = [items[g * fan_in:(g + 1) * fan_in] for g in range(size)]
         requests = []
         for g, group in enumerate(groups):
             messages = team_messages(prompts[1], problem, instruction,
@@ -702,7 +711,7 @@ def oracle_steps(problem, budget, seed, work_prompt=WORK_PROMPT):
 
 
 def reconstruct_oracle_steps(problem, budget, seed, tree=False, work_prompt=WORK_PROMPT,
-                             merge_prompts=(RECONSTRUCT_PROMPT, MERGE_PROMPT)):
+                             merge_prompts=(RECONSTRUCT_PROMPT, MERGE_PROMPT), fan_in=FAN_IN):
     """Workers follow the correct instruction and a model merges their reports."""
     calls = []
     held = budget // RECONSTRUCT_SHARE
@@ -711,7 +720,7 @@ def reconstruct_oracle_steps(problem, budget, seed, tree=False, work_prompt=WORK
     reports = yield from worker_steps(problem, instruction, cap, seed, calls, work_prompt)
     code_merge = merge_reports(problem, reports)
     prediction, status = yield from merge_steps(
-        problem, instruction, reports, budget, seed, calls, tree, merge_prompts)
+        problem, instruction, reports, budget, seed, calls, tree, merge_prompts, fan_in)
     fields = {**report_fields(calls), "code_merge_correct": code_merge == problem["answer"]}
     if status != "answered":
         fields["status"] = status
@@ -719,7 +728,8 @@ def reconstruct_oracle_steps(problem, budget, seed, tree=False, work_prompt=WORK
 
 
 def hierarchy_steps(problem, budget, seed, tree=False, plan_prompt=PLAN_PROMPT,
-                    work_prompt=WORK_PROMPT, merge_prompts=(RECONSTRUCT_PROMPT, MERGE_PROMPT)):
+                    work_prompt=WORK_PROMPT, merge_prompts=(RECONSTRUCT_PROMPT, MERGE_PROMPT),
+                    fan_in=FAN_IN):
     """A planner writes the worker instruction, workers report, and a model merges the reports."""
     example = problem["stores"][0]
     messages = [{"role": "system", "content": plan_prompt},
@@ -737,7 +747,7 @@ def hierarchy_steps(problem, budget, seed, tree=False, plan_prompt=PLAN_PROMPT,
     cap = (budget - reply["total_tokens"] - held) // len(problem["stores"])
     reports = yield from worker_steps(problem, instruction, cap, seed, calls, work_prompt)
     prediction, status = yield from merge_steps(
-        problem, instruction, reports, budget, seed, calls, tree, merge_prompts)
+        problem, instruction, reports, budget, seed, calls, tree, merge_prompts, fan_in)
     fields = {**report_fields(calls), "instruction": instruction}
     if status != "answered":
         fields["status"] = status
@@ -1448,7 +1458,9 @@ def discover_steps(problem, budget, seed):
     return finish(problem, budget, calls, prediction, **fields)
 
 
-def ceo_steps(problem, budget, seed):
+def ceo_steps(problem, budget, seed, plan_prompt=CEO_PLAN_PROMPT,
+              manager_plan_prompt=MANAGER_PLAN_PROMPT, work_prompt=WORK_PROMPT,
+              manager_merge_prompt=MANAGER_MERGE_PROMPT, ceo_merge_prompt=CEO_MERGE_PROMPT):
     """A leader plans for managers, each manager plans for and merges one group of FAN_IN stores'
     workers, and the leader merges the group reports.
 
@@ -1459,7 +1471,7 @@ def ceo_steps(problem, budget, seed):
     k = len(problem["stores"])
     groups = [list(range(g + 1, min(g + FAN_IN, k) + 1)) for g in range(0, k, FAN_IN)]
     labels = [f"Store {g[0]}" if len(g) == 1 else f"Stores {g[0]}-{g[-1]}" for g in groups]
-    messages = [{"role": "system", "content": CEO_PLAN_PROMPT},
+    messages = [{"role": "system", "content": plan_prompt},
                 {"role": "user", "content": f"There are {k} stores with {problem['rows']} rows "
                                             f"each, in {len(groups)} groups of up to {FAN_IN} "
                                             f"stores. One ledger looks like this:\n"
@@ -1477,7 +1489,7 @@ def ceo_steps(problem, budget, seed):
 
     requests = []
     for g, (stores, label) in enumerate(zip(groups, labels)):
-        messages = [{"role": "system", "content": MANAGER_PLAN_PROMPT},
+        messages = [{"role": "system", "content": manager_plan_prompt},
                     {"role": "user", "content": f"Question: {problem['question']}\n\n"
                                                 f"Your group is {label}.\n\nYour leader's "
                                                 f"instruction for the group report:\n{lead}\n\n"
@@ -1502,7 +1514,7 @@ def ceo_steps(problem, budget, seed):
             continue
         cap = (share - spent[g] - share // MANAGER_SHARE) // len(stores)
         for i in stores:
-            messages = [{"role": "system", "content": WORK_PROMPT},
+            messages = [{"role": "system", "content": work_prompt},
                         {"role": "user", "content": f"{plans[g]}\n\n{problem['stores'][i - 1]}"}]
             requests.append({"messages": messages, "cap": cap, "seed": seed + i})
             owners.append((g, i))
@@ -1523,7 +1535,7 @@ def ceo_steps(problem, budget, seed):
         if not plans[g]:
             continue
         body = "\n\n".join(f"Store {i} report:\n{reports[i] or '(no report)'}" for i in stores)
-        messages = [{"role": "system", "content": MANAGER_MERGE_PROMPT},
+        messages = [{"role": "system", "content": manager_merge_prompt},
                     {"role": "user", "content": f"Question: {problem['question']}\n\nYour "
                                                 f"leader's instruction for the group report:\n"
                                                 f"{lead}\n\nYour instruction to the workers:\n"
@@ -1542,7 +1554,7 @@ def ceo_steps(problem, budget, seed):
 
     body = "\n\n".join(f"{label} group report:\n{r or '(no report)'}"
                         for label, r in zip(labels, group_reports))
-    messages = [{"role": "system", "content": CEO_MERGE_PROMPT.format(form=problem["answer_format"])},
+    messages = [{"role": "system", "content": ceo_merge_prompt.format(form=problem["answer_format"])},
                 {"role": "user", "content": f"Question: {problem['question']}\n\nInstruction "
                                             f"given to each manager:\n{lead}\n\n{body}"}]
     left = budget - sum(c["total_tokens"] for c in calls)
@@ -1658,6 +1670,21 @@ SOLVERS.update({
                                                    merge_prompts=_TRACE_MERGE),
     "peers_tree_trace": functools.partial(peer_prose_steps, work_prompt=TRACE_WORK_PROMPT,
                                           merge_prompts=_TRACE_MERGE),
+    # The further-processing rule for the leader only: asking middle mergers to keep the inputs'
+    # form made them pass per-store lists up instead of partial sums, which broke totals.
+    "tree_leader_rule": functools.partial(hierarchy_steps, tree=True,
+                                          plan_prompt=MERGEABLE_PLAN_PROMPT,
+                                          work_prompt=TRACE_WORK_PROMPT, merge_prompts=_TRACE_MERGE),
+    "hierarchy_tree2_reconstruct_trace": functools.partial(
+        reconstruct_oracle_steps, tree=True, work_prompt=TRACE_WORK_PROMPT,
+        merge_prompts=_TRACE_MERGE, fan_in=2),
+    "hierarchy_tree2_trace": functools.partial(hierarchy_steps, tree=True, fan_in=2,
+                                               plan_prompt=MIN_PLAN_PROMPT,
+                                               work_prompt=TRACE_WORK_PROMPT,
+                                               merge_prompts=_TRACE_MERGE),
+    "hierarchy_ceo_trace": functools.partial(
+        ceo_steps, manager_plan_prompt=TRACE_MANAGER_PLAN_PROMPT, work_prompt=TRACE_WORK_PROMPT,
+        manager_merge_prompt=TRACE_MANAGER_MERGE_PROMPT, ceo_merge_prompt=TRACE_CEO_MERGE_PROMPT),
 })
 
 
@@ -1737,7 +1764,8 @@ def main():
                "hierarchy_json_tree_min", "peers_tree_min", "hierarchy_trace",
                "hierarchy_tree_trace", "hierarchy_json_trace", "hierarchy_json_tree_trace",
                "peers_tree_trace", "tree_backward", "tree_rehearse",
-               "tree_backward_rehearse", "tree_mergeable"} & set(args.systems)
+               "tree_backward_rehearse", "tree_mergeable", "tree_leader_rule",
+               "hierarchy_tree2_trace", "hierarchy_ceo_trace"} & set(args.systems)
     if planned and any(p.get("links") for p in problems):
         parser.error(f"{', '.join(sorted(planned))} cannot run problems with linked rows")
 
