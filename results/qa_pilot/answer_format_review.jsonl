@@ -1,0 +1,58 @@
+{"dataset": "musique", "id": "2hop__151455_120171", "condition": "single", "extracted_span": "1985", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__345_59409", "condition": "closed_book", "extracted_span": "Beyoncé", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__9223_9237", "condition": "single", "extracted_span": "September 2012", "extracted_span_em": 1}
+{"dataset": "musique", "id": "2hop__537404_55227", "condition": "single", "extracted_span": "Salma Hayek", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__37097_86208", "condition": "single", "extracted_span": "August 15", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__557411_652060", "condition": "closed_book", "extracted_span": "Ron Filgo", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__73615_16848", "condition": "closed_book", "extracted_span": "transferred to the provincial treasury", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__73615_16848", "condition": "single", "extracted_span": "taken over by the British East India Company", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__516918_126537", "condition": "single", "extracted_span": "1986", "extracted_span_em": 1}
+{"dataset": "musique", "id": "2hop__9_59409", "condition": "closed_book", "extracted_span": "Jay-Z", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__9_59409", "condition": "single", "extracted_span": "Jay-Z", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__619265_45326", "condition": "single", "extracted_span": "12", "extracted_span_em": 1}
+{"dataset": "musique", "id": "2hop__123145_66723", "condition": "single", "extracted_span": "James Meredith", "extracted_span_em": 1}
+{"dataset": "musique", "id": "2hop__58168_1783", "condition": "single", "extracted_span": "Fiorello La Guardia", "extracted_span_em": 1}
+{"dataset": "musique", "id": "2hop__81268_85407", "condition": "closed_book", "extracted_span": "85", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__81268_85407", "condition": "single", "extracted_span": "", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__540035_113442", "condition": "single", "extracted_span": "August 13, 1896", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__434218_29898", "condition": "closed_book", "extracted_span": "Peter Kent", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__434218_29898", "condition": "single", "extracted_span": "CFJC-TV", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__258940_135844", "condition": "closed_book", "extracted_span": "Yuri Gagarin", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__64175_90973", "condition": "single", "extracted_span": "Lacey Chabert", "extracted_span_em": 1}
+{"dataset": "musique", "id": "2hop__657913_88628", "condition": "single", "extracted_span": "Finley", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__144303_483189", "condition": "single", "extracted_span": "Greek mythology", "extracted_span_em": 1}
+{"dataset": "musique", "id": "2hop__520033_123956", "condition": "single", "extracted_span": "July 657", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__89991_58067", "condition": "single", "extracted_span": "Sarvepalli Radhakrishnan", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__89991_58067", "condition": "closed_book", "extracted_span": "K. R. Narayanan", "extracted_span_em": 0}
+{"dataset": "musique", "id": "2hop__61714_52026", "condition": "single", "extracted_span": "Niagara", "extracted_span_em": 1}
+{"dataset": "hotpot", "id": "5ade7feb5542992fa25da799", "condition": "single", "extracted_span": "Marcus Island", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5ae1b8075542997283cd2262", "condition": "single", "extracted_span": "Marvin Heemeyer", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5abb11c15542992ccd8e7ef8", "condition": "single", "extracted_span": "March 30, 2025", "extracted_span_em": 1}
+{"dataset": "hotpot", "id": "5aba92da55429901930fa840", "condition": "single", "extracted_span": "2007 and 2008", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5ae641f65542992ae0d162a3", "condition": "closed_book", "extracted_span": "Regine", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5a81d51a55429903bc27b9d2", "condition": "closed_book", "extracted_span": "James Burrows and Glen Charles", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5a81d51a55429903bc27b9d2", "condition": "single", "extracted_span": "Justin Adler", "extracted_span_em": 1}
+{"dataset": "hotpot", "id": "5a7cb993554299452d57b9c2", "condition": "closed_book", "extracted_span": "significant change in elevation", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5a7eb8f655429934daa2fc50", "condition": "single", "extracted_span": "Champion Jockey", "extracted_span_em": 1}
+{"dataset": "hotpot", "id": "5ab55455554299488d4d993b", "condition": "single", "extracted_span": "over 1 million acres", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5ae406245542995dadf242e2", "condition": "closed_book", "extracted_span": "27", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5ae406245542995dadf242e2", "condition": "single", "extracted_span": "more than 20", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5ac3ce74554299204fd21e71", "condition": "single", "extracted_span": "94", "extracted_span_em": 1}
+{"dataset": "hotpot", "id": "5a8a57fe55429930ff3c0da0", "condition": "single", "extracted_span": "January 24, 2012", "extracted_span_em": 1}
+{"dataset": "hotpot", "id": "5ae7f1e65542994a481bbe4a", "condition": "single", "extracted_span": "summer of 1950", "extracted_span_em": 1}
+{"dataset": "hotpot", "id": "5ae7f1e65542994a481bbe4a", "condition": "closed_book", "extracted_span": "late August 1950", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5a7e1a2955429965cec5ea5d", "condition": "closed_book", "extracted_span": "Bristol", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5a7e1a2955429965cec5ea5d", "condition": "single", "extracted_span": "London", "extracted_span_em": 1}
+{"dataset": "hotpot", "id": "5ab446875542990594ba9bea", "condition": "single", "extracted_span": "Veyyil", "extracted_span_em": 1}
+{"dataset": "hotpot", "id": "5ae4a0ca5542995ad6573dcb", "condition": "closed_book", "extracted_span": "1989", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5ac2ae4155429921a00ab030", "condition": "closed_book", "extracted_span": "Nick Greiner", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5ac2ae4155429921a00ab030", "condition": "single", "extracted_span": "Pru Goward", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5a732aa055429901807daf9f", "condition": "single", "extracted_span": "1976", "extracted_span_em": 1}
+{"dataset": "hotpot", "id": "5a80cf4c55429938b61421f6", "condition": "single", "extracted_span": "personal injury, litigation, criminal defense, and collections", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5a80cf4c55429938b61421f6", "condition": "closed_book", "extracted_span": "creating and selling instant legal forms", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5a83697e5542996488c2e441", "condition": "guided_same", "extracted_span": "May 22", "extracted_span_em": 1}
+{"dataset": "hotpot", "id": "5a86681c5542991e77181644", "condition": "single", "extracted_span": "professional boxer", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5ae6363b55429929b0807af0", "condition": "closed_book", "extracted_span": "March 26, 1983", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5ae6363b55429929b0807af0", "condition": "guided_split", "extracted_span": "January 27, 1974", "extracted_span_em": 0}
+{"dataset": "hotpot", "id": "5a81f49c5542995ce29dcc9a", "condition": "first_only", "extracted_span": "1921", "extracted_span_em": 1}
+{"dataset": "hotpot", "id": "5a81f49c5542995ce29dcc9a", "condition": "single", "extracted_span": "1921", "extracted_span_em": 1}
