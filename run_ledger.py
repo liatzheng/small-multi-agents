@@ -215,6 +215,28 @@ TRACE_RECONSTRUCT_PROMPT = MIN_RECONSTRUCT_PROMPT.replace(
     "Combine the reports to answer the question. " + TRACE + " ", 1)
 TRACE_MERGE_PROMPT = MIN_MERGE_PROMPT.replace("covers all of their stores. ",
                                               "covers all of their stores. " + TRACE + " ", 1)
+# Generic planning aids for the leader; neither says how to do the task. Backward planning
+# asks it to start from how the answer will be computed; rehearsal lets it check its plan on
+# two stores, small enough for one agent to work out the right answer itself.
+BACKWARD_PLAN_PROMPT = MIN_PLAN_PROMPT.replace(
+    "Do not answer the question.",
+    "Plan backwards before you write: first work out how the final answer will be computed from "
+    "what every store reports, then what each store must report so that nothing the "
+    "reconstructor needs is missing, and only then write the instruction. End with the "
+    "instruction after a line FINAL INSTRUCTION:. Do not answer the question.", 1).replace(
+    "Return only the instruction.", "", 1).strip()
+REHEARSE_PROMPT = (
+    "You are the orchestrator of a team. The data is the sales ledgers of several stores; each "
+    "row is customer, category, amount. You wrote the worker instruction below. As a rehearsal, "
+    "two workers followed it on the two ledgers below, and a reconstructor combined their reports "
+    "to answer the question for these two stores only. " + TRACE + " Work out the correct answer "
+    "for these two stores yourself, and compare it with the reconstructor's answer and with each "
+    "worker's report. If anything went wrong, such as a wrong report, something the "
+    "reconstructor needed but did not get, or an unclear format, rewrite the instruction to fix "
+    "it; otherwise keep it. Workers do exactly what the instruction says and nothing more. End "
+    "with the instruction for all workers after a line FINAL INSTRUCTION:."
+)
+FINAL_INSTRUCTION = re.compile(r"final[*_\s]+instruction[*_\s]*:[*_\s]*", re.I)
 PEER_PLAN_PROMPT = MIN_PLAN_PROMPT.replace(
     "You are the orchestrator of a team.",
     "You are one of several peers on a team with no leader. Each peer proposes a worker "
@@ -298,7 +320,7 @@ SYSTEMS = ("single_agent", "ensemble", "hierarchy_oracle", "hierarchy_reconstruc
            "hierarchy_json_tree_min", "peers_tree_min", "single_agent_trace", "ensemble_trace",
            "hierarchy_reconstruct_trace", "hierarchy_tree_reconstruct_trace", "hierarchy_trace",
            "hierarchy_tree_trace", "hierarchy_json_trace", "hierarchy_json_tree_trace",
-           "peers_tree_trace")
+           "peers_tree_trace", "tree_backward", "tree_rehearse", "tree_backward_rehearse")
 # The reconstructor's share is held back from the workers so they cannot starve it.
 RECONSTRUCT_SHARE = 4
 PLAN_SHARE = 8
@@ -821,6 +843,71 @@ def peer_prose_steps(problem, budget, seed, tree=True, work_prompt=MIN_WORK_PROM
         problem, instruction, reports, budget, seed, calls, tree, merge_prompts)
     fields = {**report_fields(calls), "instruction": instruction, "proposals": len(proposals),
               "winner": winner, "votes": dict(votes)}
+    if status != "answered":
+        fields["status"] = status
+    return finish(problem, budget, calls, prediction, **fields)
+
+
+_TRACE_MERGE = (TRACE_RECONSTRUCT_PROMPT, TRACE_MERGE_PROMPT)
+
+
+def after_marker(text):
+    """The text after the last FINAL INSTRUCTION: line, or None if there is no such line."""
+    found = list(FINAL_INSTRUCTION.finditer(text or ""))
+    return (text[found[-1].end():].strip().strip("`").strip() or None) if found else None
+
+
+def rehearse_steps(problem, budget, seed, backward=False, rehearse=True, tree=True):
+    """A leader plans (optionally backwards), rehearses the plan on two stores and revises it,
+    then every store's worker follows it and a tree of agents merges. Trace prompts throughout."""
+    k = len(problem["stores"])
+    example = problem["stores"][0]
+    messages = [{"role": "system", "content": BACKWARD_PLAN_PROMPT if backward else MIN_PLAN_PROMPT},
+                {"role": "user", "content": f"There are {problem['width']} stores with "
+                                            f"{problem['rows']} rows each. One ledger looks like "
+                                            f"this:\n{example}\n\nQuestion: {problem['question']}"}]
+    (reply,) = yield [{"messages": messages, "cap": budget // PLAN_SHARE, "seed": seed,
+                       "job": "plan"}]
+    calls = [{"stage": "planner", "messages": messages, **reply}]
+    text = reply["final_text"] if reply["stop_reason"] == "stop" else ""
+    instruction = (after_marker(text) or text.strip()) if backward else text.strip()
+    if not instruction:
+        status = "invalid_plan" if reply["stop_reason"] == "stop" else reply["stop_reason"]
+        return finish(problem, budget, calls, None, status=status, failed_stage="planner")
+    draft = instruction
+    if rehearse:
+        pair = problem["stores"][:2]
+        rehearsal = {**problem, "stores": pair, "width": 2}
+        reports = yield from worker_steps(rehearsal, instruction, budget // (4 * PLAN_SHARE),
+                                          seed + 100, calls, TRACE_WORK_PROMPT)
+        for c in calls:
+            if c["stage"] == "worker":
+                c["stage"] = "rehearsal_worker"
+        _, _ = yield from reconstruct_steps(
+            problem, instruction, [(f"Store {i}", r) for i, r in enumerate(reports, 1)],
+            budget // (2 * PLAN_SHARE), seed + 200, calls, TRACE_RECONSTRUCT_PROMPT)
+        calls[-1]["stage"] = "rehearsal_reconstructor"
+        shown = "\n\n".join(f"Store {i} worker's output:\n{c['final_text'] or '(none)'}"
+                             for i, c in enumerate((c for c in calls
+                                                    if c["stage"] == "rehearsal_worker"), 1))
+        review = [{"role": "system", "content": REHEARSE_PROMPT},
+                  {"role": "user", "content": f"Question: {problem['question']}\n\n"
+                                              f"Instruction:\n{instruction}\n\n"
+                                              + "\n\n".join(pair) + f"\n\n{shown}\n\n"
+                                              f"Reconstructor's output:\n"
+                                              f"{calls[-1]['final_text'] or '(none)'}"}]
+        (reply,) = yield [{"messages": review, "cap": budget // PLAN_SHARE, "seed": seed + 300,
+                           "job": "plan"}]
+        revised = after_marker(reply["final_text"]) if reply["stop_reason"] == "stop" else None
+        calls.append({"stage": "reviser", "messages": review, **reply, "revised": bool(revised)})
+        instruction = revised or instruction
+    held = budget // RECONSTRUCT_SHARE
+    cap = (budget - sum(c["total_tokens"] for c in calls) - held) // k
+    reports = yield from worker_steps(problem, instruction, cap, seed, calls, TRACE_WORK_PROMPT)
+    prediction, status = yield from merge_steps(problem, instruction, reports, budget, seed, calls,
+                                                tree, _TRACE_MERGE)
+    fields = {**report_fields(calls), "instruction": instruction, "draft_instruction": draft,
+              "revised": instruction != draft}
     if status != "answered":
         fields["status"] = status
     return finish(problem, budget, calls, prediction, **fields)
@@ -1528,8 +1615,10 @@ SOLVERS = {
     "hierarchy_json_tree_min": functools.partial(json_steps, tree=True),
     "peers_tree_min": peer_prose_steps,
 }
-_TRACE_MERGE = (TRACE_RECONSTRUCT_PROMPT, TRACE_MERGE_PROMPT)
 SOLVERS.update({
+    "tree_backward": functools.partial(rehearse_steps, backward=True, rehearse=False),
+    "tree_rehearse": rehearse_steps,
+    "tree_backward_rehearse": functools.partial(rehearse_steps, backward=True),
     "single_agent_trace": functools.partial(single_steps, prompt=TRACE_ANSWER_PROMPT),
     "ensemble_trace": functools.partial(ensemble_steps, prompt=TRACE_ANSWER_PROMPT),
     "hierarchy_reconstruct_trace": functools.partial(
@@ -1628,7 +1717,8 @@ def main():
                "protocol_check_min", "peers_protocol_min", "hierarchy_json_min",
                "hierarchy_json_tree_min", "peers_tree_min", "hierarchy_trace",
                "hierarchy_tree_trace", "hierarchy_json_trace", "hierarchy_json_tree_trace",
-               "peers_tree_trace"} & set(args.systems)
+               "peers_tree_trace", "tree_backward", "tree_rehearse",
+               "tree_backward_rehearse"} & set(args.systems)
     if planned and any(p.get("links") for p in problems):
         parser.error(f"{', '.join(sorted(planned))} cannot run problems with linked rows")
 
