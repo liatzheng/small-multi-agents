@@ -1,0 +1,5 @@
+target_max_cycles,model,agents,runs,median_active_hours,mean_estimated_api_usd,interpretation
+1070.0,Sol,1,3,0.485907,1.5412853463602094,"first logged qualifying checkpoint, prorated dollars"
+1070.0,Terra,2,3,2.688,26.11492606666667,"run endpoint, upper bound on time and cost to target"
+1070.0,Terra,4,3,1.261,24.082570200000003,"run endpoint, upper bound on time and cost to target"
+1070.0,Terra,8,3,0.701,22.85439033333334,"run endpoint, upper bound on time and cost to target"
