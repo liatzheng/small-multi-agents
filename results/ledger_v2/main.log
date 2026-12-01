@@ -1,0 +1,602 @@
+### Mon Nov 30 21:26:42 EST 2026 main team_v2
+=== team_v2, budget 10000000, 120 problems
+4 stores group 3 total: correct, 4633 tokens, 15.15s
+4 stores group 4 total: correct, 5718 tokens, 25.24s
+4 stores group 2 total: correct, 5286 tokens, 20.68s
+4 stores group 1 average: wrong_answer, 6578 tokens, 32.68s
+4 stores group 5 total: correct, 5349 tokens, 16.57s
+4 stores group 1 customer_totals: correct, 7380 tokens, 38.93s
+4 stores group 4 average: wrong_answer, 7829 tokens, 40.47s
+4 stores group 1 total: correct, 7228 tokens, 49.98s
+4 stores group 2 customer_totals: correct, 10178 tokens, 52.82s
+4 stores group 6 total: correct, 5670 tokens, 18.96s
+4 stores group 5 average: correct, 6222 tokens, 26.7s
+4 stores group 2 average: correct, 9825 tokens, 49.55s
+4 stores group 8 total: correct, 4300 tokens, 14.17s
+4 stores group 6 average: correct, 7203 tokens, 27.61s
+4 stores group 3 average: correct, 14898 tokens, 70.65s
+4 stores group 7 average: correct, 7145 tokens, 27.89s
+4 stores group 5 customer_totals: correct, 7448 tokens, 49.23s
+4 stores group 7 total: correct, 6259 tokens, 32.72s
+4 stores group 7 customer_totals: correct, 7325 tokens, 34.59s
+4 stores group 3 customer_totals: correct, 8431 tokens, 86.93s
+4 stores group 6 customer_totals: correct, 9445 tokens, 51.18s
+4 stores group 9 total: correct, 5400 tokens, 20.28s
+4 stores group 9 average: correct, 7077 tokens, 30.55s
+4 stores group 8 average: correct, 10919 tokens, 52.15s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+4 stores group 4 customer_totals: correct, 11996 tokens, 111.68s
+4 stores group 10 average: correct, 7796 tokens, 33.42s
+4 stores group 10 total: correct, 8691 tokens, 36.15s
+4 stores group 10 customer_totals: correct, 6965 tokens, 34.08s
+8 stores group 1 total: correct, 9397 tokens, 28.39s
+8 stores group 1 average: correct, 13634 tokens, 36.48s
+4 stores group 9 customer_totals: correct, 13841 tokens, 68.11s
+8 stores group 3 total: correct, 10843 tokens, 21.52s
+8 stores group 2 average: correct, 13018 tokens, 39.84s
+4 stores group 8 customer_totals: correct, 16824 tokens, 100.46s
+8 stores group 3 average: correct, 13190 tokens, 35.18s
+8 stores group 2 total: correct, 19213 tokens, 58.39s
+8 stores group 5 total: correct, 11756 tokens, 27.69s
+8 stores group 4 total: correct, 10571 tokens, 46.11s
+8 stores group 4 average: wrong_answer, 8536 tokens, 42.06s
+8 stores group 6 total: correct, 9406 tokens, 27.39s
+8 stores group 2 customer_totals: correct, 27318 tokens, 91.74s
+8 stores group 6 average: wrong_answer, 12653 tokens, 35.18s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+8 stores group 5 customer_totals: wrong_answer, 16299 tokens, 60.2s
+8 stores group 7 total: correct, 9068 tokens, 24.96s
+8 stores group 6 customer_totals: correct, 15624 tokens, 60.83s
+8 stores group 5 average: correct, 17470 tokens, 72.6s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+8 stores group 7 average: correct, 14871 tokens, 47.83s
+8 stores group 1 customer_totals: correct, 49887 tokens, 196.89s
+8 stores group 3 customer_totals: correct, 48592 tokens, 152.42s
+8 stores group 9 total: correct, 9681 tokens, 28.81s
+8 stores group 4 customer_totals: wrong_answer, 44736 tokens, 153.97s
+8 stores group 10 total: correct, 10813 tokens, 25.92s
+8 stores group 8 total: wrong_answer, 14753 tokens, 49.53s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+8 stores group 8 average: wrong_answer, 16811 tokens, 59.87s
+8 stores group 10 average: wrong_answer, 13490 tokens, 44.02s
+8 stores group 7 customer_totals: correct, 26829 tokens, 110.03s
+8 stores group 9 average: correct, 15316 tokens, 64.07s
+16 stores group 1 average: wrong_answer, 24833 tokens, 42.39s
+8 stores group 10 customer_totals: correct, 17074 tokens, 65.44s
+16 stores group 1 total: correct, 19685 tokens, 45.58s
+8 stores group 8 customer_totals: correct, 32320 tokens, 139.81s
+16 stores group 3 total: wrong_answer, 19116 tokens, 27.13s
+16 stores group 2 total: wrong_answer, 22483 tokens, 61.43s
+16 stores group 2 average: correct, 28794 tokens, 47.56s
+16 stores group 3 average: correct, 22806 tokens, 40.43s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+16 stores group 4 total: correct, 15485 tokens, 21.88s
+16 stores group 2 customer_totals: correct, 34048 tokens, 92.12s
+8 stores group 9 customer_totals: correct, 32523 tokens, 147.16s
+16 stores group 1 customer_totals: correct, 47458 tokens, 110.7s
+16 stores group 5 total: wrong_answer, 20613 tokens, 29.52s
+16 stores group 4 average: correct, 28469 tokens, 40.72s
+16 stores group 5 average: wrong_answer, 20882 tokens, 42.03s
+16 stores group 6 total: correct, 18694 tokens, 25.3s
+16 stores group 3 customer_totals: correct, 33360 tokens, 99.41s
+16 stores group 6 average: correct, 29520 tokens, 45.5s
+Retrying in 1s after {"message": "error code: 521\n", "code": 502, "metadata": {"error_type": "provider_unavailable"}}
+16 stores group 4 customer_totals: wrong_answer, 45488 tokens, 144.91s
+16 stores group 7 total: wrong_answer, 21599 tokens, 55.43s
+16 stores group 8 total: wrong_answer, 34131 tokens, 94.54s
+16 stores group 5 customer_totals: wrong_answer, 71436 tokens, 144.89s
+16 stores group 7 average: wrong_answer, 29381 tokens, 74.31s
+16 stores group 9 total: wrong_answer, 19870 tokens, 53.26s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+16 stores group 9 average: correct, 29127 tokens, 56.48s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+16 stores group 10 total: wrong_answer, 14826 tokens, 24.88s
+16 stores group 8 average: wrong_answer, 45024 tokens, 89.67s
+16 stores group 7 customer_totals: wrong_answer, 40218 tokens, 110.09s
+16 stores group 6 customer_totals: correct, 85338 tokens, 190.49s
+16 stores group 10 average: wrong_answer, 30321 tokens, 58.91s
+16 stores group 8 customer_totals: wrong_answer, 54752 tokens, 131.93s
+16 stores group 9 customer_totals: correct, 45582 tokens, 128.53s
+32 stores group 1 average: wrong_answer, 48962 tokens, 62.78s
+32 stores group 1 total: correct, 40765 tokens, 59.55s
+16 stores group 10 customer_totals: correct, 38376 tokens, 151.0s
+32 stores group 3 average: wrong_answer, 52023 tokens, 61.53s
+32 stores group 2 total: wrong_answer, 45212 tokens, 89.23s
+32 stores group 4 total: wrong_answer, 42018 tokens, 52.84s
+32 stores group 3 total: wrong_answer, 48785 tokens, 89.59s
+32 stores group 1 customer_totals: correct, 69570 tokens, 159.47s
+32 stores group 2 customer_totals: wrong_answer, 85277 tokens, 190.48s
+32 stores group 2 average: correct, 75681 tokens, 161.29s
+32 stores group 5 total: wrong_answer, 34770 tokens, 34.18s
+32 stores group 6 total: correct, 47954 tokens, 44.05s
+32 stores group 5 average: correct, 48327 tokens, 51.05s
+32 stores group 6 average: wrong_answer, 39466 tokens, 53.05s
+32 stores group 4 average: wrong_answer, 155359 tokens, 165.35s
+32 stores group 5 customer_totals: correct, 61486 tokens, 93.43s
+32 stores group 3 customer_totals: wrong_answer, 115893 tokens, 236.64s
+32 stores group 7 total: correct, 49372 tokens, 43.74s
+32 stores group 4 customer_totals: wrong_answer, 68665 tokens, 143.32s
+32 stores group 7 average: wrong_answer, 39254 tokens, 55.89s
+32 stores group 8 total: correct, 48894 tokens, 42.93s
+32 stores group 9 total: wrong_answer, 36367 tokens, 41.44s
+32 stores group 6 customer_totals: wrong_answer, 65562 tokens, 145.84s
+32 stores group 9 average: correct, 48941 tokens, 66.66s
+32 stores group 8 average: wrong_answer, 46050 tokens, 80.95s
+32 stores group 8 customer_totals: wrong_answer, 62755 tokens, 129.27s
+32 stores group 10 total: wrong_answer, 45955 tokens, 87.52s
+32 stores group 7 customer_totals: correct, 88338 tokens, 224.92s
+32 stores group 10 average: wrong_answer, 53897 tokens, 115.65s
+32 stores group 9 customer_totals: wrong_answer, 81687 tokens, 171.18s
+32 stores group 10 customer_totals: wrong_answer, 79246 tokens, 171.19s
+4 stores, average: 8/10 correct, target accuracy 0.80, 8549 tokens, 1222 critical output tokens
+4 stores, customer_totals: 10/10 correct, target accuracy 1.00, 9983 tokens, 1840 critical output tokens
+4 stores, total: 10/10 correct, target accuracy 1.00, 5853 tokens, 704 critical output tokens
+8 stores, average: 6/10 correct, target accuracy 0.60, 13899 tokens, 1482 critical output tokens
+8 stores, customer_totals: 8/10 correct, target accuracy 0.89, 31120 tokens, 3832 critical output tokens
+8 stores, total: 9/10 correct, target accuracy 0.90, 11550 tokens, 1052 critical output tokens
+16 stores, average: 5/10 correct, target accuracy 0.50, 28916 tokens, 1642 critical output tokens
+16 stores, customer_totals: 6/10 correct, target accuracy 0.91, 49606 tokens, 3939 critical output tokens
+16 stores, total: 3/10 correct, target accuracy 0.30, 20650 tokens, 1302 critical output tokens
+32 stores, average: 3/10 correct, target accuracy 0.30, 60796 tokens, 2314 critical output tokens
+32 stores, customer_totals: 3/10 correct, target accuracy 0.70, 77848 tokens, 4530 critical output tokens
+32 stores, total: 4/10 correct, target accuracy 0.40, 44009 tokens, 1570 critical output tokens
+Saved 120 results to results/ledger_v2/main/gemma-3-12b-it/b10000000/team_v2.jsonl
+### Mon Nov 30 21:57:01 EST 2026 main tree_mergeable
+=== tree_mergeable, budget 10000000, 120 problems
+4 stores group 3 total: correct, 3061 tokens, 25.74s
+4 stores group 4 total: correct, 3459 tokens, 27.48s
+4 stores group 1 total: wrong_answer, 3306 tokens, 29.04s
+4 stores group 1 average: correct, 3406 tokens, 30.33s
+4 stores group 2 average: correct, 3146 tokens, 30.76s
+4 stores group 3 average: correct, 3626 tokens, 32.76s
+4 stores group 3 customer_totals: correct, 4419 tokens, 42.32s
+4 stores group 4 average: correct, 4869 tokens, 41.61s
+4 stores group 5 total: correct, 2651 tokens, 19.53s
+4 stores group 6 total: correct, 3176 tokens, 19.76s
+4 stores group 2 total: wrong_answer, 4778 tokens, 52.07s
+4 stores group 2 customer_totals: correct, 5986 tokens, 57.97s
+4 stores group 5 average: correct, 4895 tokens, 37.58s
+4 stores group 4 customer_totals: correct, 6259 tokens, 65.72s
+4 stores group 7 total: correct, 3049 tokens, 22.62s
+4 stores group 6 average: correct, 4620 tokens, 37.1s
+4 stores group 6 customer_totals: correct, 4386 tokens, 39.64s
+4 stores group 8 total: correct, 2746 tokens, 23.12s
+4 stores group 7 average: wrong_answer, 3938 tokens, 31.65s
+4 stores group 5 customer_totals: correct, 4714 tokens, 52.53s
+4 stores group 8 average: wrong_answer, 4026 tokens, 31.51s
+4 stores group 9 total: correct, 3257 tokens, 22.4s
+4 stores group 7 customer_totals: correct, 4966 tokens, 45.71s
+4 stores group 10 total: correct, 3242 tokens, 26.52s
+4 stores group 8 customer_totals: correct, 4171 tokens, 38.99s
+4 stores group 9 average: correct, 4695 tokens, 37.4s
+4 stores group 9 customer_totals: correct, 4490 tokens, 45.3s
+8 stores group 1 total: correct, 5636 tokens, 34.9s
+4 stores group 10 customer_totals: correct, 4077 tokens, 40.95s
+4 stores group 1 customer_totals: correct, 7507 tokens, 118.1s
+4 stores group 10 average: correct, 4261 tokens, 43.49s
+8 stores group 2 total: correct, 6276 tokens, 36.29s
+8 stores group 1 average: wrong_answer, 7809 tokens, 44.24s
+8 stores group 3 total: correct, 7076 tokens, 35.32s
+8 stores group 4 total: correct, 5604 tokens, 27.37s
+8 stores group 5 total: correct, 5540 tokens, 28.93s
+8 stores group 1 customer_totals: correct, 11154 tokens, 71.56s
+8 stores group 2 average: wrong_answer, 10149 tokens, 71.86s
+8 stores group 2 customer_totals: correct, 9667 tokens, 68.58s
+8 stores group 5 average: correct, 8173 tokens, 43.42s
+8 stores group 3 average: correct, 10486 tokens, 65.28s
+8 stores group 4 average: correct, 9544 tokens, 60.69s
+8 stores group 4 customer_totals: correct, 11116 tokens, 77.57s
+8 stores group 3 customer_totals: wrong_answer, 10028 tokens, 83.54s
+8 stores group 6 average: correct, 8609 tokens, 59.06s
+8 stores group 8 total: correct, 5816 tokens, 28.73s
+8 stores group 6 total: correct, 9968 tokens, 65.17s
+8 stores group 7 total: correct, 6264 tokens, 44.09s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+8 stores group 5 customer_totals: correct, 11057 tokens, 89.54s
+8 stores group 7 average: correct, 10242 tokens, 56.93s
+8 stores group 8 average: correct, 8472 tokens, 47.95s
+8 stores group 7 customer_totals: wrong_answer, 8817 tokens, 66.22s
+8 stores group 10 total: correct, 5328 tokens, 27.37s
+8 stores group 9 total: correct, 6275 tokens, 37.25s
+8 stores group 8 customer_totals: correct, 8577 tokens, 77.78s
+8 stores group 9 average: correct, 7885 tokens, 45.64s
+8 stores group 6 customer_totals: correct, 10794 tokens, 106.95s
+16 stores group 1 total: wrong_answer, 10495 tokens, 51.03s
+8 stores group 10 average: wrong_answer, 9601 tokens, 58.19s
+8 stores group 10 customer_totals: correct, 9631 tokens, 76.91s
+16 stores group 1 average: correct, 15114 tokens, 62.25s
+8 stores group 9 customer_totals: wrong_answer, 11530 tokens, 108.22s
+16 stores group 3 total: wrong_answer, 11367 tokens, 39.81s
+16 stores group 2 average: wrong_answer, 16015 tokens, 78.19s
+16 stores group 1 customer_totals: wrong_answer, 20553 tokens, 96.46s
+16 stores group 2 total: wrong_answer, 22886 tokens, 90.77s
+16 stores group 4 total: wrong_answer, 12055 tokens, 43.28s
+16 stores group 3 average: wrong_answer, 15726 tokens, 62.69s
+Retrying in 1s after {"message": "Provider timed out after 5347ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5348ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5541ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5343ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5414ms", "code": 504, "metadata": {"error_type": "timeout"}}
+16 stores group 2 customer_totals: correct, 18701 tokens, 102.47s
+16 stores group 4 average: correct, 16485 tokens, 63.43s
+16 stores group 3 customer_totals: correct, 20966 tokens, 104.2s
+16 stores group 5 average: correct, 14812 tokens, 47.96s
+16 stores group 4 customer_totals: correct, 17094 tokens, 74.29s
+16 stores group 5 total: wrong_answer, 17436 tokens, 74.43s
+16 stores group 6 total: wrong_answer, 12262 tokens, 36.69s
+16 stores group 6 average: correct, 15394 tokens, 46.99s
+16 stores group 7 average: wrong_answer, 18748 tokens, 57.61s
+16 stores group 5 customer_totals: correct, 24383 tokens, 103.28s
+16 stores group 7 total: wrong_answer, 18282 tokens, 72.47s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+Retrying in 1s after {"message": "Provider timed out after 5512ms", "code": 504, "metadata": {"error_type": "timeout"}}
+16 stores group 6 customer_totals: correct, 21164 tokens, 84.1s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+16 stores group 7 customer_totals: wrong_answer, 22820 tokens, 80.36s
+16 stores group 8 average: correct, 14853 tokens, 48.78s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+16 stores group 8 total: wrong_answer, 23477 tokens, 77.57s
+16 stores group 9 average: correct, 15354 tokens, 50.27s
+16 stores group 9 total: wrong_answer, 16223 tokens, 53.37s
+16 stores group 10 total: wrong_answer, 12365 tokens, 45.85s
+16 stores group 9 customer_totals: correct, 20989 tokens, 71.13s
+Retrying in 1s after {"message": "Provider timed out after 5440ms", "code": 504, "metadata": {"error_type": "timeout"}}
+16 stores group 10 average: wrong_answer, 15850 tokens, 60.54s
+32 stores group 1 average: correct, 33706 tokens, 62.23s
+16 stores group 10 customer_totals: wrong_answer, 20208 tokens, 84.84s
+32 stores group 1 total: wrong_answer, 25785 tokens, 54.89s
+32 stores group 2 total: wrong_answer, 20229 tokens, 35.55s
+16 stores group 8 customer_totals: wrong_answer, 37690 tokens, 165.31s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+32 stores group 3 average: correct, 29857 tokens, 59.17s
+32 stores group 1 customer_totals: wrong_answer, 40998 tokens, 97.88s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+32 stores group 2 average: wrong_answer, 31097 tokens, 99.66s
+32 stores group 3 total: wrong_answer, 50778 tokens, 105.19s
+32 stores group 4 total: wrong_answer, 28071 tokens, 74.11s
+32 stores group 2 customer_totals: correct, 44667 tokens, 125.54s
+32 stores group 5 total: wrong_answer, 26178 tokens, 69.04s
+32 stores group 5 average: wrong_answer, 34463 tokens, 73.59s
+32 stores group 4 average: correct, 39183 tokens, 112.83s
+32 stores group 4 customer_totals: wrong_answer, 42849 tokens, 117.54s
+32 stores group 6 total: wrong_answer, 26795 tokens, 67.39s
+32 stores group 6 average: wrong_answer, 31372 tokens, 57.5s
+32 stores group 5 customer_totals: wrong_answer, 47301 tokens, 119.56s
+Retrying in 1s after {"message": "Provider timed out after 5381ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5381ms", "code": 504, "metadata": {"error_type": "timeout"}}
+32 stores group 7 total: wrong_answer, 25610 tokens, 57.66s
+Retrying in 2s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+Retrying in 1s after {"message": "Provider timed out after 5460ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+32 stores group 3 customer_totals: wrong_answer, 46616 tokens, 231.02s
+32 stores group 8 total: wrong_answer, 21590 tokens, 36.27s
+Retrying in 1s after {"message": "Provider timed out after 5517ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5399ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5399ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+Retrying in 1s after {"message": "Provider timed out after 5447ms", "code": 504, "metadata": {"error_type": "timeout"}}
+32 stores group 6 customer_totals: correct, 36810 tokens, 132.48s
+Retrying in 1s after {"message": "Provider timed out after 5448ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5602ms", "code": 504, "metadata": {"error_type": "timeout"}}
+32 stores group 7 average: wrong_answer, 46908 tokens, 114.8s
+32 stores group 7 customer_totals: correct, 39575 tokens, 88.8s
+32 stores group 9 total: wrong_answer, 25610 tokens, 63.42s
+32 stores group 8 average: wrong_answer, 32624 tokens, 79.48s
+32 stores group 8 customer_totals: correct, 36937 tokens, 94.1s
+32 stores group 9 average: correct, 34016 tokens, 79.63s
+32 stores group 10 total: wrong_answer, 29738 tokens, 64.44s
+32 stores group 9 customer_totals: wrong_answer, 43364 tokens, 97.95s
+32 stores group 10 average: wrong_answer, 36579 tokens, 86.83s
+32 stores group 10 customer_totals: wrong_answer, 39753 tokens, 84.42s
+4 stores, average: 8/10 correct, target accuracy 0.80, 4148 tokens, 916 critical output tokens
+4 stores, customer_totals: 10/10 correct, target accuracy 1.00, 5098 tokens, 1403 critical output tokens
+4 stores, total: 8/10 correct, target accuracy 0.80, 3272 tokens, 697 critical output tokens
+8 stores, average: 7/10 correct, target accuracy 0.70, 9097 tokens, 1438 critical output tokens
+8 stores, customer_totals: 7/10 correct, target accuracy 0.94, 10237 tokens, 2096 critical output tokens
+8 stores, total: 10/10 correct, target accuracy 1.00, 6378 tokens, 886 critical output tokens
+16 stores, average: 6/10 correct, target accuracy 0.60, 15835 tokens, 1491 critical output tokens
+16 stores, customer_totals: 6/10 correct, target accuracy 0.84, 22457 tokens, 2615 critical output tokens
+16 stores, total: 0/10 correct, target accuracy 0.00, 15685 tokens, 1510 critical output tokens
+32 stores, average: 4/10 correct, target accuracy 0.40, 34980 tokens, 2530 critical output tokens
+32 stores, customer_totals: 4/10 correct, target accuracy 0.75, 41887 tokens, 3536 critical output tokens
+32 stores, total: 0/10 correct, target accuracy 0.00, 28038 tokens, 1788 critical output tokens
+Saved 120 results to results/ledger_v2/main/gemma-3-12b-it/b10000000/tree_mergeable.jsonl
+### Mon Nov 30 22:13:57 EST 2026 main hierarchy_tree_reconstruct_trace
+=== hierarchy_tree_reconstruct_trace, budget 10000000, 120 problems
+4 stores group 2 total: correct, 2197 tokens, 23.82s
+4 stores group 3 total: correct, 1960 tokens, 19.0s
+4 stores group 1 total: correct, 2157 tokens, 21.83s
+4 stores group 4 total: correct, 2099 tokens, 21.02s
+4 stores group 3 average: correct, 2713 tokens, 23.9s
+4 stores group 2 average: wrong_answer, 2937 tokens, 24.63s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+4 stores group 1 average: correct, 2930 tokens, 33.08s
+4 stores group 4 average: correct, 2901 tokens, 25.24s
+4 stores group 3 customer_totals: correct, 2937 tokens, 34.76s
+4 stores group 5 total: correct, 2064 tokens, 15.87s
+4 stores group 6 total: correct, 1955 tokens, 14.85s
+Retrying in 1s after {"message": "Provider timed out after 5170ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5170ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5171ms", "code": 504, "metadata": {"error_type": "timeout"}}
+4 stores group 5 average: wrong_answer, 2997 tokens, 25.97s
+4 stores group 4 customer_totals: correct, 3519 tokens, 39.8s
+4 stores group 6 average: correct, 2634 tokens, 21.74s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+4 stores group 7 total: correct, 2038 tokens, 19.2s
+4 stores group 1 customer_totals: correct, 3509 tokens, 47.12s
+4 stores group 7 average: correct, 2674 tokens, 23.0s
+4 stores group 8 total: correct, 2047 tokens, 14.9s
+4 stores group 5 customer_totals: correct, 3281 tokens, 36.12s
+4 stores group 2 customer_totals: correct, 3831 tokens, 59.31s
+4 stores group 8 average: correct, 2774 tokens, 26.01s
+4 stores group 9 total: correct, 1957 tokens, 13.04s
+Retrying in 1s after {"message": "Provider timed out after 5171ms", "code": 504, "metadata": {"error_type": "timeout"}}
+4 stores group 6 customer_totals: correct, 3346 tokens, 36.62s
+4 stores group 7 customer_totals: correct, 3266 tokens, 31.38s
+4 stores group 9 average: correct, 2580 tokens, 19.85s
+4 stores group 10 total: correct, 2066 tokens, 19.56s
+4 stores group 8 customer_totals: correct, 3122 tokens, 31.73s
+Retrying in 1s after {"message": "Provider timed out after 5186ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5193ms", "code": 504, "metadata": {"error_type": "timeout"}}
+4 stores group 10 average: correct, 2861 tokens, 19.65s
+8 stores group 1 total: correct, 4282 tokens, 23.35s
+8 stores group 2 total: correct, 4220 tokens, 18.52s
+8 stores group 1 average: wrong_answer, 6257 tokens, 34.52s
+4 stores group 10 customer_totals: correct, 3456 tokens, 44.28s
+8 stores group 2 average: correct, 6543 tokens, 33.92s
+8 stores group 3 total: correct, 4538 tokens, 29.73s
+8 stores group 4 total: correct, 4539 tokens, 21.49s
+4 stores group 9 customer_totals: correct, 3693 tokens, 55.24s
+8 stores group 3 average: wrong_answer, 6169 tokens, 32.46s
+8 stores group 5 total: correct, 4341 tokens, 17.71s
+8 stores group 4 average: correct, 6068 tokens, 36.14s
+8 stores group 5 average: correct, 5892 tokens, 28.93s
+8 stores group 7 total: correct, 4123 tokens, 16.49s
+Retrying in 1s after {"message": "Provider timed out after 5192ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5194ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5193ms", "code": 504, "metadata": {"error_type": "timeout"}}
+8 stores group 1 customer_totals: correct, 7689 tokens, 77.28s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+8 stores group 6 average: correct, 5721 tokens, 33.86s
+8 stores group 6 total: correct, 4718 tokens, 35.25s
+8 stores group 2 customer_totals: correct, 7089 tokens, 67.99s
+8 stores group 4 customer_totals: wrong_answer, 7019 tokens, 53.57s
+8 stores group 8 total: correct, 4485 tokens, 24.75s
+8 stores group 7 average: correct, 5549 tokens, 32.82s
+8 stores group 5 customer_totals: correct, 7672 tokens, 54.52s
+8 stores group 3 customer_totals: correct, 7115 tokens, 72.6s
+Retrying in 1s after {"message": "Provider timed out after 5187ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5187ms", "code": 504, "metadata": {"error_type": "timeout"}}
+8 stores group 9 total: correct, 4204 tokens, 16.18s
+8 stores group 8 average: correct, 5742 tokens, 32.78s
+8 stores group 10 total: correct, 4321 tokens, 18.69s
+8 stores group 8 customer_totals: correct, 7135 tokens, 48.43s
+8 stores group 6 customer_totals: correct, 7462 tokens, 60.85s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+Retrying in 1s after {"message": "Provider timed out after 5170ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5171ms", "code": 504, "metadata": {"error_type": "timeout"}}
+8 stores group 7 customer_totals: correct, 7738 tokens, 61.02s
+8 stores group 10 average: correct, 6104 tokens, 30.85s
+8 stores group 9 average: correct, 5753 tokens, 30.24s
+Retrying in 1s after {"message": "Provider timed out after 5194ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5194ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5194ms", "code": 504, "metadata": {"error_type": "timeout"}}
+16 stores group 1 total: correct, 8733 tokens, 31.75s
+Retrying in 1s after {"message": "Provider timed out after 5170ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5312ms", "code": 504, "metadata": {"error_type": "timeout"}}
+8 stores group 10 customer_totals: wrong_answer, 7357 tokens, 55.18s
+Retrying in 1s after {"message": "Provider timed out after 5244ms", "code": 504, "metadata": {"error_type": "timeout"}}
+16 stores group 2 total: correct, 8472 tokens, 25.86s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+8 stores group 9 customer_totals: wrong_answer, 8399 tokens, 72.41s
+16 stores group 1 average: wrong_answer, 10536 tokens, 36.98s
+16 stores group 3 total: wrong_answer, 8587 tokens, 24.96s
+16 stores group 2 average: correct, 11461 tokens, 39.48s
+Retrying in 1s after {"message": "Provider timed out after 5170ms", "code": 504, "metadata": {"error_type": "timeout"}}
+16 stores group 3 average: correct, 11409 tokens, 27.88s
+16 stores group 4 total: correct, 8565 tokens, 28.13s
+Retrying in 1s after {"message": "Provider timed out after 5170ms", "code": 504, "metadata": {"error_type": "timeout"}}
+16 stores group 4 average: correct, 11167 tokens, 30.45s
+16 stores group 5 total: correct, 8815 tokens, 27.66s
+16 stores group 1 customer_totals: correct, 14695 tokens, 73.25s
+16 stores group 5 average: correct, 10544 tokens, 32.47s
+16 stores group 6 total: correct, 8563 tokens, 27.23s
+Retrying in 1s after {"message": "Provider timed out after 5170ms", "code": 504, "metadata": {"error_type": "timeout"}}
+16 stores group 6 average: correct, 10126 tokens, 32.53s
+Retrying in 1s after {"message": "Provider timed out after 5338ms", "code": 504, "metadata": {"error_type": "timeout"}}
+16 stores group 7 total: correct, 8456 tokens, 21.1s
+16 stores group 3 customer_totals: correct, 15418 tokens, 92.15s
+16 stores group 2 customer_totals: wrong_answer, 15894 tokens, 116.29s
+16 stores group 4 customer_totals: correct, 13232 tokens, 64.05s
+16 stores group 5 customer_totals: correct, 14371 tokens, 64.26s
+Retrying in 1s after {"message": "Provider timed out after 5170ms", "code": 504, "metadata": {"error_type": "timeout"}}
+16 stores group 7 average: correct, 11827 tokens, 36.1s
+16 stores group 8 total: wrong_answer, 8466 tokens, 29.14s
+Retrying in 1s after {"message": "Provider timed out after 5245ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5316ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5319ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+16 stores group 8 average: correct, 10718 tokens, 37.39s
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"engine_overloaded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspa
+16 stores group 9 total: correct, 8499 tokens, 25.27s
+Retrying in 1s after {"message": "Provider timed out after 5279ms", "code": 504, "metadata": {"error_type": "timeout"}}
+16 stores group 6 customer_totals: correct, 14796 tokens, 79.03s
+16 stores group 10 total: correct, 8474 tokens, 23.18s
+16 stores group 9 average: correct, 10873 tokens, 36.59s
+16 stores group 7 customer_totals: correct, 15666 tokens, 68.76s
+16 stores group 8 customer_totals: wrong_answer, 13219 tokens, 59.49s
+Retrying in 1s after {"message": "Provider timed out after 5188ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5193ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5194ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5170ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Retrying in 1s after {"message": "Provider timed out after 5187ms", "code": 504, "metadata": {"error_type": "timeout"}}
+Traceback (most recent call last):
+  File "/Users/natalia_mac/small-multi-agents/run_ledger.py", line 2088, in <module>
+    if __name__ == "__main__":
+        ^^^^^^
+  File "/Users/natalia_mac/small-multi-agents/run_ledger.py", line 2073, in main
+    for future in as_completed(futures):
+                    ^^^^^^^^^^^^^^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/Users/natalia_mac/small-multi-agents/run_wide.py", line 357, in run_problem
+    replies = chat.generate(requests)
+  File "/Users/natalia_mac/small-multi-agents/run_wide.py", line 77, in generate
+    return list(self.pool.map(self.call, requests))
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/Users/natalia_mac/small-multi-agents/run_wide.py", line 92, in call
+    data, seconds = self.post({
+                    ~~~~~~~~~^^
+        "model": model, "messages": request["messages"], "max_tokens": max_tokens,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+                     "require_parameters": True},
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    })
+    ^^
+  File "/Users/natalia_mac/small-multi-agents/run_wide.py", line 118, in post
+    data = self.fetchers.submit(fetch, request).result(timeout=REQUEST_DEADLINE)
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/Users/natalia_mac/small-multi-agents/run_wide.py", line 142, in fetch
+    return json.load(response)
+           ~~~~~~~~~^^^^^^^^^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 9 column 1 (char 44)
+### step failed (attempt 1), retrying in 120s
+Resuming after 87 finished problems in results/ledger_v2/main/gemma-3-12b-it/b10000000/hierarchy_tree_reconstruct_trace.jsonl
+=== hierarchy_tree_reconstruct_trace, budget 10000000, 33 problems
+16 stores group 10 average: correct, 11187 tokens, 31.81s
+32 stores group 2 total: wrong_answer, 17908 tokens, 29.75s
+32 stores group 3 total: correct, 17462 tokens, 25.95s
+32 stores group 2 average: correct, 22092 tokens, 42.54s
+32 stores group 1 total: correct, 17589 tokens, 35.08s
+32 stores group 3 average: correct, 21944 tokens, 41.46s
+32 stores group 1 average: correct, 22857 tokens, 44.56s
+16 stores group 9 customer_totals: correct, 15362 tokens, 75.36s
+16 stores group 10 customer_totals: correct, 14834 tokens, 96.94s
+32 stores group 3 customer_totals: correct, 30060 tokens, 94.23s
+32 stores group 1 customer_totals: correct, 30808 tokens, 84.35s
+32 stores group 4 total: correct, 17778 tokens, 37.89s
+32 stores group 2 customer_totals: wrong_answer, 30592 tokens, 97.77s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+32 stores group 5 total: correct, 17406 tokens, 29.59s
+32 stores group 4 average: correct, 22052 tokens, 37.15s
+32 stores group 6 total: correct, 17479 tokens, 28.43s
+32 stores group 5 average: correct, 23258 tokens, 34.18s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+32 stores group 6 average: wrong_answer, 21816 tokens, 36.17s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+32 stores group 7 total: wrong_answer, 17786 tokens, 31.79s
+32 stores group 4 customer_totals: correct, 30864 tokens, 95.45s
+32 stores group 5 customer_totals: wrong_answer, 29101 tokens, 87.74s
+32 stores group 7 average: correct, 21540 tokens, 40.95s
+32 stores group 8 total: correct, 17909 tokens, 37.45s
+32 stores group 8 average: correct, 22381 tokens, 37.94s
+32 stores group 6 customer_totals: wrong_answer, 31268 tokens, 97.2s
+32 stores group 9 total: correct, 17460 tokens, 31.21s
+32 stores group 9 average: correct, 21090 tokens, 38.97s
+32 stores group 10 total: correct, 17457 tokens, 30.26s
+32 stores group 8 customer_totals: correct, 29454 tokens, 83.85s
+32 stores group 10 average: correct, 23206 tokens, 41.14s
+32 stores group 7 customer_totals: wrong_answer, 30371 tokens, 96.39s
+32 stores group 9 customer_totals: wrong_answer, 30187 tokens, 98.85s
+32 stores group 10 customer_totals: wrong_answer, 32048 tokens, 102.48s
+16 stores, average: 1/1 correct, target accuracy 1.00, 11187 tokens, 969 critical output tokens
+16 stores, customer_totals: 2/2 correct, target accuracy 1.00, 15098 tokens, 2538 critical output tokens
+32 stores, average: 9/10 correct, target accuracy 0.90, 22224 tokens, 1295 critical output tokens
+32 stores, customer_totals: 4/10 correct, target accuracy 0.82, 30475 tokens, 3285 critical output tokens
+32 stores, total: 8/10 correct, target accuracy 0.80, 17623 tokens, 1004 critical output tokens
+Saved 33 results to results/ledger_v2/main/gemma-3-12b-it/b10000000/hierarchy_tree_reconstruct_trace.jsonl
+### Mon Nov 30 22:38:36 EST 2026 main reconstruct_R
+=== reconstruct_R, budget 10000000, 120 problems
+4 stores group 4 total: correct, 3673 tokens, 15.9s
+4 stores group 3 total: correct, 3617 tokens, 19.47s
+4 stores group 1 total: correct, 3644 tokens, 20.98s
+4 stores group 2 total: correct, 3640 tokens, 15.71s
+4 stores group 3 average: correct, 4871 tokens, 29.42s
+4 stores group 1 average: correct, 5296 tokens, 29.86s
+4 stores group 3 customer_totals: correct, 4939 tokens, 35.53s
+4 stores group 4 average: correct, 5696 tokens, 27.86s
+4 stores group 1 customer_totals: correct, 5666 tokens, 50.81s
+4 stores group 2 customer_totals: correct, 6177 tokens, 56.81s
+4 stores group 5 total: correct, 3639 tokens, 15.14s
+4 stores group 6 total: correct, 3572 tokens, 12.7s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+4 stores group 4 customer_totals: correct, 5647 tokens, 37.91s
+4 stores group 5 average: wrong_answer, 5156 tokens, 24.53s
+4 stores group 6 average: correct, 4900 tokens, 20.83s
+4 stores group 7 total: correct, 3736 tokens, 14.93s
+4 stores group 7 average: correct, 4862 tokens, 21.43s
+4 stores group 8 total: correct, 3648 tokens, 18.32s
+4 stores group 5 customer_totals: correct, 5235 tokens, 34.2s
+4 stores group 6 customer_totals: correct, 5235 tokens, 32.44s
+4 stores group 9 total: correct, 3612 tokens, 15.55s
+4 stores group 8 average: correct, 4863 tokens, 25.52s
+4 stores group 7 customer_totals: correct, 5551 tokens, 29.46s
+4 stores group 9 average: correct, 4781 tokens, 19.5s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+4 stores group 10 total: correct, 3562 tokens, 16.43s
+4 stores group 2 average: correct, 10018 tokens, 59.79s
+4 stores group 10 average: correct, 4292 tokens, 18.08s
+4 stores group 8 customer_totals: correct, 5981 tokens, 45.35s
+4 stores group 9 customer_totals: correct, 6018 tokens, 43.41s
+8 stores group 1 total: correct, 7657 tokens, 20.47s
+4 stores group 10 customer_totals: correct, 6043 tokens, 41.37s
+8 stores group 2 total: correct, 7514 tokens, 20.36s
+8 stores group 1 average: wrong_answer, 11074 tokens, 34.38s
+8 stores group 2 average: correct, 10872 tokens, 33.67s
+8 stores group 3 total: correct, 7981 tokens, 30.81s
+8 stores group 4 total: correct, 7691 tokens, 19.78s
+8 stores group 1 customer_totals: correct, 11607 tokens, 55.42s
+8 stores group 5 total: correct, 7750 tokens, 18.91s
+8 stores group 2 customer_totals: correct, 12504 tokens, 64.32s
+8 stores group 5 average: correct, 9955 tokens, 26.71s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+8 stores group 3 customer_totals: correct, 10905 tokens, 49.01s
+8 stores group 6 total: correct, 7688 tokens, 20.83s
+8 stores group 3 average: wrong_answer, 14264 tokens, 63.11s
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false,"previous_errors":[{"code":429,"message":"Provider returned error","provider_name":"DeepInfra","raw":"google/gemma-3-12b-it is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok"}]}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+8 stores group 7 total: correct, 7365 tokens, 17.9s
+8 stores group 6 average: correct, 9705 tokens, 32.18s
+8 stores group 4 average: correct, 12909 tokens, 60.49s
+8 stores group 7 average: correct, 10008 tokens, 28.86s
+8 stores group 5 customer_totals: correct, 12683 tokens, 60.52s
