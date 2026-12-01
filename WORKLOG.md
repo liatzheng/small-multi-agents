@@ -1027,34 +1027,120 @@ Built on `tree_mergeable`, with four switches, none of which says how to do the 
 - A worker that wrote "REPORT:" with nothing after it counted as missing; it is now "(empty)".
 - At 2k tokens per store, two copies leave each worker about 415 output tokens against about 1160 for one copy, and on long plans up to 63 of 64 workers were cut off, while 19-34k of the 64k went unused in reserves. **Decision: run v2 without a budget for now** (10M tokens, so only the provider's 16k output cap applies), with the references rerun the same way.
 
-### No-budget results, main set, `results/ledger_v2/` (partial)
+### No-budget results, `results/ledger_v2/`
 
-Same 120 problems as the Haiku pilot. The no-budget `tree_mergeable` had not reached 32 stores when this was written.
+Same 120 problems per set as the Haiku pilot (groups 1-10). Everything 12B without a budget except the Haiku and 32k rows. Critical and charged tokens are medians.
+
+**Main set**
 
 | system | 4 | 8 | 16 | 32 | all | critical tokens | charged tokens |
 |---|---|---|---|---|---|---|---|
 | Haiku single, 32k | 1.00 | 1.00 | 0.92 | 0.57 | 0.87 | 706 | 2.0k |
-| team_v2, no budget | 0.93 | 0.80 | 0.57 | 0.47 | 0.69 | 1551 | 13.5k |
-| tree_mergeable, no budget (86 problems) | 0.87 | 0.88 | 0.48 | | 0.75 | 1250 | 8.5k |
+| correct plan, tree of 4 | 0.93 | 0.90 | 0.85 | 0.84 | 0.88 | 1036 | 8.4k |
+| correct plan + R (`reconstruct_R`) | 0.97 | 0.93 | 0.83 | 0.77 | 0.88 | 1130 | 12.0k |
+| team_v2 | 0.93 | 0.80 | 0.57 | 0.47 | 0.69 | 1551 | 13.5k |
+| team_v2 without R | 0.89 | 0.63 | 0.64 | 0.52 | 0.67 | 1299 | 8.9k |
+| team_v2 without C | 0.96 | 0.67 | 0.67 | 0.32 | 0.66 | 1830 | 14.3k |
+| team_v2 without F | 0.93 | 0.88 | 0.68 | 0.29 | 0.70 | 1709 | 15.3k |
+| tree_mergeable | 0.87 | 0.88 | 0.48 | 0.38 | 0.65 | 1550 | 11.3k |
+| 12B single | 0.91 | 0.64 | 0.17 | 0.05 | 0.44 | 620 | 1.7k |
 | tree_mergeable, 32k | 0.80 | 0.82 | 0.53 | 0.13 | 0.57 | 1340 | 12.1k |
-| 12B single, 32k | 0.96 | 0.72 | 0.28 | 0.11 | 0.52 | 668 | 1.7k |
 
-- team_v2 minus Haiku: -0.18 [-0.27, -0.10]. Minus the 32k leader team: +0.12 [+0.02, +0.23]. Minus the 12B single: +0.17 [+0.07, +0.29].
-- Against `tree_mergeable` without a budget, on the problems both have finished: +0.02 [-0.10, +0.12]. **So far the gain looks like the removed budget, not v2's features.**
-- Without a budget the two copies rarely disagree (median 0-1 disputed stores per problem), so the checker seldom runs, and the leader asked a question in 1 of 120 problems. No call reached the 16k output cap.
+**Merge set**
 
-### 27B leader over 12B workers, rerun with current prompts, main set, 32k
+| system | 4 | 8 | 16 | 32 | all | critical tokens | charged tokens |
+|---|---|---|---|---|---|---|---|
+| Haiku single, 32k | 1.00 | 0.93 | 0.87 | 0.60 | 0.85 | 796 | 2.0k |
+| correct plan, tree of 4 | 0.97 | 0.67 | 0.63 | 0.53 | 0.70 | 1404 | 9.2k |
+| correct plan + R | 0.97 | 0.77 | 0.53 | 0.60 | 0.72 | 1937 | 12.9k |
+| team_v2 | 0.97 | 0.77 | 0.70 | 0.50 | 0.73 | 2539 | 21.0k |
+| team_v2 without R | 0.90 | 0.77 | 0.53 | 0.50 | 0.68 | 1838 | 12.1k |
+| team_v2 without C | 0.93 | 0.87 | 0.77 | 0.57 | 0.78 | 2395 | 17.3k |
+| team_v2 without F | 0.90 | 0.87 | 0.70 | 0.63 | 0.78 | 2889 | 20.2k |
+| tree_mergeable | 0.87 | 0.80 | 0.73 | 0.50 | 0.72 | 1914 | 15.1k |
+| 12B single | 0.90 | 0.57 | 0.40 | 0.23 | 0.53 | 895 | 1.7k |
 
-| system | 4 | 8 | 16 | 32 | all |
-|---|---|---|---|---|---|
-| 27B leader, 12B team (`hierarchy_tree_trace`) | 0.88 | 0.68 | 0.47 | 0.03 | 0.51 |
-| 12B leader, 12B team | 0.84 | 0.71 | 0.63 | 0.14 | 0.58 |
-| 27B single | 0.93 | 0.88 | 0.38 | 0.19 | 0.59 |
+Paired bootstrap over (stores, group), 120 problems:
 
-The 27B leader is worse than the 12B leader, -0.07 [-0.12, -0.01], and than the 27B alone, -0.08 [-0.13, -0.03]. Its instructions are longer (median 1348 characters against 1065), consistent with failure mode 2: it collapses at 32 stores. This is a 27B leader under a 32k budget, not a 27B leader in general. The merge set and `tree_mergeable` with a 27B leader are still running.
+| comparison | main | merge |
+|---|---|---|
+| team_v2 - tree_mergeable | +0.04 [-0.04, +0.12] | +0.01 [-0.07, +0.08] |
+| team_v2 - without R | +0.02 [-0.06, +0.10] | +0.06 [-0.01, +0.12] |
+| team_v2 - without C | +0.04 [-0.06, +0.14] | -0.05 [-0.14, +0.04] |
+| team_v2 - without F | -0.01 [-0.09, +0.07] | -0.04 [-0.13, +0.04] |
+| team_v2 - correct plan | -0.19 [-0.29, -0.08] | +0.03 [-0.04, +0.12] |
+| team_v2 - 12B single | +0.25 [+0.13, +0.37] | +0.21 [+0.12, +0.29] |
+| team_v2 - Haiku | -0.18 [-0.27, -0.10] | -0.12 [-0.20, -0.03] |
+| best ablation - Haiku | -0.18 [-0.25, -0.11] (without F) | -0.07 [-0.16, +0.03] (without C or F) |
+| correct plan - Haiku | +0.01 [-0.08, +0.10] | -0.15 [-0.26, -0.03] |
+| correct plan + R - correct plan | +0.00 | +0.02 |
+
+Findings:
+
+1. **v2's features add nothing measurable.** Against `tree_mergeable` with the same unlimited budget it is +0.04 and +0.01, and no switch's ablation is clearly different from zero on either set. The earlier +0.12 over the 32k team was the removed budget.
+2. **R seldom fires.** The two copies disagree on a median of 0 (main) and 1 (merge) stores per problem, and adding R to the correct plan changes nothing (+0.00, +0.02). With the budget gone, slips are rare enough, or shared enough, that a second copy rarely sees a different answer.
+3. **F seldom fires.** The final agent asked a question in 0-4 of 120 problems in every variant.
+4. **Without a budget, the correct plan matches Haiku on the main set** (0.88 against 0.87, +0.01 [-0.08, +0.10]), at about 1.5x Haiku's critical path. The 12B workers are enough; the remaining main-set gap to Haiku is the plan.
+5. **On the merge set the plan is not the gap.** The self-planned teams equal or beat the correct plan (0.72-0.78 against 0.70), and the best are 0.07 short of Haiku with intervals that include zero. What remains is the merge step itself at 8-32 stores, which no plan removes (failure mode 3).
+6. **Haiku is about 4-10x cheaper in charged tokens and 1.5-3.5x shorter in critical path** than any team that comes near it. Haiku's 0.87 / 0.85 count its 23 filter-blocked problems as wrong.
+
+### 27B leader over 12B workers, rerun with current prompts, 32k
+
+Full sets, 360 problems each, in `results/ledger_{trace,merge}/gemma-3-12b-it_plan-gemma-3-27b-it/`.
+
+| set, system | 4 | 8 | 16 | 32 | 27B leader | 12B leader | difference |
+|---|---|---|---|---|---|---|---|
+| main, `hierarchy_tree_trace` | 0.88 / 0.84 | 0.68 / 0.71 | 0.47 / 0.63 | 0.03 / 0.14 | 0.51 | 0.58 | -0.07 [-0.12, -0.01] |
+| main, `tree_mergeable` | 0.88 / 0.86 | 0.72 / 0.79 | 0.52 / 0.52 | 0.03 / 0.13 | 0.54 | 0.58 | -0.04 [-0.09, +0.01] |
+| merge, `hierarchy_tree_trace` | 0.96 / 0.93 | 0.62 / 0.57 | 0.53 / 0.42 | 0.02 / 0.09 | 0.53 | 0.50 | +0.03 [-0.01, +0.07] |
+| merge, `tree_mergeable` | 0.86 / 0.94 | 0.79 / 0.71 | 0.64 / 0.64 | 0.00 / 0.04 | 0.57 | 0.59 | -0.01 [-0.06, +0.03] |
+
+Per-width cells are 27B leader / 12B leader. **A bigger leader does not help**: one clear loss and three differences near zero. On the main set the 27B leader is also worse than the 27B alone (0.59), -0.08 [-0.13, -0.03]. Its instructions are longer (median 1348 characters against 1065), consistent with failure mode 2, and every 27B-led team collapses at 32 stores. This is a 27B leader under a 32k budget, not a 27B leader in general.
+
+### The shape set with 8 rows per store, `results/ledger_shape8/`
+
+The 12-row shape set rerun with the intended 8 rows (fresh problems, 20 groups at 16 and 32 stores, 2k tokens per store, the same systems plus `tree_steps` and `tree_mergeable_steps`, whose leader is told to say how workers should break up long calculations).
+
+**Accuracy, 16 / 32 stores**
+
+| system | main | merge |
+|---|---|---|
+| 27B single agent | 0.38 / 0.17 | 0.43 / 0.35 |
+| 12B single agent | 0.22 / 0.10 | 0.48 / 0.32 |
+| correct plan, one merger | 0.70 / 0.30 | 0.50 / 0.47 |
+| correct plan, tree of 4 | 0.91 / 0.72 | 0.53 / 0.43 |
+| leader, one merger | 0.36 / 0.07 | 0.58 / 0.53 |
+| leader, tree of 4 | 0.62 / 0.43 | 0.47 / 0.45 |
+| leader rule only, tree of 4 | 0.50 / 0.31 | 0.57 / 0.42 |
+| leader rule + merger rule (`tree_mergeable`) | 0.57 / 0.39 | 0.70 / 0.52 |
+| leader told to break up steps (`tree_steps`) | 0.45 / 0.32 | 0.53 / 0.40 |
+| `tree_mergeable_steps` | 0.55 / 0.39 | 0.53 / 0.43 |
+| peers vote, tree of 4 | 0.47 / 0.34 | 0.38 / 0.38 |
+| CEO, managers, workers | 0.35 / 0.22 | 0.27 / 0.27 |
+
+**Paired bootstrap, 16 and 32 stores pooled**
+
+| comparison | main | merge | both |
+|---|---|---|---|
+| leader tree - 27B | +0.25 [+0.17, +0.34] | +0.07 [-0.01, +0.14] | +0.16 [+0.10, +0.22] |
+| `tree_mergeable` - 27B | +0.21 [+0.12, +0.31] | +0.22 [+0.12, +0.30] | +0.21 [+0.15, +0.28] |
+| `tree_mergeable` - leader tree | -0.04 [-0.14, +0.06] | +0.15 [+0.05, +0.25] | +0.05 [-0.02, +0.13] |
+| `tree_mergeable` - leader rule only | | +0.12 [+0.06, +0.18] | +0.10 [+0.04, +0.15] |
+| CEO - leader tree | -0.24 [-0.34, -0.16] | -0.19 [-0.29, -0.10] | -0.22 [-0.28, -0.15] |
+| peers - leader tree | -0.12 [-0.23, -0.01] | -0.07 [-0.17, +0.03] | -0.10 [-0.17, -0.03] |
+| correct plan: tree of 4 - one merger | +0.32 [+0.21, +0.42] | +0.00 [-0.09, +0.09] | +0.16 [+0.08, +0.23] |
+| leader: one merger - tree of 4 | | +0.10 [-0.01, +0.20] | -0.11 [-0.19, -0.03] |
+| `tree_steps` - leader tree | -0.14 [-0.24, -0.04] | +0.01 [-0.10, +0.12] | -0.07 [-0.14, +0.01] |
+| `tree_mergeable_steps` - `tree_mergeable` | -0.01 [-0.13, +0.10] | -0.12 [-0.23, -0.02] | -0.07 [-0.15, +0.01] |
+
+**What replicates from the 12-row set, and what does not:**
+
+1. **Replicates: a 12B team beats the 27B single agent where the single agent breaks**, by +0.16 to +0.21 pooled.
+2. **Replicates, and the strongest result: one planner is best.** A manager layer costs 0.22 and peers voting on the plan 0.10.
+3. **Replicates: shape matters for sums only.** A merge tree beats one merger by 0.32 on the main set with the correct plan and gains nothing on top, above, and distinct.
+4. **Partly replicates: the rules.** The merger rule helps on merge questions (+0.15 over the plain leader tree, +0.12 over the leader rule alone) but not on sums (-0.04). Its 12-row gain on sums came from 12-term additions at the workers, which 8-row stores do not have.
+5. **New: telling the leader to say how to break up calculations does not help**, and costs 0.14 on sums with the plain tree. Naming a method for the leader does not supply the method the 12-row diagnosis found missing.
 
 ### Open
 
-- No-budget queue: `tree_mergeable` at 32 stores, the correct plan, `reconstruct_R`, the 12B single, then the ablations `team_v2_noR`, `team_v2_noC`, `team_v2_noF`, on both sets.
-- 27B leader on the merge set; the 8-row replication of the shape set.
 - Check whether the two copies agree because they make the same slip, which would explain why R seldom fires.
