@@ -22,7 +22,8 @@ TOKENIZER_URL = ("https://huggingface.co/unsloth/gemma-3-4b-it/resolve/"
 SAMPLING = {"temperature": 1.0, "top_p": 0.95, "top_k": 64}
 # DeepInfra's standard Gemma endpoints accept at most this many completion tokens.
 MAX_OUTPUT = 16384
-RETRY_CODES = (408, 429, 500, 502, 503, 504)
+# 520-524 are Cloudflare's for an overloaded origin; DeepInfra returned them for hours on 11-30.
+RETRY_CODES = (408, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524)
 # urlopen's timeout bounds each socket read, not the whole response, and a run on 2026-11-28 sat
 # for 9 hours on connections that stayed open. A reply that takes longer than this is retried.
 REQUEST_DEADLINE = 900
@@ -64,8 +65,12 @@ class OpenRouterChat:
     def count(self, messages):
         # Gemma's chat template folds the system message into the first user turn.
         system, user = messages[0]["content"], messages[1]["content"]
-        text = (f"<bos><start_of_turn>user\n{system}\n\n{user.strip()}<end_of_turn>\n"
-                "<start_of_turn>model\n")
+        text = f"<bos><start_of_turn>user\n{system}\n\n{user.strip()}<end_of_turn>\n"
+        # A continued conversation, such as a worker asked a follow-up question.
+        for m in messages[2:]:
+            role = "model" if m["role"] == "assistant" else "user"
+            text += f"<start_of_turn>{role}\n{m['content'].strip()}<end_of_turn>\n"
+        text += "<start_of_turn>model\n"
         return len(self.tokenizer.encode(text, add_special_tokens=False).ids)
 
     def generate(self, requests):
