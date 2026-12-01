@@ -658,16 +658,17 @@ def reconstruct_steps(problem, instruction, items, cap, seed, calls, template=RE
 
 
 def merge_steps(problem, instruction, reports, budget, seed, calls, tree,
-                prompts=(RECONSTRUCT_PROMPT, MERGE_PROMPT), fan_in=FAN_IN):
+                prompts=(RECONSTRUCT_PROMPT, MERGE_PROMPT), fan_in=FAN_IN, per=1):
     """Merge worker reports in one reconstructor call, or in a tree of mergers when tree is set.
 
     Each tree level runs its mergers in parallel, and the budget left after the workers is
-    split evenly over the merge calls still to come.
+    split evenly over the merge calls still to come. per is the number of consecutive stores
+    each report covers.
     """
     def label(lo, hi):
         return f"Store {lo}" if lo == hi else f"Stores {lo}-{hi}"
 
-    items = [((i, i), r) for i, r in enumerate(reports, start=1)]
+    items = [(((i - 1) * per + 1, i * per), r) for i, r in enumerate(reports, start=1)]
     sizes, m = [], len(items)
     while tree and m > fan_in:
         m = math.ceil(m / fan_in)
