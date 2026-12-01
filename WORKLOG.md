@@ -979,3 +979,74 @@ Per set, the rule team beats the 27B by +0.13 [+0.04, +0.23] on main and +0.19 [
    - The leader's instruction asks for the total and says nothing about how to add (1 of 20 instructions mentions a method), so the trace sentence alone does not stop the slip at 12 terms.
 
    This is the clearest case so far of the gap between self-planned and correct plans being a missing working method in the plan.
+
+## 2026-11-30 night: swarm scaling against single agents at matched accuracy, `results/swarm/`
+
+### Goal
+
+Place a swarm and a single agent in the plane of Ord's "Swarm Scaling": x = cost ratio (swarm / single tokens), y = time ratio, both log scale. Ord's model puts a swarm of N at time ratio N^-lambda and cost ratio N^(1 - lambda), so lambda = 1 is perfect parallel speed-up at no extra cost and lambda = 0 is N times the cost for no speed-up. The comparison is at matched accuracy, and the swarm model stays fixed while the single agent varies, giving one curve per baseline.
+
+### Setup
+
+- **Problems:** 100 merge questions (`top_customer`, `above`, `distinct`) at 16 stores, 8 rows, `generate_ledger.py --seed 1130`, in `results/swarm/problems.jsonl`. An independent resolver agreed with all 100 answers. Merge questions, because the 12B single agent's accuracy on the main questions at 16 stores (0.16) left no range of a to compare over.
+- **Swarm:** Qwen3-14B with thinking off, `tree_mergeable` generalised to N workers holding 16/N consecutive stores each (`run_swarm.py`, `tree_steps`). N = 16 is `tree_mergeable` exactly. For N < 16 only the sentences saying what one worker sees change ("the ledgers of 4 stores"); nothing about how to work is added. Mergers group 4 reports, so N = 2 and 4 go straight to the reconstructor, N = 8 has one merge level and N = 16 has two. `merge_steps` in `run_ledger.py` gained `per=1` so a report covering several stores is labelled "Stores 1-4".
+- **Single agents:** the `single_agent_trace` prompt. Qwen3-14B, Qwen3-32B and Qwen3-30B-A3B, each with thinking off and on, plus Qwen3-235B-A22B-2507, which has no thinking switch. OpenRouter has no Qwen3 near 50B. Sampling follows the Qwen3 model cards: 0.6 / 0.95 / top-k 20 with thinking, 0.7 / 0.8 / 20 without.
+- **Seeds:** 16 per single agent, 3 per swarm size N = 2, 4, 8, 16. Seed index k uses sampling seeds from 42 + 1000k.
+- **No budget:** no agent is told one, and no call is capped below the endpoint's own limit. The only limit is a 200k-token safety limit per run, logged as `status: safety_limit` and counted as a failure.
+- **Provider:** DeepInfra fp8 priority endpoints through OpenRouter, no fallbacks. A smoke test confirmed that thinking off gives 0 reasoning tokens, that output tokens include the thinking tokens, and that the local Qwen token count matches the provider's to within 1 token.
+- **Equal load:** every job keeps 64 calls in flight (`--inflight`). A single agent runs 64 problems at once and a tree of N runs 64 / N, so both sides see the same provider load. The thinking-on jobs for a model start only after its no-thinking jobs finish.
+
+### Time measures
+
+The pilot below showed that wall time and ideal time can disagree by more than 2x, so each run now logs several measures (`run_swarm.py`, `TIME_MEASURES`). Calls are streamed, which gives each call's time to first token. Each call also records the calls it waited for: a merger waits for its own 4 workers, not the whole previous round.
+
+| measure | what it is |
+|---|---|
+| `wall_seconds` | stopwatch around the whole run |
+| `span_seconds` | first call sent to last reply received |
+| `round_seconds` | slowest call per round, summed (the old `critical_seconds`) |
+| `dag_seconds` | critical path through the dependency graph, measured call seconds |
+| `dag_call_seconds` | the same with failed attempts and retry waits |
+| `dag_decode_seconds` | the path with decoding time only |
+| `dag_first_token_seconds` | the path with time to first token only: queueing and reading the prompt |
+| `model_seconds` | the path with each call's latency predicted per model: fixed delay + cost per prompt token + cost per output token, fitted on serial calibration runs (`swarm_analysis.py`, `latency_fit`) |
+| `ideal_time` | Ord's ideal time: output tokens, longest call per round |
+| `dag_output_tokens`, `dag_tokens` | the critical path in output tokens, and in prompt plus output tokens |
+
+`model_seconds` removes load and provider noise but keeps real speed differences between models, so it is the measure meant for comparing different single agents. `ideal_time` counts tokens and cannot tell a 14B from a 235B.
+
+### Analysis (`swarm_analysis.py`)
+
+- **Matched accuracy:** a run's tokens or time to solve is its value if correct, infinity if not. A configuration solves a problem when most of its seeds are correct, valued at the median over the correct seeds. Q(a) is the a-quantile over the 100 problems, and the ratio point at accuracy a is (Q_tokens swarm / single, Q_time swarm / single).
+- **Equal seed counts:** the single agent's side uses a random 3 of its 16 seeds, redrawn inside the bootstrap, so both sides use 3 seeds.
+- **Analysis 1:** one curve per N for a from 0.20 to the lower final accuracy, smoothed over 10 levels, with a 90% band from 2000 problem resamples and the implied lambda at each a.
+- **Analysis 2:** ensembles of N = 1-16 simulated from the 16 seeds of the swarm's own model (majority vote; any-correct verifier with and without early stopping). These are compared with the measured tree at a = 0.3, 0.4 and 0.5, and lambda is fitted from time and from cost separately. The fit has no intercept against the same model, and one against a different single agent, whose ratio at N = 1 is not 1.
+- **Checks:** `test_swarm_analysis.py` (9 tests). On synthetic data built with lambda = 0.5, both analyses recover lambda = 0.50 ± 0.01. Ensembles of identical runs give lambda = 0. The latency fit recovers known coefficients and the right critical path.
+
+### Pilot on the existing one-seed Gemma logs (`swarm_pilot.py`, `figures/swarm_pilot/`)
+
+`tree_mergeable` 12B against `single_agent_trace` 12B and 27B, b32000, 90 problems per width. In these logs N is the number of stores, so each N is a different problem width; the fits mix swarm size with difficulty and are illustration only.
+
+- The swarm was slower than the single agent nearly everywhere. Merge set against the 12B at a = 0.3-0.5: 4-6x the tokens, 3-4x the wall time, 1.5-1.8x the ideal time at 4 and 8 stores, and 0.85-0.89x ideal time at 16 stores. Fitted lambda was negative for time and near 0-0.25 for cost.
+- **Wall time and ideal time disagreed by up to 2.4x** against the 12B (merge, 8 stores). The cause is not stragglers: in the median run the slowest worker was also the one with the most output. The cause is speed. On the same model and provider, single-agent calls decoded at 75-79 tokens/s and swarm worker calls at 38-45, because a swarm put many calls in flight at once. The swarm also pays the fixed cost of a call 3-4 times in sequence. Hence equal in-flight load, decode-only time and the fitted latency above.
+
+### Status at the time of writing
+
+Running in the background, with every job retrying under `--resume` (logs in `results/swarm/logs/`):
+
+1. Qwen3-14B no thinking: the single agent and the tree at N = 2, 4, 8, 16.
+2. The no-thinking single agents: 32B, 30B-A3B, 235B.
+3. Thinking-on single agents, each after its model's no-thinking jobs.
+4. Serial latency calibration, 20 problems per model and mode plus 5 serial N = 16 tree runs, into `results/swarm_calibration/`.
+
+Per-run accuracy over the first runs (mostly seed 0, so preliminary):
+
+| configuration | accuracy |
+|---|---|
+| 14B single | 0.66 |
+| tree N = 2 / 4 / 8 / 16 | 0.55 / 0.64 / 0.78 / 0.69 |
+| 32B single | 0.57 |
+| 30B-A3B single | 0.74 |
+| 235B single | 0.93 |
+
+No run had reached the safety limit, and about $1.35 had been spent. When the runs finish: report how far the time measures disagree before plotting, then draw the plots and write `RESULTS.md`.
