@@ -19,6 +19,10 @@ import matplotlib.pyplot as plt
 RESULTS = Path(__file__).parent / "results"
 TRACE = RESULTS / "ledger_trace/gemma-3-12b-it/b32000"
 NONE = RESULTS / "ledger_min/gemma-3-12b-it/b32000"
+NO_BUDGET = RESULTS / "ledger_v2/{}/gemma-3-12b-it/b10000000"
+HAIKU = RESULTS / "ledger_haiku/{}/claude-haiku-5.5/b32000/single_agent_trace.jsonl"
+SHAPE8 = RESULTS / "ledger_shape8"
+SETS = ("main", "merge")
 WIDTHS = (4, 8, 16, 32)
 QUESTIONS = (("total", "Total"), ("average", "Average"), ("customer_totals", "Customer totals"))
 
@@ -50,11 +54,15 @@ def keyed(rows):
 
 
 def bootstrap(series, draws=5000, seed=0):
-    """Means and 95% intervals for each named {key: accuracy} map, resampling (width, group)."""
+    """Means and 95% intervals for each named {key: accuracy} map, resampling (width, group).
+
+    Keys end in the question type; everything before it names the cluster, so keys may carry a
+    leading set name to pool question sets.
+    """
     keys = sorted(set.intersection(*(set(s) for s in series.values())))
     clusters = defaultdict(list)
     for k in keys:
-        clusters[k[:2]].append(k)
+        clusters[k[:-1]].append(k)
     names = sorted(clusters)
     rng = random.Random(seed)
     samples = defaultdict(list)
@@ -69,10 +77,10 @@ def bootstrap(series, draws=5000, seed=0):
     return out
 
 
-def by_width(rows, question):
+def by_width(rows, question=None):
     acc = defaultdict(list)
     for r in rows:
-        if r["question_type"] == question:
+        if question is None or r["question_type"] == question:
             acc[r["width"]].append(r["target_accuracy"])
     return [statistics.mean(acc[w]) for w in WIDTHS]
 
@@ -205,12 +213,158 @@ def time_accuracy(out):
     save(fig, out, "fig5_time", "Main set, 12B, 32k, show-your-work prompt, agents do every merge.")
 
 
+def accuracies(path, tag=()):
+    return {tag + (r["width"], r["group_id"], r["question_type"]): r["target_accuracy"] for r in load(path)}
+
+
+def shape8(name, model="gemma-3-12b-it"):
+    """One system on the 8-row shape set, both question sets, 16 stores at 32k and 32 at 64k."""
+    out = {}
+    for s in SETS:
+        for budget in ("b32000", "b64000"):
+            out |= accuracies(SHAPE8 / s / model / budget / f"{name}.jsonl", (s,))
+    return out
+
+
+def paired(a, b):
+    """Mean of a - b over shared problems, with its bootstrap interval."""
+    return bootstrap({"d": {k: a[k] - b[k] for k in set(a) & set(b)}})["d"]
+
+
+def hierarchies(out):
+    """Dot and interval per organisation, where the single agent breaks (16 and 32 stores)."""
+    order = [("hierarchy_tree_reconstruct_trace", "Correct plan, tree of mergers", ORACLE),
+             ("hierarchy_reconstruct_trace", "Correct plan, one merger", ORACLE),
+             ("tree_mergeable", "Leader, tree of mergers, merge rules", LEADER),
+             ("hierarchy_tree_trace", "Leader, tree of mergers", LEADER),
+             ("hierarchy_trace", "Leader, one merger", LEADER),
+             ("peers_tree_trace", "Peers vote on a plan, tree", LEADER),
+             ("hierarchy_ceo_trace", "Leader, managers, workers", LEADER),
+             ("27b", "27B single agent", SINGLE),
+             ("single_agent_trace", "12B single agent", SINGLE)]
+    series = {name: shape8("single_agent_trace", "gemma-3-27b-it") if name == "27b" else shape8(name)
+              for name, _, _ in order}
+    stats = bootstrap(series)
+    marker = {ORACLE: "^", LEADER: "s", SINGLE: "o"}
+    order.sort(key=lambda row: stats[row[0]][0])
+    fig, ax = plt.subplots(figsize=(7.2, 4.4))
+    for y, (key, label, color) in enumerate(order):
+        m, lo, hi = stats[key]
+        ax.plot([lo, hi], [y, y], color=color, linewidth=2, solid_capstyle="round")
+        ax.plot(m, y, marker[color], color=color, markersize=9, markeredgecolor=SURFACE, markeredgewidth=2)
+        ax.text(hi + 0.015, y, f"{m:.2f}", va="center", color=INK, fontsize=11)
+    ax.set_yticks(range(len(order)), [label for _, label, _ in order])
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlim(0, 1.0)
+    ax.set_ylim(-0.6, len(order) - 0.4)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("Accuracy (mean over 240 problems, 95% interval)")
+    ax.set_title("One 12B leader over a merge tree beats the 27B; extra planners cost accuracy")
+    save(fig, out, "fig6_hierarchies",
+         "8-row shape set: 16 stores at 32k and 32 stores at 64k tokens, both question sets, 20 groups. "
+         "Every agent is Gemma 3 12B unless named.")
+
+
+def against_haiku(out):
+    """Accuracy against stores with no token budget, beside Haiku 5.5 as one agent."""
+    lines = [("haiku", "Haiku 5.5 single agent", INK, "D", (4, 3)),
+             ("hierarchy_tree_reconstruct_trace", "12B team, correct plan", ORACLE, "^", None),
+             ("tree_mergeable", "12B team, leader's plan", LEADER, "s", None),
+             ("single_agent_trace", "12B single agent", SINGLE, "o", None)]
+    titles = {"main": "Totals, averages, per-customer totals",
+              "merge": "Top customer, above a threshold, distinct count"}
+    fig, axes = plt.subplots(1, 2, figsize=(9.0, 3.5), sharey=True)
+    for ax, s in zip(axes, SETS):
+        for name, label, color, mark, dashes in lines:
+            path = Path(str(HAIKU).format(s)) if name == "haiku" else Path(str(NO_BUDGET).format(s)) / f"{name}.jsonl"
+            ys = by_width(load(path))
+            ax.plot(range(4), ys, color=color, linewidth=2, marker=mark, markersize=7,
+                    markeredgecolor=SURFACE, markeredgewidth=1.5, label=label,
+                    **({"dashes": dashes} if dashes else {}))
+        ax.set_xticks(range(4), [str(w) for w in WIDTHS])
+        ax.set_xlabel("Stores")
+        ax.set_ylim(-0.03, 1.05)
+        ax.set_title(titles[s])
+    axes[0].set_ylabel("Accuracy")
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncol=4,
+               bbox_to_anchor=(0.5, 1.07))
+    fig.suptitle("Without a budget, 12B teams come near Haiku; on sums only with the correct plan",
+                 x=0.01, ha="left", y=1.13, fontsize=12, fontweight="bold", color=INK)
+    save(fig, out, "fig7_against_haiku",
+         "Groups 1-10, 30 problems per point. Gemma 3 12B with no token budget; Haiku 5.5 at 32k, "
+         "with its 23 filter-blocked problems counted wrong.")
+
+
+def interventions(out):
+    """Paired change in accuracy from each change to the team, both question sets pooled."""
+    def no_budget(name):
+        return {k: v for s in SETS for k, v in accuracies(Path(str(NO_BUDGET).format(s)) / f"{name}.jsonl", (s,)).items()}
+
+    def leader_32k(model):
+        # Both leader systems at 32k, keyed so the two systems on one problem share a cluster.
+        out = {}
+        for s, d in zip(SETS, ("ledger_trace", "ledger_merge")):
+            for name in ("hierarchy_tree_trace", "tree_mergeable"):
+                for (w, g, q), v in accuracies(RESULTS / d / model / "b32000" / f"{name}.jsonl").items():
+                    out[(s, w, g, (name, q))] = v
+        return out
+
+    tree = shape8("hierarchy_tree_trace")
+    sections = [
+        ("Organisation, vs leader over a merge tree (shape set)", [
+            ("Correct plan instead of the leader's", paired(shape8("hierarchy_tree_reconstruct_trace"), tree)),
+            ("Merge rules for leader and mergers", paired(shape8("tree_mergeable"), tree)),
+            ("Leader told to break up long steps", paired(shape8("tree_steps"), tree)),
+            ("Peers vote on the plan", paired(shape8("peers_tree_trace"), tree)),
+            ("One merger instead of a tree", paired(shape8("hierarchy_trace"), tree)),
+            ("A layer of managers", paired(shape8("hierarchy_ceo_trace"), tree))]),
+        ("Bigger leader (32k, all 4-32 stores)", [
+            ("27B leader instead of 12B", paired(leader_32k("gemma-3-12b-it_plan-gemma-3-27b-it"),
+                                                 leader_32k("gemma-3-12b-it")))]),
+        ("Harness v2 switches (no budget, 4-32 stores)", [
+            ("Two workers per store and a checker", paired(no_budget("team_v2"), no_budget("team_v2_noR"))),
+            ("Leader answers in its own thread", paired(no_budget("team_v2"), no_budget("team_v2_noC"))),
+            ("One round of questions to workers", paired(no_budget("team_v2"), no_budget("team_v2_noF"))),
+            ("All three together", paired(no_budget("team_v2"), no_budget("tree_mergeable")))])]
+    rows, headers = [], []
+    for header, items in sections:
+        headers.append((len(rows), header))
+        rows.append(None)
+        rows.extend(items)
+    fig, ax = plt.subplots(figsize=(7.6, 5.4))
+    ax.axvline(0, color=MUTED, linewidth=1)
+    ys = list(range(len(rows)))[::-1]
+    for y, row in zip(ys, rows):
+        if row is None:
+            continue
+        label, (m, lo, hi) = row
+        clear = lo > 0 or hi < 0
+        ax.plot([lo, hi], [y, y], color=INK2, linewidth=2, solid_capstyle="round")
+        ax.plot(m, y, "o", markersize=8, color=INK2, markeredgewidth=2,
+                markerfacecolor=INK2 if clear else SURFACE, markeredgecolor=INK2)
+        ax.text(hi + 0.015, y, f"{m:+.2f}", va="center", color=INK, fontsize=10.5)
+    for i, header in headers:
+        ax.text(-0.02, ys[i], header, transform=ax.get_yaxis_transform(), ha="right", va="center",
+                fontsize=10.5, fontweight="bold", color=INK)
+    ax.set_yticks([y for y, row in zip(ys, rows) if row], [row[0] for row in rows if row])
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlim(-0.35, 0.3)
+    ax.set_ylim(-0.6, len(rows) - 0.4)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("Change in accuracy (paired, 95% interval; filled where it excludes zero)")
+    ax.set_title("Only a better plan and a merge tree help; more planners, checks, or a bigger leader do not")
+    save(fig, out, "fig8_interventions",
+         "All Gemma 3 12B except the 27B leader. Both question sets pooled. Intervals are a paired "
+         "cluster bootstrap over (set, stores, group).")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, default=Path(__file__).parent / "figures")
     args = parser.parse_args()
     args.out.mkdir(exist_ok=True)
-    for draw in (headline, width_panels, trace_ablation, where_lost, time_accuracy):
+    for draw in (headline, width_panels, trace_ablation, where_lost, time_accuracy, hierarchies,
+                 against_haiku, interventions):
         draw(args.out)
         print("drew", draw.__name__)
 

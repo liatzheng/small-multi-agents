@@ -1,0 +1,453 @@
+=== tree_split_notrace/qwen3-14b/off N=16 seed 0, 100 problems
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g2-top_customer: wrong_answer, 10913 tokens, 15.05s wall, 14.63s critical path, 392 ideal
+w16-g1-top_customer: correct, 11565 tokens, 15.32s wall, 14.09s critical path, 422 ideal
+w16-g1-distinct: correct, 9611 tokens, 15.48s wall, 15.47s critical path, 399 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g2-distinct: wrong_answer, 9112 tokens, 14.75s wall, 14.73s critical path, 397 ideal
+w16-g3-top_customer: correct, 11299 tokens, 14.8s wall, 14.78s critical path, 409 ideal
+w16-g3-distinct: wrong_answer, 8859 tokens, 15.0s wall, 14.98s critical path, 383 ideal
+w16-g4-top_customer: correct, 11135 tokens, 17.72s wall, 17.7s critical path, 422 ideal
+Retrying in 1s after TimeoutError()
+Retrying in 1s after TimeoutError()
+Retrying in 1s after TimeoutError()
+w16-g3-above: correct, 10413 tokens, 912.07s wall, 11.2s critical path, 438 ideal
+w16-g4-distinct: wrong_answer, 8061 tokens, 6.43s wall, 6.42s critical path, 285 ideal
+w16-g5-top_customer: wrong_answer, 11372 tokens, 8.98s wall, 8.95s critical path, 389 ideal
+w16-g5-above: wrong_answer, 10177 tokens, 8.85s wall, 8.81s critical path, 344 ideal
+Retrying in 1s after TimeoutError()
+w16-g5-distinct: wrong_answer, 8352 tokens, 8.45s wall, 8.43s critical path, 351 ideal
+w16-g4-above: wrong_answer, 10565 tokens, 914.59s wall, 13.96s critical path, 425 ideal
+w16-g6-top_customer: correct, 11522 tokens, 9.95s wall, 9.92s critical path, 381 ideal
+w16-g6-above: correct, 10202 tokens, 10.57s wall, 10.53s critical path, 321 ideal
+w16-g6-distinct: correct, 9182 tokens, 12.01s wall, 12.01s critical path, 356 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g7-top_customer: wrong_answer, 12125 tokens, 15.46s wall, 15.44s critical path, 477 ideal
+w16-g7-distinct: wrong_answer, 9091 tokens, 10.51s wall, 10.5s critical path, 401 ideal
+w16-g8-top_customer: wrong_answer, 11090 tokens, 12.28s wall, 12.24s critical path, 417 ideal
+w16-g7-above: correct, 46858 tokens, 810.91s wall, 810.88s critical path, 36646 ideal
+Retrying in 2s after TimeoutError()
+w16-g8-distinct: wrong_answer, 8579 tokens, 9.95s wall, 9.94s critical path, 362 ideal
+Retrying in 2s after TimeoutError()
+w16-g9-top_customer: correct, 11391 tokens, 12.35s wall, 12.33s critical path, 411 ideal
+w16-g8-above: wrong_answer, 46720 tokens, 814.4s wall, 814.37s critical path, 36658 ideal
+w16-g9-above: wrong_answer, 10541 tokens, 11.49s wall, 11.46s critical path, 390 ideal
+w16-g9-distinct: wrong_answer, 8644 tokens, 8.24s wall, 8.23s critical path, 323 ideal
+w16-g10-top_customer: wrong_answer, 11908 tokens, 13.26s wall, 13.23s critical path, 425 ideal
+w16-g10-above: wrong_answer, 10391 tokens, 8.92s wall, 8.9s critical path, 418 ideal
+w16-g10-distinct: wrong_answer, 8616 tokens, 8.94s wall, 8.93s critical path, 317 ideal
+w16-g11-top_customer: correct, 11311 tokens, 10.43s wall, 10.41s critical path, 401 ideal
+w16-g11-above: wrong_answer, 10435 tokens, 9.08s wall, 9.06s critical path, 354 ideal
+w16-g11-distinct: wrong_answer, 8728 tokens, 8.48s wall, 8.45s critical path, 338 ideal
+w16-g12-top_customer: correct, 11107 tokens, 8.72s wall, 8.7s critical path, 380 ideal
+w16-g12-distinct: wrong_answer, 9152 tokens, 9.23s wall, 9.22s critical path, 408 ideal
+w16-g13-top_customer: correct, 11576 tokens, 11.56s wall, 11.53s critical path, 542 ideal
+w16-g1-above: wrong_answer, 46837 tokens, 2375.18s wall, 572.13s critical path, 36655 ideal
+w16-g13-distinct: correct, 8488 tokens, 7.67s wall, 7.63s critical path, 349 ideal
+w16-g14-top_customer: correct, 11667 tokens, 10.33s wall, 10.3s critical path, 454 ideal
+w16-g14-above: wrong_answer, 10580 tokens, 10.83s wall, 10.81s critical path, 393 ideal
+w16-g14-distinct: wrong_answer, 9340 tokens, 9.03s wall, 9.0s critical path, 377 ideal
+w16-g12-above: wrong_answer, 46643 tokens, 655.44s wall, 655.41s critical path, 36643 ideal
+w16-g15-above: wrong_answer, 10430 tokens, 14.53s wall, 14.5s critical path, 395 ideal
+w16-g15-distinct: wrong_answer, 9016 tokens, 25.85s wall, 25.83s critical path, 368 ideal
+w16-g16-top_customer: wrong_answer, 11310 tokens, 10.28s wall, 10.26s critical path, 411 ideal
+w16-g2-above: wrong_answer, 46417 tokens, 2575.46s wall, 772.42s critical path, 36654 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g16-distinct: correct, 8245 tokens, 10.15s wall, 8.94s critical path, 325 ideal
+w16-g13-above: wrong_answer, 48168 tokens, 790.78s wall, 790.75s critical path, 36653 ideal
+w16-g15-top_customer: correct, 47311 tokens, 683.54s wall, 683.51s critical path, 36620 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g17-distinct: wrong_answer, 8017 tokens, 7.78s wall, 7.75s critical path, 319 ideal
+w16-g18-top_customer: wrong_answer, 11213 tokens, 9.56s wall, 9.55s critical path, 376 ideal
+w16-g18-above: correct, 10645 tokens, 11.12s wall, 11.1s critical path, 426 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g18-distinct: correct, 8757 tokens, 9.75s wall, 8.69s critical path, 335 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g19-top_customer: correct, 11185 tokens, 9.47s wall, 9.46s critical path, 399 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g19-above: wrong_answer, 10436 tokens, 10.18s wall, 8.81s critical path, 359 ideal
+w16-g19-distinct: correct, 8906 tokens, 9.89s wall, 9.87s critical path, 362 ideal
+w16-g20-top_customer: wrong_answer, 11899 tokens, 10.49s wall, 10.46s critical path, 409 ideal
+w16-g20-above: wrong_answer, 11088 tokens, 11.0s wall, 10.97s critical path, 391 ideal
+w16-g20-distinct: correct, 9354 tokens, 10.9s wall, 10.88s critical path, 383 ideal
+w16-g21-top_customer: correct, 11354 tokens, 10.62s wall, 10.59s critical path, 406 ideal
+w16-g21-above: wrong_answer, 11005 tokens, 15.18s wall, 15.15s critical path, 537 ideal
+w16-g21-distinct: wrong_answer, 8391 tokens, 8.43s wall, 8.41s critical path, 336 ideal
+w16-g22-top_customer: correct, 10984 tokens, 10.75s wall, 10.72s critical path, 399 ideal
+w16-g22-above: correct, 10280 tokens, 10.79s wall, 10.76s critical path, 377 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g22-distinct: wrong_answer, 8522 tokens, 8.82s wall, 8.8s critical path, 308 ideal
+w16-g23-top_customer: wrong_answer, 11348 tokens, 10.81s wall, 10.78s critical path, 409 ideal
+w16-g23-above: wrong_answer, 10488 tokens, 10.1s wall, 10.09s critical path, 399 ideal
+w16-g23-distinct: wrong_answer, 9521 tokens, 11.53s wall, 11.52s critical path, 424 ideal
+w16-g24-top_customer: wrong_answer, 11951 tokens, 13.27s wall, 13.25s critical path, 533 ideal
+w16-g17-top_customer: wrong_answer, 47644 tokens, 712.05s wall, 712.04s critical path, 36586 ideal
+w16-g24-distinct: wrong_answer, 9166 tokens, 9.77s wall, 9.76s critical path, 372 ideal
+w16-g25-top_customer: wrong_answer, 11587 tokens, 10.74s wall, 10.72s critical path, 416 ideal
+w16-g25-above: wrong_answer, 10636 tokens, 9.11s wall, 9.08s critical path, 370 ideal
+w16-g25-distinct: correct, 8925 tokens, 10.27s wall, 10.25s critical path, 375 ideal
+w16-g26-top_customer: wrong_answer, 11560 tokens, 10.89s wall, 10.86s critical path, 456 ideal
+w16-g26-above: wrong_answer, 11052 tokens, 9.77s wall, 9.76s critical path, 379 ideal
+w16-g26-distinct: correct, 9418 tokens, 12.58s wall, 12.56s critical path, 417 ideal
+w16-g27-top_customer: correct, 11764 tokens, 11.72s wall, 11.69s critical path, 435 ideal
+w16-g16-above: wrong_answer, 119639 tokens, 889.43s wall, 889.36s critical path, 36651 ideal
+w16-g27-distinct: correct, 9105 tokens, 10.94s wall, 10.92s critical path, 362 ideal
+w16-g28-top_customer: wrong_answer, 12004 tokens, 12.58s wall, 12.56s critical path, 431 ideal
+w16-g28-above: correct, 10898 tokens, 13.82s wall, 13.8s critical path, 481 ideal
+w16-g28-distinct: correct, 9592 tokens, 11.93s wall, 11.9s critical path, 413 ideal
+w16-g17-above: wrong_answer, 47082 tokens, 893.36s wall, 893.33s critical path, 36614 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+Retrying in 1s after TimeoutError()
+Retrying in 1s after TimeoutError()
+Retrying in 1s after TimeoutError()
+Retrying in 1s after TimeoutError()
+Retrying in 1s after TimeoutError()
+Retrying in 1s after TimeoutError()
+Retrying in 1s after TimeoutError()
+Retrying in 2s after TimeoutError()
+Retrying in 2s after TimeoutError()
+Retrying in 2s after TimeoutError()
+Retrying in 2s after TimeoutError()
+Retrying in 2s after TimeoutError()
+Retrying in 2s after TimeoutError()
+w16-g29-above: correct, 46981 tokens, 1797.26s wall, 896.22s critical path, 36671 ideal
+w16-g29-distinct: wrong_answer, 8992 tokens, 9.93s wall, 9.91s critical path, 336 ideal
+w16-g30-top_customer: wrong_answer, 11510 tokens, 12.79s wall, 12.77s critical path, 531 ideal
+Retrying in 4s after TimeoutError()
+Retrying in 4s after TimeoutError()
+Retrying in 4s after TimeoutError()
+Retrying in 4s after TimeoutError()
+Retrying in 4s after TimeoutError()
+Retrying in 4s after TimeoutError()
+w16-g29-top_customer: correct, 11830 tokens, 2721.51s wall, 14.41s critical path, 521 ideal
+w16-g30-distinct: wrong_answer, 9476 tokens, 10.42s wall, 10.4s critical path, 392 ideal
+w16-g31-top_customer: wrong_answer, 12313 tokens, 19.78s wall, 19.75s critical path, 934 ideal
+w16-g31-above: wrong_answer, 10545 tokens, 9.56s wall, 9.55s critical path, 374 ideal
+w16-g31-distinct: correct, 8961 tokens, 8.4s wall, 8.4s critical path, 328 ideal
+w16-g32-top_customer: correct, 11770 tokens, 10.88s wall, 10.85s critical path, 429 ideal
+Retrying in 1s after TimeoutError()
+Retrying in 1s after TimeoutError()
+w16-g32-above: wrong_answer, 11216 tokens, 13.01s wall, 12.98s critical path, 502 ideal
+w16-g32-distinct: correct, 9539 tokens, 12.69s wall, 12.68s critical path, 374 ideal
+w16-g33-top_customer: correct, 11471 tokens, 13.74s wall, 13.71s critical path, 396 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g33-above: correct, 10457 tokens, 12.62s wall, 11.36s critical path, 376 ideal
+Retrying in 8s after TimeoutError()
+Retrying in 8s after TimeoutError()
+Retrying in 8s after TimeoutError()
+Retrying in 8s after TimeoutError()
+Retrying in 8s after TimeoutError()
+Retrying in 2s after TimeoutError()
+Retrying in 1s after TimeoutError()
+w16-g33-distinct: wrong_answer, 10082 tokens, 914.56s wall, 13.66s critical path, 439 ideal
+w16-g34-top_customer: correct, 11496 tokens, 16.94s wall, 16.9s critical path, 485 ideal
+Retrying in 16s after TimeoutError()
+Retrying in 16s after TimeoutError()
+Retrying in 16s after TimeoutError()
+Retrying in 16s after TimeoutError()
+Retrying in 16s after TimeoutError()
+Retrying in 4s after TimeoutError()
+Retrying in 32s after TimeoutError()
+Retrying in 32s after TimeoutError()
+Retrying in 32s after TimeoutError()
+Retrying in 32s after TimeoutError()
+Retrying in 32s after TimeoutError()
+Retrying in 8s after TimeoutError()
+Retrying in 60s after TimeoutError()
+Retrying in 60s after TimeoutError()
+Retrying in 60s after TimeoutError()
+Retrying in 60s after TimeoutError()
+Retrying in 16s after TimeoutError()
+Retrying in 60s after TimeoutError()
+Retrying in 60s after TimeoutError()
+Retrying in 60s after TimeoutError()
+Retrying in 60s after TimeoutError()
+Retrying in 32s after TimeoutError()
+Traceback (most recent call last):
+  File "/Users/natalia_mac/small-multi-agents/run_swarm.py", line 520, in <module>
+    main()
+    ~~~~^^
+  File "/Users/natalia_mac/small-multi-agents/run_swarm.py", line 508, in main
+    r = future.result()
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/Users/natalia_mac/small-multi-agents/run_swarm.py", line 503, in solve
+    return run_limited(steps, chat, p, args.safety_limit)
+  File "/Users/natalia_mac/small-multi-agents/run_swarm.py", line 400, in run_limited
+    replies = chat.generate(requests)
+  File "/Users/natalia_mac/small-multi-agents/run_wide.py", line 77, in generate
+    return list(self.pool.map(self.call, requests))
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/Users/natalia_mac/small-multi-agents/run_swarm.py", line 301, in call
+    data, seconds, first, retries = self.post_stream(body)
+                                    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/natalia_mac/small-multi-agents/run_swarm.py", line 269, in post_stream
+    raise RuntimeError(f"OpenRouter failed 8 times; last error: {problem}")
+RuntimeError: OpenRouter failed 8 times; last error: TimeoutError()
+tree_split_notrace_qwen3-14b_off_n16 crashed, resuming in 60s (try 1)
+Resuming after 97 finished problems in results/swarm/tree_split_notrace/qwen3-14b_off/n16/seed0.jsonl
+=== tree_split_notrace/qwen3-14b/off N=16 seed 0, 3 problems
+Retrying in 1s after {"code": 422, "message": "Upstream error from DeepInfra: Exception: 1 validation error for OpenAICompletionStreamOut\nchoices.0.finish_reason\n  Input should be 'stop', 'length', 'tool_calls', 'content_filter' or 'malformed_function_call' [type=enum, input_value='abort', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/enum", "metadata": {"error_type": "unprocessable"}}
+Retrying in 1s after {"code": 422, "message": "Upstream error from DeepInfra: Exception: 1 validation error for OpenAICompletionStreamOut\nchoices.0.finish_reason\n  Input should be 'stop', 'length', 'tool_calls', 'content_filter' or 'malformed_function_call' [type=enum, input_value='abort', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/enum", "metadata": {"error_type": "unprocessable"}}
+Retrying in 1s after TimeoutError()
+Retrying in 1s after TimeoutError()
+Retrying in 2s after TimeoutError()
+Retrying in 2s after TimeoutError()
+Retrying in 2s after TimeoutError()
+Retrying in 2s after TimeoutError()
+Retrying in 4s after TimeoutError()
+Retrying in 4s after TimeoutError()
+Retrying in 4s after TimeoutError()
+Retrying in 4s after TimeoutError()
+Retrying in 8s after TimeoutError()
+Retrying in 8s after TimeoutError()
+Retrying in 8s after {"code": 503, "message": "Upstream error from DeepInfra: server is shutting down, please retry", "metadata": {"error_type": "provider_overloaded"}}
+Retrying in 8s after {"code": 503, "message": "Upstream error from DeepInfra: server is shutting down, please retry", "metadata": {"error_type": "provider_overloaded"}}
+Retrying in 16s after TimeoutError()
+Retrying in 16s after TimeoutError()
+Retrying in 16s after TimeoutError()
+Retrying in 16s after TimeoutError()
+Retrying in 32s after TimeoutError()
+Retrying in 32s after TimeoutError()
+Retrying in 32s after TimeoutError()
+Retrying in 32s after TimeoutError()
+Retrying in 60s after TimeoutError()
+Retrying in 60s after TimeoutError()
+--- relaunch with --request-deadline 2400 Tue Dec  1 04:10:00 EST 2026
+Resuming after 97 finished problems in results/swarm/tree_split_notrace/qwen3-14b_off/n16/seed0.jsonl
+=== tree_split_notrace/qwen3-14b/off N=16 seed 0, 3 problems
+w16-g30-above: correct, 10582 tokens, 10.75s wall, 10.72s critical path, 365 ideal
+w16-g27-above: correct, 83951 tokens, 890.84s wall, 890.81s critical path, 36584 ideal
+w16-g24-above: wrong_answer, 46890 tokens, 892.63s wall, 892.61s critical path, 36649 ideal
+=== tree_split_notrace/qwen3-14b/off N=16 seed 1, 100 problems
+w16-g1-distinct: correct, 9413 tokens, 9.53s wall, 9.5s critical path, 395 ideal
+w16-g1-above: wrong_answer, 10432 tokens, 9.74s wall, 9.71s critical path, 378 ideal
+w16-g2-top_customer: wrong_answer, 11575 tokens, 11.12s wall, 11.1s critical path, 458 ideal
+w16-g2-above: wrong_answer, 10219 tokens, 10.04s wall, 10.01s critical path, 376 ideal
+w16-g2-distinct: wrong_answer, 9886 tokens, 11.01s wall, 10.97s critical path, 399 ideal
+w16-g3-top_customer: wrong_answer, 11210 tokens, 10.7s wall, 10.67s critical path, 417 ideal
+w16-g1-top_customer: wrong_answer, 12936 tokens, 21.86s wall, 21.85s critical path, 902 ideal
+w16-g3-above: wrong_answer, 10487 tokens, 9.39s wall, 9.36s critical path, 384 ideal
+w16-g3-distinct: wrong_answer, 9005 tokens, 10.49s wall, 10.47s critical path, 387 ideal
+w16-g4-above: wrong_answer, 10666 tokens, 11.2s wall, 11.18s critical path, 418 ideal
+w16-g4-top_customer: correct, 11885 tokens, 11.27s wall, 11.25s critical path, 427 ideal
+w16-g4-distinct: wrong_answer, 7952 tokens, 8.11s wall, 8.08s critical path, 302 ideal
+w16-g5-above: wrong_answer, 10444 tokens, 9.23s wall, 9.21s critical path, 394 ideal
+w16-g5-distinct: wrong_answer, 8595 tokens, 9.79s wall, 9.77s critical path, 373 ideal
+w16-g6-top_customer: correct, 11809 tokens, 10.75s wall, 10.73s critical path, 442 ideal
+w16-g6-distinct: correct, 8394 tokens, 8.87s wall, 8.85s critical path, 331 ideal
+w16-g6-above: correct, 10796 tokens, 10.26s wall, 10.26s critical path, 377 ideal
+w16-g7-top_customer: wrong_answer, 11642 tokens, 10.68s wall, 10.63s critical path, 460 ideal
+w16-g7-distinct: correct, 9567 tokens, 10.25s wall, 10.22s critical path, 381 ideal
+w16-g8-top_customer: wrong_answer, 11772 tokens, 11.03s wall, 10.99s critical path, 429 ideal
+w16-g8-above: correct, 10438 tokens, 10.79s wall, 10.78s critical path, 390 ideal
+w16-g8-distinct: wrong_answer, 8876 tokens, 8.78s wall, 8.75s critical path, 355 ideal
+w16-g9-top_customer: correct, 11245 tokens, 10.14s wall, 10.11s critical path, 374 ideal
+w16-g9-above: wrong_answer, 10383 tokens, 9.37s wall, 9.34s critical path, 349 ideal
+w16-g9-distinct: wrong_answer, 8200 tokens, 7.88s wall, 7.85s critical path, 280 ideal
+w16-g10-top_customer: wrong_answer, 11377 tokens, 9.9s wall, 9.88s critical path, 389 ideal
+w16-g10-above: correct, 10594 tokens, 9.74s wall, 9.71s critical path, 426 ideal
+w16-g10-distinct: correct, 8899 tokens, 9.76s wall, 9.72s critical path, 370 ideal
+w16-g11-top_customer: correct, 11808 tokens, 10.1s wall, 10.08s critical path, 421 ideal
+w16-g11-above: wrong_answer, 10852 tokens, 8.94s wall, 8.92s critical path, 373 ideal
+w16-g11-distinct: wrong_answer, 8947 tokens, 8.95s wall, 8.94s critical path, 333 ideal
+w16-g12-top_customer: correct, 11791 tokens, 10.23s wall, 10.23s critical path, 425 ideal
+w16-g12-distinct: wrong_answer, 8920 tokens, 9.95s wall, 9.93s critical path, 373 ideal
+w16-g5-top_customer: wrong_answer, 47830 tokens, 903.35s wall, 903.32s critical path, 36641 ideal
+w16-g7-above: wrong_answer, 47073 tokens, 909.2s wall, 909.16s critical path, 36651 ideal
+w16-g13-distinct: correct, 8993 tokens, 11.8s wall, 11.77s critical path, 357 ideal
+w16-g14-top_customer: correct, 11294 tokens, 14.17s wall, 14.16s critical path, 399 ideal
+w16-g14-above: correct, 10903 tokens, 12.84s wall, 12.81s critical path, 393 ideal
+w16-g14-distinct: correct, 9938 tokens, 12.28s wall, 12.25s critical path, 416 ideal
+w16-g13-top_customer: correct, 47425 tokens, 1031.43s wall, 1031.39s critical path, 36654 ideal
+w16-g12-above: wrong_answer, 82889 tokens, 1052.81s wall, 1052.8s critical path, 36617 ideal
+w16-g15-above: wrong_answer, 10484 tokens, 14.2s wall, 14.17s critical path, 366 ideal
+w16-g15-distinct: wrong_answer, 9230 tokens, 12.5s wall, 12.49s critical path, 375 ideal
+w16-g16-top_customer: correct, 11172 tokens, 14.34s wall, 14.32s critical path, 407 ideal
+w16-g16-distinct: correct, 9038 tokens, 11.01s wall, 10.98s critical path, 368 ideal
+w16-g17-top_customer: wrong_answer, 11959 tokens, 41.87s wall, 41.82s critical path, 451 ideal
+w16-g17-above: wrong_answer, 10918 tokens, 12.86s wall, 12.84s critical path, 400 ideal
+w16-g17-distinct: correct, 9150 tokens, 11.66s wall, 11.64s critical path, 353 ideal
+w16-g18-top_customer: correct, 11323 tokens, 14.66s wall, 14.62s critical path, 405 ideal
+w16-g18-above: wrong_answer, 10327 tokens, 20.97s wall, 20.93s critical path, 387 ideal
+w16-g18-distinct: wrong_answer, 8759 tokens, 18.01s wall, 17.98s critical path, 397 ideal
+w16-g19-top_customer: correct, 11463 tokens, 16.31s wall, 16.3s critical path, 452 ideal
+Retrying in 1s after {"code": 422, "message": "Upstream error from DeepInfra: Exception: 1 validation error for OpenAICompletionStreamOut\nchoices.0.finish_reason\n  Input should be 'stop', 'length', 'tool_calls', 'content_filter' or 'malformed_function_call' [type=enum, input_value='abort', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/enum", "metadata": {"error_type": "unprocessable"}}
+w16-g13-above: wrong_answer, 46597 tokens, 1099.8s wall, 1099.76s critical path, 36664 ideal
+w16-g19-distinct: correct, 8912 tokens, 14.51s wall, 14.48s critical path, 383 ideal
+w16-g20-top_customer: wrong_answer, 11904 tokens, 14.57s wall, 14.53s critical path, 429 ideal
+w16-g20-above: wrong_answer, 10947 tokens, 12.48s wall, 12.46s critical path, 385 ideal
+w16-g20-distinct: correct, 9284 tokens, 12.76s wall, 12.73s critical path, 386 ideal
+w16-g21-top_customer: correct, 11655 tokens, 12.62s wall, 12.61s critical path, 402 ideal
+w16-g21-above: wrong_answer, 10557 tokens, 14.46s wall, 14.44s critical path, 377 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g21-distinct: wrong_answer, 8858 tokens, 11.71s wall, 11.69s critical path, 351 ideal
+w16-g22-top_customer: wrong_answer, 11306 tokens, 14.9s wall, 14.88s critical path, 446 ideal
+w16-g22-above: wrong_answer, 10573 tokens, 13.48s wall, 13.46s critical path, 388 ideal
+w16-g22-distinct: wrong_answer, 8763 tokens, 11.99s wall, 11.96s critical path, 375 ideal
+w16-g23-top_customer: wrong_answer, 11375 tokens, 12.5s wall, 12.48s critical path, 404 ideal
+w16-g16-above: wrong_answer, 83324 tokens, 1115.0s wall, 1114.97s critical path, 36650 ideal
+w16-g23-distinct: wrong_answer, 8979 tokens, 17.17s wall, 17.13s critical path, 361 ideal
+w16-g24-top_customer: wrong_answer, 11686 tokens, 24.45s wall, 24.4s critical path, 428 ideal
+w16-g19-above: wrong_answer, 83012 tokens, 1116.72s wall, 1116.7s critical path, 36627 ideal
+w16-g24-distinct: wrong_answer, 9313 tokens, 14.31s wall, 14.27s critical path, 381 ideal
+w16-g25-top_customer: wrong_answer, 12303 tokens, 21.01s wall, 20.99s critical path, 622 ideal
+w16-g15-top_customer: correct, 48137 tokens, 1496.98s wall, 1131.39s critical path, 36652 ideal
+w16-g25-above: wrong_answer, 10706 tokens, 23.28s wall, 23.28s critical path, 374 ideal
+w16-g25-distinct: correct, 8999 tokens, 16.86s wall, 16.83s critical path, 350 ideal
+w16-g26-top_customer: correct, 11750 tokens, 13.65s wall, 13.64s critical path, 419 ideal
+w16-g26-above: wrong_answer, 10852 tokens, 16.7s wall, 16.67s critical path, 392 ideal
+w16-g26-distinct: wrong_answer, 8686 tokens, 13.76s wall, 13.73s critical path, 342 ideal
+w16-g27-top_customer: wrong_answer, 11729 tokens, 13.63s wall, 13.6s critical path, 443 ideal
+w16-g27-distinct: correct, 8530 tokens, 3.99s wall, 3.98s critical path, 339 ideal
+w16-g28-top_customer: wrong_answer, 12889 tokens, 10.02s wall, 10.0s critical path, 570 ideal
+w16-g28-above: correct, 10935 tokens, 5.44s wall, 5.4s critical path, 387 ideal
+w16-g28-distinct: correct, 8810 tokens, 4.66s wall, 4.62s critical path, 346 ideal
+w16-g29-top_customer: correct, 11999 tokens, 8.77s wall, 8.75s critical path, 507 ideal
+w16-g29-above: wrong_answer, 10499 tokens, 7.48s wall, 7.45s critical path, 420 ideal
+w16-g29-distinct: wrong_answer, 9353 tokens, 7.64s wall, 7.63s critical path, 375 ideal
+w16-g30-top_customer: wrong_answer, 11816 tokens, 9.22s wall, 9.19s critical path, 439 ideal
+w16-g23-above: wrong_answer, 46914 tokens, 921.18s wall, 921.14s critical path, 36671 ideal
+w16-g30-distinct: wrong_answer, 10050 tokens, 13.44s wall, 13.41s critical path, 461 ideal
+w16-g27-above: wrong_answer, 47340 tokens, 570.91s wall, 570.89s critical path, 36679 ideal
+w16-g31-top_customer: wrong_answer, 11734 tokens, 12.81s wall, 12.78s critical path, 430 ideal
+w16-g31-above: wrong_answer, 10583 tokens, 11.35s wall, 11.32s critical path, 363 ideal
+w16-g31-distinct: correct, 8664 tokens, 14.76s wall, 14.73s critical path, 374 ideal
+w16-g32-top_customer: wrong_answer, 12011 tokens, 61.49s wall, 61.46s critical path, 448 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g30-above: wrong_answer, 47010 tokens, 594.73s wall, 594.71s critical path, 36655 ideal
+w16-g32-distinct: wrong_answer, 9475 tokens, 70.23s wall, 69.77s critical path, 457 ideal
+w16-g33-top_customer: wrong_answer, 11825 tokens, 55.38s wall, 55.34s critical path, 553 ideal
+w16-g24-above: wrong_answer, 46653 tokens, 974.5s wall, 974.48s critical path, 36619 ideal
+w16-g33-above: correct, 10485 tokens, 264.35s wall, 264.32s critical path, 365 ideal
+w16-g33-distinct: wrong_answer, 8160 tokens, 261.93s wall, 261.9s critical path, 349 ideal
+w16-g34-top_customer: wrong_answer, 12490 tokens, 216.45s wall, 216.41s critical path, 708 ideal
+w16-g32-above: wrong_answer, 47174 tokens, 1202.55s wall, 1202.5s critical path, 36678 ideal
+=== tree_split_notrace/qwen3-14b/off N=16 seed 2, 100 problems
+w16-g1-distinct: correct, 8734 tokens, 11.48s wall, 11.46s critical path, 329 ideal
+w16-g2-top_customer: wrong_answer, 11289 tokens, 15.54s wall, 15.49s critical path, 449 ideal
+w16-g1-top_customer: wrong_answer, 12239 tokens, 19.87s wall, 19.83s critical path, 578 ideal
+w16-g2-distinct: wrong_answer, 7993 tokens, 9.68s wall, 9.67s critical path, 295 ideal
+w16-g3-top_customer: wrong_answer, 11424 tokens, 12.77s wall, 12.71s critical path, 410 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g3-above: wrong_answer, 10318 tokens, 13.19s wall, 13.16s critical path, 335 ideal
+w16-g3-distinct: wrong_answer, 8769 tokens, 14.2s wall, 14.18s critical path, 331 ideal
+w16-g4-top_customer: correct, 11377 tokens, 13.32s wall, 13.3s critical path, 419 ideal
+w16-g4-above: wrong_answer, 10305 tokens, 18.11s wall, 18.08s critical path, 399 ideal
+w16-g4-distinct: correct, 7797 tokens, 16.97s wall, 16.95s critical path, 265 ideal
+w16-g5-top_customer: wrong_answer, 12003 tokens, 18.19s wall, 18.17s critical path, 570 ideal
+w16-g5-distinct: wrong_answer, 7765 tokens, 11.69s wall, 11.66s critical path, 288 ideal
+w16-g6-top_customer: correct, 11846 tokens, 13.67s wall, 13.65s critical path, 433 ideal
+w16-g6-above: correct, 10478 tokens, 10.21s wall, 10.18s critical path, 328 ideal
+w16-g6-distinct: wrong_answer, 9515 tokens, 13.24s wall, 13.21s critical path, 384 ideal
+w16-g7-top_customer: wrong_answer, 11869 tokens, 19.74s wall, 19.71s critical path, 432 ideal
+w16-g1-above: wrong_answer, 47026 tokens, 1019.33s wall, 1019.29s critical path, 36659 ideal
+w16-g7-distinct: wrong_answer, 9022 tokens, 11.08s wall, 11.05s critical path, 370 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g8-top_customer: wrong_answer, 11482 tokens, 15.58s wall, 14.22s critical path, 407 ideal
+w16-g8-above: wrong_answer, 10634 tokens, 13.01s wall, 12.98s critical path, 440 ideal
+w16-g8-distinct: wrong_answer, 9348 tokens, 12.17s wall, 12.15s critical path, 381 ideal
+w16-g2-above: wrong_answer, 46344 tokens, 1062.01s wall, 1061.97s critical path, 36653 ideal
+w16-g9-top_customer: correct, 11205 tokens, 11.04s wall, 11.01s critical path, 367 ideal
+w16-g9-above: wrong_answer, 10237 tokens, 10.54s wall, 10.52s critical path, 346 ideal
+w16-g9-distinct: wrong_answer, 8087 tokens, 10.89s wall, 10.87s critical path, 340 ideal
+w16-g10-top_customer: correct, 11540 tokens, 13.64s wall, 13.6s critical path, 427 ideal
+w16-g10-above: wrong_answer, 10529 tokens, 12.04s wall, 12.01s critical path, 367 ideal
+w16-g10-distinct: correct, 8604 tokens, 11.04s wall, 10.98s critical path, 335 ideal
+w16-g11-top_customer: correct, 11589 tokens, 13.5s wall, 13.46s critical path, 420 ideal
+w16-g5-above: wrong_answer, 46367 tokens, 1054.65s wall, 1054.62s critical path, 36657 ideal
+w16-g11-distinct: wrong_answer, 8817 tokens, 11.01s wall, 10.98s critical path, 375 ideal
+w16-g12-top_customer: correct, 11656 tokens, 11.8s wall, 11.78s critical path, 421 ideal
+w16-g12-distinct: wrong_answer, 8915 tokens, 10.6s wall, 10.58s critical path, 370 ideal
+w16-g7-above: correct, 83318 tokens, 1041.57s wall, 1041.53s critical path, 36656 ideal
+w16-g13-above: correct, 10146 tokens, 9.38s wall, 9.35s critical path, 335 ideal
+w16-g13-distinct: correct, 9146 tokens, 10.24s wall, 10.21s critical path, 351 ideal
+w16-g14-top_customer: correct, 11657 tokens, 10.82s wall, 10.78s critical path, 419 ideal
+w16-g14-above: wrong_answer, 10654 tokens, 10.26s wall, 10.25s critical path, 385 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g14-distinct: wrong_answer, 9706 tokens, 11.49s wall, 11.47s critical path, 457 ideal
+w16-g15-top_customer: correct, 11488 tokens, 25.67s wall, 25.66s critical path, 411 ideal
+w16-g11-above: wrong_answer, 47043 tokens, 1017.58s wall, 1017.55s critical path, 36623 ideal
+w16-g15-distinct: wrong_answer, 8476 tokens, 12.22s wall, 12.2s critical path, 342 ideal
+w16-g12-above: wrong_answer, 83176 tokens, 1019.7s wall, 1019.69s critical path, 36632 ideal
+w16-g16-top_customer: wrong_answer, 12085 tokens, 24.84s wall, 24.81s critical path, 898 ideal
+w16-g13-top_customer: correct, 48019 tokens, 1022.52s wall, 1022.51s critical path, 36642 ideal
+w16-g16-distinct: correct, 9110 tokens, 11.13s wall, 11.1s critical path, 348 ideal
+w16-g17-top_customer: wrong_answer, 12025 tokens, 12.59s wall, 12.56s critical path, 438 ideal
+w16-g17-distinct: correct, 9047 tokens, 10.75s wall, 10.71s critical path, 355 ideal
+w16-g18-top_customer: correct, 11523 tokens, 11.95s wall, 11.92s critical path, 419 ideal
+w16-g15-above: wrong_answer, 46509 tokens, 1008.23s wall, 1008.21s critical path, 36632 ideal
+w16-g18-distinct: correct, 8868 tokens, 10.34s wall, 10.33s critical path, 350 ideal
+w16-g19-top_customer: correct, 11303 tokens, 11.47s wall, 11.45s critical path, 412 ideal
+w16-g16-above: correct, 83431 tokens, 928.86s wall, 928.83s critical path, 36650 ideal
+w16-g19-distinct: wrong_answer, 9559 tokens, 13.98s wall, 13.96s critical path, 408 ideal
+w16-g17-above: wrong_answer, 47135 tokens, 932.7s wall, 932.68s critical path, 36659 ideal
+w16-g20-top_customer: correct, 11979 tokens, 15.73s wall, 15.68s critical path, 447 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g20-distinct: correct, 8571 tokens, 12.62s wall, 12.6s critical path, 335 ideal
+w16-g20-above: wrong_answer, 10778 tokens, 14.43s wall, 14.39s critical path, 385 ideal
+w16-g21-above: wrong_answer, 10455 tokens, 23.24s wall, 23.23s critical path, 399 ideal
+w16-g21-top_customer: correct, 11214 tokens, 35.39s wall, 35.35s critical path, 387 ideal
+w16-g18-above: wrong_answer, 46848 tokens, 956.26s wall, 956.22s critical path, 36656 ideal
+w16-g21-distinct: correct, 8856 tokens, 20.22s wall, 20.19s critical path, 341 ideal
+w16-g22-distinct: correct, 9268 tokens, 35.42s wall, 35.39s critical path, 387 ideal
+w16-g19-above: wrong_answer, 46665 tokens, 925.43s wall, 925.4s critical path, 36624 ideal
+w16-g23-top_customer: correct, 11237 tokens, 28.12s wall, 28.1s critical path, 394 ideal
+w16-g23-distinct: wrong_answer, 9773 tokens, 23.06s wall, 23.03s critical path, 404 ideal
+w16-g23-above: wrong_answer, 10544 tokens, 26.64s wall, 26.61s critical path, 431 ideal
+w16-g24-top_customer: correct, 10379 tokens, 14.21s wall, 14.16s critical path, 390 ideal
+w16-g24-distinct: correct, 9632 tokens, 14.71s wall, 14.69s critical path, 365 ideal
+w16-g25-top_customer: correct, 12315 tokens, 19.98s wall, 19.9s critical path, 615 ideal
+w16-g25-above: wrong_answer, 10580 tokens, 13.39s wall, 13.36s critical path, 390 ideal
+w16-g25-distinct: correct, 9413 tokens, 12.58s wall, 12.54s critical path, 375 ideal
+w16-g26-top_customer: correct, 11807 tokens, 20.08s wall, 20.06s critical path, 430 ideal
+w16-g26-above: correct, 10751 tokens, 13.63s wall, 13.61s critical path, 368 ideal
+w16-g26-distinct: correct, 9250 tokens, 14.39s wall, 14.38s critical path, 400 ideal
+w16-g27-top_customer: correct, 11702 tokens, 14.94s wall, 14.91s critical path, 410 ideal
+w16-g27-above: correct, 10733 tokens, 12.98s wall, 12.97s critical path, 388 ideal
+w16-g27-distinct: wrong_answer, 9442 tokens, 14.06s wall, 14.02s critical path, 445 ideal
+w16-g28-top_customer: correct, 11926 tokens, 15.37s wall, 15.34s critical path, 469 ideal
+w16-g22-top_customer: wrong_answer, 47577 tokens, 1143.7s wall, 1143.69s critical path, 36678 ideal
+w16-g28-distinct: wrong_answer, 9148 tokens, 15.27s wall, 15.25s critical path, 363 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g22-above: correct, 46592 tokens, 1170.22s wall, 1170.2s critical path, 36612 ideal
+w16-g29-top_customer: correct, 12260 tokens, 15.8s wall, 15.76s critical path, 598 ideal
+w16-g29-distinct: wrong_answer, 9831 tokens, 8.77s wall, 8.76s critical path, 391 ideal
+w16-g29-above: correct, 10572 tokens, 12.35s wall, 12.32s critical path, 492 ideal
+w16-g30-top_customer: correct, 11471 tokens, 6.42s wall, 6.36s critical path, 416 ideal
+w16-g24-above: wrong_answer, 46785 tokens, 1097.64s wall, 1097.62s critical path, 36626 ideal
+w16-g30-above: correct, 10635 tokens, 10.09s wall, 10.05s critical path, 350 ideal
+w16-g30-distinct: wrong_answer, 9342 tokens, 9.61s wall, 9.59s critical path, 364 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g31-above: wrong_answer, 10511 tokens, 8.9s wall, 8.87s critical path, 392 ideal
+w16-g31-distinct: correct, 8510 tokens, 7.61s wall, 7.58s critical path, 360 ideal
+w16-g31-top_customer: wrong_answer, 12360 tokens, 17.26s wall, 17.23s critical path, 788 ideal
+w16-g32-top_customer: wrong_answer, 11604 tokens, 8.19s wall, 8.15s critical path, 439 ideal
+w16-g32-above: wrong_answer, 11222 tokens, 9.99s wall, 9.97s critical path, 414 ideal
+w16-g32-distinct: wrong_answer, 8933 tokens, 10.22s wall, 10.18s critical path, 364 ideal
+w16-g33-top_customer: wrong_answer, 11419 tokens, 9.81s wall, 9.78s critical path, 407 ideal
+w16-g33-above: wrong_answer, 10760 tokens, 10.77s wall, 10.75s critical path, 426 ideal
+w16-g33-distinct: correct, 8576 tokens, 5.55s wall, 5.52s critical path, 316 ideal
+w16-g34-top_customer: correct, 11536 tokens, 10.22s wall, 10.19s critical path, 520 ideal
+w16-g28-above: wrong_answer, 47021 tokens, 1054.41s wall, 1054.39s critical path, 36660 ideal
+tree_split_notrace_qwen3-14b_off_n16 done

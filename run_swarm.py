@@ -29,9 +29,12 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-from run_ledger import (FAN_IN, MERGEABLE_MERGE_PROMPT, MERGEABLE_PLAN_PROMPT,
-                        TRACE_ANSWER_PROMPT, TRACE_RECONSTRUCT_PROMPT, TRACE_WORK_PROMPT, finish,
-                        merge_steps, read_problems, report_fields, single_steps, worker_steps)
+from generate_ledger import CUSTOMERS
+from run_ledger import (FAN_IN, MERGEABLE_MERGE_PROMPT, MERGEABLE_PLAN_PROMPT, TRACE,
+                        TRACE_ANSWER_PROMPT, TRACE_RECONSTRUCT_PROMPT, TRACE_WORK_PROMPT,
+                        extract_report, finish, merge_reports, merge_steps, read_problems,
+                        reconstruct_steps, reply_status, report_fields, single_steps,
+                        team_messages, worker_steps)
 from run_wide import API_URL, REQUEST_DEADLINE, RETRY_CODES, OpenRouterChat, resume_log
 
 # All Qwen3 sizes share this tokenizer; pinned to the Qwen3-14B revision of 2026-11-30.
@@ -75,14 +78,38 @@ def bundle_prompts(per):
     return tuple(out)
 
 
-def tree_steps(problem, budget, seed, workers):
+# A merger that writes only its result, instead of every calculation.
+NO_TRACE = "Do not write out your work; give only the result."
+# The key-split merge: this many mergers, each combining every report for a fixed share of the
+# generator's customer names. The routing by name is a designer choice, labelled as such.
+KEY_MERGERS = 4
+KEY_MERGE_RULE = (" You handle only some of the customers: combine the entries for the customers "
+                  "named below, across every input, and leave out every other customer.")
+KEY_RECONSTRUCT_RULE = " Each report below already combines every store for the customers it names."
+
+
+def key_groups(k=KEY_MERGERS):
+    names = sorted(CUSTOMERS)
+    return [names[g * len(names) // k:(g + 1) * len(names) // k] for g in range(k)]
+
+
+def tree_steps(problem, budget, seed, workers, merge="trace"):
     """A leader writes the instruction, workers each take width / workers consecutive stores,
-    and a tree of agents merges their reports, as in tree_mergeable."""
+    and agents merge their reports.
+
+    merge "trace" is tree_mergeable's tree of mergers, each writing out its work; "notrace" is
+    the same tree writing only results; "split" has KEY_MERGERS mergers in parallel, each
+    combining every report for its share of customers, then one agent answering from those;
+    "split_notrace" is "split" writing only results.
+    """
     width = len(problem["stores"])
     if width % workers:
         raise ValueError(f"{width} stores do not split evenly over {workers} workers")
     per = width // workers
     plan_prompt, work_prompt, reconstruct_prompt, merge_prompt = bundle_prompts(per)
+    if merge in ("notrace", "split_notrace"):
+        reconstruct_prompt = reconstruct_prompt.replace(TRACE, NO_TRACE)
+        merge_prompt = merge_prompt.replace(TRACE, NO_TRACE)
     messages = [{"role": "system", "content": plan_prompt},
                 {"role": "user", "content": f"There are {problem['width']} stores with "
                                             f"{problem['rows']} rows each. One ledger looks like "
@@ -97,9 +124,35 @@ def tree_steps(problem, budget, seed, workers):
     bundled = {**problem, "stores": ["\n\n".join(problem["stores"][g * per:(g + 1) * per])
                                      for g in range(workers)]}
     reports = yield from worker_steps(bundled, instruction, budget, seed, calls, work_prompt)
-    prediction, status = yield from merge_steps(problem, instruction, reports, budget, seed, calls,
-                                                True, (reconstruct_prompt, merge_prompt), FAN_IN,
-                                                per=per)
+    if merge in ("split", "split_notrace"):
+        labelled = [(f"Stores {(i - 1) * per + 1}-{i * per}" if per > 1 else f"Store {i}", r)
+                    for i, r in enumerate(reports, start=1)]
+        groups = key_groups()
+        requests = []
+        for g, names in enumerate(groups):
+            messages = team_messages(merge_prompt + KEY_MERGE_RULE, problem, instruction, labelled)
+            messages[1]["content"] += f"\n\nYour customers: {', '.join(names)}."
+            # Each key merger reads every report, so it waits for the whole worker round.
+            requests.append({"messages": messages, "cap": budget, "seed": seed + 100 + g,
+                             "job": "merge", "waits_all": True})
+        replies = yield requests
+        partial = []
+        for names, request, reply in zip(groups, requests, replies):
+            report = extract_report(reply["final_text"]) if reply["stop_reason"] == "stop" else None
+            calls.append({"stage": "key_merger", "customers": names,
+                          "messages": request["messages"], **reply,
+                          "status": reply_status(reply, report), "report": report})
+            partial.append((f"Customers {', '.join(names)}", report))
+        if reconstruct_prompt.count("Combine the reports") != 1:
+            raise ValueError("reconstructor prompt changed; cannot place the key-split rule")
+        prediction, status = yield from reconstruct_steps(
+            problem, instruction, partial, budget, seed + 200, calls,
+            reconstruct_prompt.replace("Combine the reports", KEY_RECONSTRUCT_RULE.strip()
+                                       + " Combine the reports"))
+    else:
+        prediction, status = yield from merge_steps(problem, instruction, reports, budget, seed,
+                                                    calls, True, (reconstruct_prompt, merge_prompt),
+                                                    FAN_IN, per=per)
     fields = {**report_fields(calls), "instruction": instruction}
     if status != "answered":
         fields["status"] = status
@@ -147,6 +200,23 @@ def read_stream(request):
     return data, first
 
 
+def code_steps(problem, budget, seed, workers):
+    """Reference only: workers follow the correct instruction on width / workers stores each,
+    and code merges their reports, so the critical path is one worker."""
+    per = len(problem["stores"]) // workers
+    work_prompt = bundle_prompts(per)[1]
+    bundled = {**problem, "stores": ["\n\n".join(problem["stores"][g * per:(g + 1) * per])
+                                     for g in range(workers)]}
+    calls = []
+    reports = yield from worker_steps(bundled, problem["oracle_instruction"], budget, seed, calls,
+                                      work_prompt)
+    prediction = merge_reports(problem, reports)
+    fields = report_fields(calls)
+    if prediction is None:
+        fields["status"] = "bad_report"
+    return finish(problem, budget, calls, prediction, **fields)
+
+
 def endpoint_limits(model, provider):
     """The endpoint's context window and largest completion, from OpenRouter's public listing."""
     url = f"https://openrouter.ai/api/v1/models/{model}/endpoints"
@@ -165,9 +235,10 @@ class QwenChat(OpenRouterChat):
     thinking None sends no reasoning setting, for models that have no switch.
     """
 
-    def __init__(self, model, provider, key, tokenizer_path, concurrency, thinking, stream=True):
+    def __init__(self, model, provider, key, tokenizer_path, concurrency, thinking, stream=True,
+                 deadline=REQUEST_DEADLINE):
         super().__init__(model, provider, key, tokenizer_path, concurrency)
-        self.thinking, self.stream = thinking, stream
+        self.thinking, self.stream, self.deadline = thinking, stream, deadline
         self.context, self.max_output = endpoint_limits(model, provider)
 
     def post_stream(self, body):
@@ -179,7 +250,7 @@ class QwenChat(OpenRouterChat):
             try:
                 request = urllib.request.Request(API_URL, payload, headers)
                 data, first = self.fetchers.submit(read_stream, request).result(
-                    timeout=REQUEST_DEADLINE)
+                    timeout=self.deadline)
             except urllib.error.HTTPError as error:
                 detail = error.read().decode(errors="replace")[:500]
                 if error.code not in RETRY_CODES:
@@ -330,9 +401,10 @@ def run_limited(steps, chat, problem, limit):
         replies = chat.generate(requests)
         previous = [c["call_id"] for c in rounds[-1]] if rounds else []
         first_id = sum(len(rs) for rs in rounds)
-        for g, reply in enumerate(replies):
+        for g, (request, reply) in enumerate(zip(requests, replies)):
             reply.update(call_id=first_id + g, round=len(rounds),
-                         parents=parents(g, len(replies), previous))
+                         parents=list(previous) if request.get("waits_all")
+                         else parents(g, len(replies), previous))
         rounds.append(replies)
         spent += sum(r["total_tokens"] for r in replies)
         squeezed = any(r["stop_reason"] in ("length_limit", "prompt_too_long") and r["cap_bound"]
@@ -361,7 +433,9 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("problems", type=Path, help="JSONL file from generate_ledger.py")
     parser.add_argument("--out-dir", type=Path, required=True)
-    parser.add_argument("--system", choices=("single", "tree"), required=True)
+    parser.add_argument("--system", choices=("single", "tree", "tree_notrace", "tree_split",
+                                             "tree_split_notrace", "tree_code"), required=True,
+                        help="tree_code is a reference: the correct instruction, merged by code")
     parser.add_argument("--workers", nargs="+", type=int, default=[1],
                         help="tree workers N, one run per N (single is always N=1)")
     parser.add_argument("--seeds", type=int, required=True, help="seed indices 0..SEEDS-1")
@@ -386,18 +460,21 @@ def main():
                         help="plain replies, without the time to the first token")
     parser.add_argument("--resume", action="store_true",
                         help="continue existing logs, skipping finished problems")
+    parser.add_argument("--request-deadline", type=float, default=REQUEST_DEADLINE,
+                        help="seconds before a call is abandoned and retried; a reply that loops "
+                             "to the output limit can need more than the default")
     args = parser.parse_args()
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
         parser.error("set OPENROUTER_API_KEY")
     if args.system == "single" and args.workers != [1]:
-        parser.error("--workers is for --system tree")
+        parser.error("--workers is for the tree systems")
     problems = read_problems(args.problems)[:args.first_problems]
     thinking = {"on": True, "off": False, "none": None}[args.thinking]
     # A tree's widest round is its N workers, so N calls per problem at most.
     chat = QwenChat(args.model, args.provider, key, tokenizer_file(),
                     1 if args.serial else max(args.inflight, max(args.workers)), thinking,
-                    stream=not args.no_stream)
+                    stream=not args.no_stream, deadline=args.request_deadline)
     short = args.model.split("/")[-1]
     config = f"{args.system}/{short}/{args.thinking}"
     lock = threading.Lock()
@@ -419,8 +496,14 @@ def main():
             print(f"=== {config} N={n} seed {k}, {len(remaining)} problems", flush=True)
 
             def solve(p):
-                steps = (single_steps(p, UNCAPPED, base, TRACE_ANSWER_PROMPT)
-                         if args.system == "single" else tree_steps(p, UNCAPPED, base, n))
+                if args.system == "single":
+                    steps = single_steps(p, UNCAPPED, base, TRACE_ANSWER_PROMPT)
+                elif args.system == "tree_code":
+                    steps = code_steps(p, UNCAPPED, base, n)
+                else:
+                    merge = {"tree": "trace", "tree_notrace": "notrace", "tree_split": "split",
+                             "tree_split_notrace": "split_notrace"}
+                    steps = tree_steps(p, UNCAPPED, base, n, merge[args.system])
                 return run_limited(steps, chat, p, args.safety_limit)
 
             with ThreadPoolExecutor(1 if args.serial else max(1, args.inflight // n)) as pool:

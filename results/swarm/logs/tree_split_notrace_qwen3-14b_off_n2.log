@@ -1,0 +1,374 @@
+=== tree_split_notrace/qwen3-14b/off N=2 seed 0, 100 problems
+w16-g5-top_customer: wrong_answer, 3964 tokens, 37.44s wall, 33.52s critical path, 397 ideal
+w16-g9-distinct: wrong_answer, 3653 tokens, 37.74s wall, 34.85s critical path, 399 ideal
+w16-g1-distinct: wrong_answer, 3778 tokens, 37.88s wall, 35.06s critical path, 385 ideal
+w16-g10-distinct: wrong_answer, 3853 tokens, 37.9s wall, 32.98s critical path, 448 ideal
+w16-g6-distinct: wrong_answer, 3827 tokens, 40.5s wall, 36.68s critical path, 389 ideal
+w16-g2-distinct: wrong_answer, 3492 tokens, 41.09s wall, 35.82s critical path, 268 ideal
+w16-g8-top_customer: wrong_answer, 4333 tokens, 43.24s wall, 38.19s critical path, 481 ideal
+w16-g6-top_customer: wrong_answer, 4256 tokens, 47.53s wall, 42.37s critical path, 477 ideal
+w16-g4-distinct: wrong_answer, 3742 tokens, 48.18s wall, 41.54s critical path, 408 ideal
+w16-g5-distinct: wrong_answer, 4685 tokens, 48.38s wall, 47.39s critical path, 662 ideal
+w16-g3-top_customer: correct, 5746 tokens, 53.47s wall, 53.45s critical path, 1343 ideal
+w16-g3-above: correct, 6534 tokens, 60.22s wall, 56.5s critical path, 1632 ideal
+w16-g2-top_customer: wrong_answer, 5165 tokens, 62.03s wall, 58.37s critical path, 1355 ideal
+w16-g8-distinct: wrong_answer, 6271 tokens, 62.15s wall, 60.5s critical path, 1426 ideal
+w16-g2-above: wrong_answer, 5897 tokens, 62.84s wall, 62.29s critical path, 1279 ideal
+w16-g6-above: correct, 5294 tokens, 62.99s wall, 62.36s critical path, 1390 ideal
+w16-g10-above: wrong_answer, 6108 tokens, 63.53s wall, 62.41s critical path, 1679 ideal
+w16-g8-above: correct, 9191 tokens, 63.55s wall, 62.6s critical path, 1619 ideal
+w16-g7-distinct: wrong_answer, 5496 tokens, 63.64s wall, 62.83s critical path, 1095 ideal
+w16-g1-above: wrong_answer, 6336 tokens, 63.72s wall, 61.86s critical path, 1516 ideal
+w16-g7-top_customer: correct, 5943 tokens, 64.33s wall, 63.26s critical path, 1342 ideal
+w16-g7-above: wrong_answer, 5954 tokens, 64.54s wall, 62.85s critical path, 1436 ideal
+w16-g1-top_customer: wrong_answer, 6590 tokens, 64.67s wall, 63.2s critical path, 1709 ideal
+w16-g5-above: wrong_answer, 6233 tokens, 66.33s wall, 64.69s critical path, 1485 ideal
+w16-g9-top_customer: correct, 6089 tokens, 67.35s wall, 65.52s critical path, 1538 ideal
+w16-g9-above: wrong_answer, 5869 tokens, 67.73s wall, 64.84s critical path, 1345 ideal
+w16-g4-above: correct, 6279 tokens, 68.52s wall, 65.08s critical path, 1791 ideal
+w16-g10-top_customer: correct, 5874 tokens, 68.81s wall, 65.03s critical path, 1465 ideal
+w16-g11-above: correct, 6213 tokens, 74.26s wall, 71.98s critical path, 1374 ideal
+w16-g4-top_customer: correct, 6409 tokens, 74.41s wall, 72.33s critical path, 1581 ideal
+w16-g11-distinct: wrong_answer, 3610 tokens, 38.22s wall, 38.2s critical path, 310 ideal
+w16-g11-top_customer: correct, 7094 tokens, 78.24s wall, 78.2s critical path, 2059 ideal
+w16-g13-distinct: wrong_answer, 3612 tokens, 41.3s wall, 40.49s critical path, 371 ideal
+w16-g12-distinct: wrong_answer, 5024 tokens, 46.7s wall, 46.69s critical path, 794 ideal
+w16-g14-top_customer: wrong_answer, 4419 tokens, 45.68s wall, 43.09s critical path, 563 ideal
+w16-g17-distinct: wrong_answer, 3512 tokens, 33.74s wall, 33.06s critical path, 265 ideal
+w16-g14-distinct: wrong_answer, 4019 tokens, 50.24s wall, 46.64s critical path, 500 ideal
+w16-g15-distinct: wrong_answer, 3661 tokens, 39.4s wall, 39.09s critical path, 388 ideal
+w16-g18-distinct: correct, 3585 tokens, 37.37s wall, 36.86s critical path, 318 ideal
+w16-g12-top_customer: correct, 6181 tokens, 64.52s wall, 62.67s critical path, 1404 ideal
+w16-g19-distinct: wrong_answer, 3544 tokens, 35.45s wall, 34.11s critical path, 330 ideal
+w16-g17-above: wrong_answer, 4417 tokens, 43.25s wall, 42.37s critical path, 563 ideal
+w16-g13-above: wrong_answer, 6010 tokens, 67.66s wall, 62.49s critical path, 1386 ideal
+w16-g20-distinct: wrong_answer, 3782 tokens, 40.11s wall, 40.08s critical path, 408 ideal
+w16-g16-distinct: wrong_answer, 4826 tokens, 50.31s wall, 49.91s critical path, 833 ideal
+w16-g13-top_customer: correct, 6442 tokens, 78.03s wall, 74.92s critical path, 1708 ideal
+w16-g18-above: correct, 6277 tokens, 58.43s wall, 58.41s critical path, 1593 ideal
+w16-g22-distinct: wrong_answer, 3582 tokens, 39.56s wall, 38.97s critical path, 408 ideal
+w16-g17-top_customer: wrong_answer, 5213 tokens, 60.74s wall, 60.56s critical path, 1477 ideal
+w16-g16-top_customer: correct, 6282 tokens, 63.39s wall, 63.39s critical path, 1697 ideal
+w16-g14-above: correct, 6502 tokens, 77.4s wall, 74.21s critical path, 1625 ideal
+w16-g15-top_customer: correct, 6748 tokens, 74.51s wall, 73.93s critical path, 2012 ideal
+w16-g20-top_customer: correct, 6110 tokens, 61.72s wall, 60.47s critical path, 1382 ideal
+w16-g18-top_customer: wrong_answer, 6453 tokens, 67.33s wall, 67.32s critical path, 1593 ideal
+w16-g16-above: wrong_answer, 9070 tokens, 68.8s wall, 68.41s critical path, 1695 ideal
+w16-g19-above: wrong_answer, 6001 tokens, 67.07s wall, 67.06s critical path, 1492 ideal
+w16-g21-above: wrong_answer, 9468 tokens, 60.84s wall, 60.82s critical path, 1456 ideal
+w16-g21-distinct: correct, 6597 tokens, 59.63s wall, 59.61s critical path, 1543 ideal
+w16-g15-above: correct, 6969 tokens, 76.68s wall, 76.65s critical path, 2125 ideal
+w16-g24-distinct: wrong_answer, 3780 tokens, 34.88s wall, 34.86s critical path, 430 ideal
+w16-g20-above: wrong_answer, 6402 tokens, 68.71s wall, 68.7s critical path, 1665 ideal
+w16-g25-top_customer: wrong_answer, 4261 tokens, 34.6s wall, 34.59s critical path, 428 ideal
+w16-g25-distinct: wrong_answer, 3617 tokens, 28.65s wall, 28.65s critical path, 310 ideal
+w16-g21-top_customer: correct, 7030 tokens, 68.67s wall, 68.66s critical path, 1996 ideal
+w16-g26-above: wrong_answer, 4101 tokens, 30.2s wall, 30.2s critical path, 419 ideal
+w16-g22-top_customer: correct, 6211 tokens, 67.5s wall, 66.35s critical path, 1609 ideal
+w16-g23-distinct: wrong_answer, 4292 tokens, 47.25s wall, 47.23s critical path, 783 ideal
+w16-g26-distinct: wrong_answer, 3811 tokens, 27.55s wall, 27.23s critical path, 395 ideal
+w16-g19-top_customer: correct, 6900 tokens, 85.9s wall, 85.88s critical path, 2157 ideal
+w16-g27-distinct: correct, 3777 tokens, 30.23s wall, 30.22s critical path, 389 ideal
+w16-g28-distinct: wrong_answer, 3809 tokens, 28.05s wall, 28.03s critical path, 387 ideal
+w16-g22-above: wrong_answer, 6641 tokens, 74.2s wall, 74.13s critical path, 1831 ideal
+w16-g26-top_customer: wrong_answer, 5349 tokens, 57.3s wall, 56.32s critical path, 1286 ideal
+w16-g24-top_customer: correct, 6088 tokens, 65.05s wall, 65.05s critical path, 1397 ideal
+w16-g31-distinct: wrong_answer, 3765 tokens, 30.07s wall, 30.06s critical path, 323 ideal
+w16-g32-top_customer: wrong_answer, 4025 tokens, 33.43s wall, 33.43s critical path, 453 ideal
+w16-g32-distinct: wrong_answer, 3683 tokens, 28.18s wall, 28.16s critical path, 333 ideal
+w16-g25-above: wrong_answer, 6205 tokens, 64.44s wall, 64.43s critical path, 1707 ideal
+w16-g23-above: correct, 6905 tokens, 75.15s wall, 75.14s critical path, 1946 ideal
+w16-g33-distinct: wrong_answer, 3875 tokens, 30.5s wall, 30.49s critical path, 393 ideal
+w16-g30-distinct: wrong_answer, 5133 tokens, 41.86s wall, 41.8s critical path, 970 ideal
+w16-g28-top_customer: wrong_answer, 6225 tokens, 51.91s wall, 51.9s critical path, 1259 ideal
+w16-g27-above: wrong_answer, 6133 tokens, 55.65s wall, 55.64s critical path, 1381 ideal
+w16-g29-above: wrong_answer, 5749 tokens, 48.97s wall, 48.95s critical path, 1343 ideal
+w16-g23-top_customer: wrong_answer, 7218 tokens, 86.97s wall, 85.58s critical path, 2164 ideal
+w16-g28-above: correct, 6320 tokens, 55.17s wall, 55.16s critical path, 1440 ideal
+w16-g27-top_customer: wrong_answer, 5305 tokens, 60.41s wall, 60.4s critical path, 1743 ideal
+w16-g29-distinct: wrong_answer, 5411 tokens, 59.47s wall, 59.46s critical path, 1601 ideal
+w16-g29-top_customer: correct, 6520 tokens, 62.44s wall, 62.41s critical path, 1619 ideal
+w16-g31-top_customer: correct, 6075 tokens, 56.74s wall, 56.73s critical path, 1470 ideal
+w16-g30-top_customer: correct, 6323 tokens, 60.66s wall, 60.64s critical path, 1658 ideal
+w16-g32-above: wrong_answer, 6573 tokens, 63.42s wall, 63.41s critical path, 1728 ideal
+w16-g34-top_customer: correct, 6194 tokens, 58.54s wall, 58.52s critical path, 1468 ideal
+w16-g33-above: correct, 6354 tokens, 60.25s wall, 60.23s critical path, 1477 ideal
+w16-g33-top_customer: correct, 6622 tokens, 64.97s wall, 64.95s critical path, 1804 ideal
+w16-g31-above: wrong_answer, 6739 tokens, 71.57s wall, 71.57s critical path, 1858 ideal
+w16-g30-above: correct, 7043 tokens, 80.57s wall, 80.57s critical path, 2043 ideal
+Retrying in 1s after TimeoutError()
+Retrying in 1s after TimeoutError()
+Retrying in 1s after TimeoutError()
+Retrying in 1s after TimeoutError()
+w16-g12-above: wrong_answer, 44702 tokens, 1742.78s wall, 841.76s critical path, 37337 ideal
+Retrying in 2s after TimeoutError()
+w16-g24-above: wrong_answer, 45375 tokens, 1767.46s wall, 866.42s critical path, 37519 ideal
+w16-g3-distinct: wrong_answer, 41377 tokens, 2622.41s wall, 818.82s critical path, 37613 ideal
+=== tree_split_notrace/qwen3-14b/off N=2 seed 1, 100 problems
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g7-distinct: wrong_answer, 3596 tokens, 9.4s wall, 9.33s critical path, 316 ideal
+w16-g3-distinct: wrong_answer, 3660 tokens, 10.12s wall, 10.11s critical path, 370 ideal
+w16-g1-distinct: wrong_answer, 3719 tokens, 10.25s wall, 10.23s critical path, 396 ideal
+w16-g5-distinct: wrong_answer, 3613 tokens, 10.34s wall, 10.31s critical path, 364 ideal
+w16-g2-distinct: wrong_answer, 3838 tokens, 11.17s wall, 11.14s critical path, 386 ideal
+w16-g9-distinct: wrong_answer, 3701 tokens, 11.31s wall, 11.26s critical path, 387 ideal
+w16-g6-above: correct, 4218 tokens, 13.07s wall, 13.04s critical path, 472 ideal
+w16-g10-distinct: wrong_answer, 3777 tokens, 13.41s wall, 12.07s critical path, 409 ideal
+w16-g6-distinct: correct, 4528 tokens, 17.79s wall, 17.41s critical path, 657 ideal
+w16-g4-distinct: wrong_answer, 4437 tokens, 18.14s wall, 17.9s critical path, 563 ideal
+w16-g11-distinct: wrong_answer, 3557 tokens, 8.98s wall, 8.84s critical path, 311 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g14-top_customer: wrong_answer, 4090 tokens, 13.07s wall, 11.74s critical path, 466 ideal
+w16-g8-above: wrong_answer, 5643 tokens, 30.74s wall, 30.7s critical path, 1201 ideal
+w16-g12-distinct: wrong_answer, 5249 tokens, 22.31s wall, 22.31s critical path, 949 ideal
+w16-g2-above: wrong_answer, 6048 tokens, 33.71s wall, 33.7s critical path, 1329 ideal
+w16-g10-top_customer: correct, 5615 tokens, 34.04s wall, 33.99s critical path, 1282 ideal
+w16-g8-distinct: wrong_answer, 5156 tokens, 34.24s wall, 34.18s critical path, 1297 ideal
+w16-g11-above: wrong_answer, 6162 tokens, 34.62s wall, 34.58s critical path, 1369 ideal
+w16-g2-top_customer: wrong_answer, 6100 tokens, 34.87s wall, 34.85s critical path, 1338 ideal
+w16-g11-top_customer: correct, 6201 tokens, 34.87s wall, 34.82s critical path, 1389 ideal
+w16-g3-above: correct, 6266 tokens, 35.41s wall, 35.38s critical path, 1490 ideal
+w16-g10-above: correct, 6035 tokens, 37.38s wall, 37.33s critical path, 1440 ideal
+w16-g9-top_customer: correct, 6156 tokens, 37.42s wall, 37.38s critical path, 1397 ideal
+w16-g7-above: correct, 6251 tokens, 38.59s wall, 38.56s critical path, 1490 ideal
+w16-g1-above: wrong_answer, 6377 tokens, 39.87s wall, 39.84s critical path, 1647 ideal
+w16-g15-distinct: wrong_answer, 3509 tokens, 9.67s wall, 9.66s critical path, 339 ideal
+w16-g7-top_customer: wrong_answer, 6133 tokens, 41.41s wall, 41.37s critical path, 1592 ideal
+w16-g4-above: correct, 6654 tokens, 41.75s wall, 41.72s critical path, 1762 ideal
+w16-g9-above: wrong_answer, 6697 tokens, 42.44s wall, 42.4s critical path, 1806 ideal
+w16-g16-distinct: wrong_answer, 3673 tokens, 9.29s wall, 9.28s critical path, 384 ideal
+w16-g13-distinct: wrong_answer, 4650 tokens, 30.82s wall, 30.81s critical path, 1349 ideal
+w16-g4-top_customer: correct, 6752 tokens, 44.28s wall, 44.25s critical path, 1718 ideal
+w16-g5-above: wrong_answer, 6952 tokens, 44.38s wall, 44.35s critical path, 1892 ideal
+w16-g3-top_customer: correct, 6553 tokens, 44.38s wall, 44.35s critical path, 1818 ideal
+w16-g17-distinct: correct, 3725 tokens, 9.69s wall, 9.69s critical path, 424 ideal
+w16-g5-top_customer: wrong_answer, 6481 tokens, 44.6s wall, 44.57s critical path, 1920 ideal
+w16-g18-distinct: correct, 3521 tokens, 8.73s wall, 8.73s critical path, 289 ideal
+w16-g15-top_customer: correct, 5286 tokens, 29.5s wall, 29.49s critical path, 1305 ideal
+w16-g6-top_customer: wrong_answer, 8234 tokens, 47.88s wall, 47.86s critical path, 2059 ideal
+w16-g13-above: wrong_answer, 6245 tokens, 36.9s wall, 36.88s critical path, 1627 ideal
+w16-g19-distinct: wrong_answer, 3629 tokens, 8.73s wall, 8.73s critical path, 331 ideal
+w16-g13-top_customer: correct, 6177 tokens, 37.62s wall, 37.61s critical path, 1384 ideal
+w16-g8-top_customer: correct, 6315 tokens, 49.44s wall, 49.41s critical path, 1931 ideal
+w16-g1-top_customer: correct, 6987 tokens, 51.68s wall, 51.67s critical path, 2235 ideal
+w16-g20-distinct: wrong_answer, 3654 tokens, 9.93s wall, 9.67s critical path, 342 ideal
+w16-g12-above: wrong_answer, 9095 tokens, 43.4s wall, 43.37s critical path, 1676 ideal
+w16-g22-distinct: wrong_answer, 3734 tokens, 9.39s wall, 9.38s critical path, 370 ideal
+w16-g14-distinct: wrong_answer, 6408 tokens, 36.14s wall, 36.14s critical path, 1592 ideal
+w16-g24-distinct: wrong_answer, 3519 tokens, 7.9s wall, 7.88s critical path, 293 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g23-distinct: wrong_answer, 3642 tokens, 10.78s wall, 10.77s critical path, 382 ideal
+w16-g12-top_customer: correct, 7023 tokens, 47.86s wall, 47.84s critical path, 1870 ideal
+w16-g15-above: correct, 6171 tokens, 32.2s wall, 32.17s critical path, 1403 ideal
+w16-g25-distinct: wrong_answer, 3684 tokens, 10.48s wall, 10.46s critical path, 471 ideal
+w16-g26-top_customer: wrong_answer, 4064 tokens, 12.3s wall, 10.68s critical path, 456 ideal
+w16-g14-above: wrong_answer, 7263 tokens, 48.57s wall, 48.56s critical path, 1915 ideal
+w16-g27-distinct: correct, 3784 tokens, 10.65s wall, 9.31s critical path, 396 ideal
+w16-g18-top_customer: correct, 6175 tokens, 34.37s wall, 34.35s critical path, 1369 ideal
+w16-g21-distinct: wrong_answer, 5248 tokens, 26.13s wall, 26.11s critical path, 1218 ideal
+w16-g18-above: wrong_answer, 6341 tokens, 35.01s wall, 35.0s critical path, 1562 ideal
+w16-g17-above: correct, 6726 tokens, 37.74s wall, 37.74s critical path, 1700 ideal
+w16-g16-top_customer: correct, 6411 tokens, 41.24s wall, 41.23s critical path, 1590 ideal
+w16-g16-above: wrong_answer, 10529 tokens, 40.71s wall, 40.69s critical path, 1650 ideal
+w16-g29-distinct: wrong_answer, 3554 tokens, 9.11s wall, 9.09s critical path, 371 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g21-top_customer: correct, 6165 tokens, 33.4s wall, 33.39s critical path, 1488 ideal
+w16-g22-above: wrong_answer, 6112 tokens, 32.48s wall, 32.47s critical path, 1422 ideal
+w16-g20-top_customer: correct, 6374 tokens, 36.69s wall, 36.68s critical path, 1467 ideal
+w16-g21-above: wrong_answer, 6140 tokens, 34.03s wall, 34.01s critical path, 1390 ideal
+w16-g19-top_customer: wrong_answer, 6373 tokens, 40.2s wall, 39.44s critical path, 1615 ideal
+w16-g25-top_customer: correct, 5921 tokens, 30.01s wall, 30.01s critical path, 1341 ideal
+w16-g30-distinct: wrong_answer, 3744 tokens, 9.83s wall, 9.82s critical path, 391 ideal
+w16-g20-above: wrong_answer, 6511 tokens, 40.36s wall, 40.35s critical path, 1640 ideal
+w16-g19-above: wrong_answer, 6605 tokens, 43.89s wall, 43.89s critical path, 1824 ideal
+w16-g31-distinct: wrong_answer, 3660 tokens, 8.63s wall, 8.62s critical path, 298 ideal
+w16-g22-top_customer: wrong_answer, 6395 tokens, 38.9s wall, 38.89s critical path, 1581 ideal
+w16-g23-above: correct, 6134 tokens, 38.92s wall, 38.91s critical path, 1733 ideal
+w16-g23-top_customer: correct, 6538 tokens, 40.1s wall, 40.1s critical path, 1644 ideal
+w16-g24-above: wrong_answer, 6861 tokens, 37.42s wall, 37.4s critical path, 1800 ideal
+w16-g28-above: wrong_answer, 5994 tokens, 28.37s wall, 28.35s critical path, 1360 ideal
+w16-g25-above: wrong_answer, 6285 tokens, 37.58s wall, 37.56s critical path, 1620 ideal
+w16-g32-above: wrong_answer, 4170 tokens, 11.73s wall, 11.72s critical path, 474 ideal
+w16-g32-distinct: wrong_answer, 3700 tokens, 11.48s wall, 11.47s critical path, 390 ideal
+w16-g33-distinct: wrong_answer, 3735 tokens, 10.18s wall, 10.17s critical path, 404 ideal
+w16-g17-top_customer: wrong_answer, 8292 tokens, 53.86s wall, 53.85s critical path, 2091 ideal
+w16-g27-top_customer: wrong_answer, 6550 tokens, 35.33s wall, 35.33s critical path, 1560 ideal
+w16-g24-top_customer: correct, 6257 tokens, 42.79s wall, 42.78s critical path, 1809 ideal
+w16-g26-above: wrong_answer, 6694 tokens, 39.18s wall, 39.18s critical path, 1690 ideal
+w16-g26-distinct: wrong_answer, 5853 tokens, 37.56s wall, 37.54s critical path, 1585 ideal
+w16-g27-above: correct, 6398 tokens, 41.63s wall, 41.59s critical path, 1798 ideal
+w16-g29-above: wrong_answer, 6190 tokens, 31.94s wall, 31.93s critical path, 1439 ideal
+w16-g28-top_customer: correct, 6722 tokens, 39.21s wall, 39.2s critical path, 1749 ideal
+w16-g29-top_customer: correct, 7072 tokens, 36.54s wall, 36.53s critical path, 1920 ideal
+w16-g30-above: wrong_answer, 5970 tokens, 29.13s wall, 29.11s critical path, 1295 ideal
+w16-g30-top_customer: correct, 6714 tokens, 37.22s wall, 37.2s critical path, 1972 ideal
+w16-g31-top_customer: correct, 6779 tokens, 35.13s wall, 35.11s critical path, 1939 ideal
+w16-g32-top_customer: wrong_answer, 6141 tokens, 33.63s wall, 33.62s critical path, 1389 ideal
+w16-g33-top_customer: correct, 6630 tokens, 34.1s wall, 34.09s critical path, 1920 ideal
+w16-g31-above: correct, 6932 tokens, 38.95s wall, 38.94s critical path, 1851 ideal
+w16-g33-above: correct, 6354 tokens, 36.12s wall, 36.11s critical path, 1595 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g34-top_customer: wrong_answer, 5480 tokens, 38.07s wall, 36.86s critical path, 1782 ideal
+w16-g28-distinct: wrong_answer, 41536 tokens, 652.44s wall, 652.43s critical path, 37398 ideal
+=== tree_split_notrace/qwen3-14b/off N=2 seed 2, 100 problems
+w16-g9-distinct: wrong_answer, 3483 tokens, 7.3s wall, 7.27s critical path, 264 ideal
+w16-g4-distinct: wrong_answer, 3545 tokens, 8.86s wall, 8.85s critical path, 281 ideal
+w16-g1-distinct: wrong_answer, 3609 tokens, 9.42s wall, 9.4s critical path, 312 ideal
+w16-g10-distinct: wrong_answer, 3645 tokens, 9.79s wall, 9.76s critical path, 329 ideal
+w16-g10-top_customer: wrong_answer, 3871 tokens, 10.28s wall, 10.24s critical path, 335 ideal
+w16-g2-distinct: wrong_answer, 3869 tokens, 11.5s wall, 11.47s critical path, 464 ideal
+w16-g7-top_customer: wrong_answer, 4260 tokens, 11.83s wall, 11.8s critical path, 473 ideal
+w16-g5-top_customer: wrong_answer, 3969 tokens, 12.93s wall, 12.89s critical path, 482 ideal
+w16-g11-distinct: wrong_answer, 3626 tokens, 11.01s wall, 11.0s critical path, 366 ideal
+w16-g5-distinct: wrong_answer, 4816 tokens, 19.36s wall, 19.33s critical path, 792 ideal
+w16-g13-distinct: wrong_answer, 3681 tokens, 8.05s wall, 8.04s critical path, 324 ideal
+w16-g6-distinct: correct, 4945 tokens, 20.02s wall, 20.0s critical path, 863 ideal
+w16-g3-distinct: wrong_answer, 4358 tokens, 23.7s wall, 23.66s critical path, 1030 ideal
+w16-g8-distinct: wrong_answer, 4615 tokens, 24.42s wall, 24.39s critical path, 1072 ideal
+w16-g1-top_customer: wrong_answer, 5962 tokens, 25.73s wall, 25.71s critical path, 1114 ideal
+w16-g12-distinct: wrong_answer, 5010 tokens, 17.06s wall, 17.05s critical path, 731 ideal
+w16-g3-above: correct, 5599 tokens, 27.65s wall, 27.64s critical path, 1144 ideal
+w16-g10-above: correct, 5478 tokens, 28.09s wall, 28.06s critical path, 1036 ideal
+w16-g4-above: correct, 5986 tokens, 30.51s wall, 30.49s critical path, 1350 ideal
+w16-g2-above: wrong_answer, 6138 tokens, 32.33s wall, 32.3s critical path, 1435 ideal
+w16-g14-distinct: wrong_answer, 3956 tokens, 12.99s wall, 12.97s critical path, 428 ideal
+w16-g9-top_customer: wrong_answer, 5790 tokens, 32.8s wall, 32.77s critical path, 1216 ideal
+w16-g15-distinct: wrong_answer, 3653 tokens, 9.43s wall, 9.41s critical path, 368 ideal
+w16-g7-distinct: correct, 5246 tokens, 33.51s wall, 33.49s critical path, 1236 ideal
+w16-g8-top_customer: correct, 6153 tokens, 33.64s wall, 33.62s critical path, 1467 ideal
+w16-g2-top_customer: correct, 5927 tokens, 35.78s wall, 35.76s critical path, 1329 ideal
+w16-g3-top_customer: correct, 6408 tokens, 38.93s wall, 38.89s critical path, 1674 ideal
+w16-g18-distinct: wrong_answer, 3391 tokens, 6.58s wall, 6.56s critical path, 239 ideal
+w16-g5-above: wrong_answer, 6327 tokens, 40.21s wall, 40.2s critical path, 1795 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g17-top_customer: wrong_answer, 4293 tokens, 14.08s wall, 14.07s critical path, 490 ideal
+w16-g1-above: wrong_answer, 6214 tokens, 41.74s wall, 41.71s critical path, 1528 ideal
+w16-g6-top_customer: wrong_answer, 7106 tokens, 42.25s wall, 42.21s critical path, 1877 ideal
+w16-g19-distinct: wrong_answer, 3525 tokens, 8.92s wall, 8.9s critical path, 325 ideal
+w16-g6-above: wrong_answer, 6457 tokens, 42.64s wall, 42.63s critical path, 1847 ideal
+w16-g4-top_customer: correct, 6145 tokens, 43.08s wall, 43.05s critical path, 1572 ideal
+w16-g9-above: wrong_answer, 6593 tokens, 44.19s wall, 44.16s critical path, 1620 ideal
+w16-g11-top_customer: correct, 7167 tokens, 47.33s wall, 47.3s critical path, 1972 ideal
+w16-g13-top_customer: correct, 6166 tokens, 38.07s wall, 38.05s critical path, 1566 ideal
+w16-g12-top_customer: wrong_answer, 11182 tokens, 39.85s wall, 39.82s critical path, 1721 ideal
+w16-g20-distinct: wrong_answer, 3828 tokens, 10.58s wall, 10.57s critical path, 396 ideal
+w16-g7-above: wrong_answer, 6854 tokens, 50.82s wall, 50.79s critical path, 1850 ideal
+w16-g13-above: wrong_answer, 6567 tokens, 40.74s wall, 40.7s critical path, 1703 ideal
+w16-g22-distinct: wrong_answer, 3648 tokens, 11.13s wall, 11.13s critical path, 347 ideal
+w16-g15-above: wrong_answer, 6216 tokens, 34.97s wall, 34.96s critical path, 1527 ideal
+w16-g15-top_customer: correct, 5522 tokens, 37.04s wall, 37.03s critical path, 1599 ideal
+w16-g14-top_customer: correct, 7038 tokens, 46.98s wall, 46.96s critical path, 1962 ideal
+w16-g23-distinct: wrong_answer, 3652 tokens, 12.72s wall, 12.71s critical path, 387 ideal
+w16-g16-top_customer: correct, 6116 tokens, 35.67s wall, 35.65s critical path, 1518 ideal
+w16-g14-above: wrong_answer, 6223 tokens, 42.99s wall, 42.98s critical path, 1500 ideal
+w16-g16-distinct: wrong_answer, 5464 tokens, 35.31s wall, 35.29s critical path, 1479 ideal
+w16-g17-distinct: correct, 5328 tokens, 31.68s wall, 31.66s critical path, 1314 ideal
+w16-g8-above: wrong_answer, 8431 tokens, 62.68s wall, 62.64s critical path, 2292 ideal
+w16-g16-above: wrong_answer, 6504 tokens, 38.34s wall, 38.33s critical path, 1609 ideal
+w16-g25-top_customer: wrong_answer, 4366 tokens, 14.15s wall, 14.14s critical path, 460 ideal
+w16-g17-above: wrong_answer, 6325 tokens, 36.88s wall, 36.87s critical path, 1469 ideal
+w16-g25-distinct: wrong_answer, 3792 tokens, 16.32s wall, 16.32s critical path, 501 ideal
+w16-g24-distinct: wrong_answer, 4771 tokens, 20.26s wall, 20.24s critical path, 735 ideal
+w16-g21-above: correct, 7633 tokens, 29.91s wall, 29.88s critical path, 1134 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g19-top_customer: correct, 6608 tokens, 40.76s wall, 40.75s critical path, 1682 ideal
+w16-g27-distinct: correct, 3761 tokens, 12.67s wall, 11.53s critical path, 352 ideal
+w16-g29-distinct: wrong_answer, 3562 tokens, 9.02s wall, 9.0s critical path, 303 ideal
+w16-g28-top_customer: wrong_answer, 4282 tokens, 12.63s wall, 12.62s critical path, 449 ideal
+w16-g21-distinct: wrong_answer, 5714 tokens, 34.11s wall, 34.09s critical path, 1224 ideal
+w16-g19-above: correct, 5871 tokens, 42.65s wall, 42.64s critical path, 1451 ideal
+w16-g23-above: wrong_answer, 5815 tokens, 32.51s wall, 32.49s critical path, 1211 ideal
+w16-g20-top_customer: correct, 6275 tokens, 43.17s wall, 43.16s critical path, 1470 ideal
+w16-g21-top_customer: correct, 6333 tokens, 39.11s wall, 37.8s critical path, 1492 ideal
+w16-g20-above: correct, 6491 tokens, 41.25s wall, 41.25s critical path, 1638 ideal
+w16-g30-distinct: wrong_answer, 3562 tokens, 10.33s wall, 10.31s critical path, 316 ideal
+w16-g30-top_customer: wrong_answer, 3953 tokens, 12.5s wall, 12.48s critical path, 398 ideal
+w16-g28-distinct: wrong_answer, 4534 tokens, 20.28s wall, 20.26s critical path, 757 ideal
+w16-g31-distinct: wrong_answer, 3762 tokens, 12.07s wall, 12.06s critical path, 409 ideal
+w16-g24-top_customer: wrong_answer, 5916 tokens, 38.18s wall, 38.16s critical path, 1275 ideal
+w16-g12-above: wrong_answer, 12408 tokens, 77.92s wall, 77.91s critical path, 2773 ideal
+w16-g24-above: wrong_answer, 5925 tokens, 38.68s wall, 38.67s critical path, 1498 ideal
+w16-g32-distinct: wrong_answer, 3835 tokens, 12.73s wall, 12.72s critical path, 407 ideal
+w16-g23-top_customer: correct, 6480 tokens, 48.11s wall, 48.1s critical path, 1649 ideal
+Retrying in 1s after HTTP 521: {"error":{"message":"Provider returned error","code":521,"metadata":{"raw":"error code: 521\n","provider_name":"DeepInfra","is_byok":false}},"user_id":"org_3MO3PZil0yFvVfHX8c3YQAthfXo"}
+w16-g26-top_customer: correct, 5406 tokens, 40.37s wall, 39.25s critical path, 1508 ideal
+w16-g18-top_customer: wrong_answer, 5945 tokens, 64.1s wall, 64.09s critical path, 2218 ideal
+w16-g25-above: correct, 6357 tokens, 45.46s wall, 45.44s critical path, 1696 ideal
+w16-g22-top_customer: correct, 7372 tokens, 57.01s wall, 56.97s critical path, 2162 ideal
+w16-g33-distinct: wrong_answer, 4338 tokens, 20.76s wall, 20.76s critical path, 706 ideal
+w16-g26-distinct: wrong_answer, 5696 tokens, 40.33s wall, 40.31s critical path, 1396 ideal
+w16-g27-top_customer: correct, 6051 tokens, 40.97s wall, 40.96s critical path, 1418 ideal
+w16-g27-above: wrong_answer, 6192 tokens, 42.84s wall, 42.82s critical path, 1616 ideal
+w16-g28-above: correct, 6416 tokens, 43.37s wall, 43.36s critical path, 1524 ideal
+w16-g26-above: correct, 6620 tokens, 50.17s wall, 50.15s critical path, 1765 ideal
+w16-g29-above: correct, 6535 tokens, 45.48s wall, 45.46s critical path, 1582 ideal
+w16-g33-above: correct, 7824 tokens, 31.53s wall, 31.52s critical path, 1155 ideal
+w16-g31-above: correct, 5774 tokens, 37.46s wall, 37.45s critical path, 1359 ideal
+w16-g32-top_customer: correct, 5161 tokens, 38.94s wall, 38.93s critical path, 1407 ideal
+w16-g31-top_customer: correct, 5902 tokens, 40.05s wall, 40.05s critical path, 1486 ideal
+w16-g29-top_customer: correct, 7049 tokens, 53.0s wall, 52.98s critical path, 1990 ideal
+w16-g33-top_customer: correct, 6092 tokens, 40.69s wall, 40.68s critical path, 1450 ideal
+w16-g30-above: correct, 6654 tokens, 48.56s wall, 48.54s critical path, 1805 ideal
+w16-g34-top_customer: wrong_answer, 5162 tokens, 39.31s wall, 39.29s critical path, 1437 ideal
+w16-g32-above: wrong_answer, 6748 tokens, 50.68s wall, 50.66s critical path, 1862 ideal
+Retrying in 1s after TimeoutError()
+Retrying in 1s after TimeoutError()
+Retrying in 1s after TimeoutError()
+w16-g22-above: correct, 44750 tokens, 1786.6s wall, 885.56s critical path, 37765 ideal
+Retrying in 2s after TimeoutError()
+Retrying in 2s after TimeoutError()
+Retrying in 4s after TimeoutError()
+Retrying in 4s after TimeoutError()
+w16-g18-above: correct, 6150 tokens, 2740.71s wall, 35.45s critical path, 1441 ideal
+Retrying in 8s after TimeoutError()
+Retrying in 16s after TimeoutError()
+Retrying in 32s after TimeoutError()
+Retrying in 60s after TimeoutError()
+Retrying in 60s after TimeoutError()
+Traceback (most recent call last):
+  File "/Users/natalia_mac/small-multi-agents/run_swarm.py", line 520, in <module>
+    main()
+    ~~~~^^
+  File "/Users/natalia_mac/small-multi-agents/run_swarm.py", line 508, in main
+    r = future.result()
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/Users/natalia_mac/small-multi-agents/run_swarm.py", line 503, in solve
+    return run_limited(steps, chat, p, args.safety_limit)
+  File "/Users/natalia_mac/small-multi-agents/run_swarm.py", line 400, in run_limited
+    replies = chat.generate(requests)
+  File "/Users/natalia_mac/small-multi-agents/run_wide.py", line 77, in generate
+    return list(self.pool.map(self.call, requests))
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/natalia_mac/.local/share/uv/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/Users/natalia_mac/small-multi-agents/run_swarm.py", line 301, in call
+    data, seconds, first, retries = self.post_stream(body)
+                                    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/natalia_mac/small-multi-agents/run_swarm.py", line 269, in post_stream
+    raise RuntimeError(f"OpenRouter failed 8 times; last error: {problem}")
+RuntimeError: OpenRouter failed 8 times; last error: TimeoutError()
+tree_split_notrace_qwen3-14b_off_n2 crashed, resuming in 60s (try 1)
+Resuming after 100 finished problems in results/swarm/tree_split_notrace/qwen3-14b_off/n2/seed0.jsonl
+=== tree_split_notrace/qwen3-14b/off N=2 seed 0, 0 problems
+Resuming after 100 finished problems in results/swarm/tree_split_notrace/qwen3-14b_off/n2/seed1.jsonl
+=== tree_split_notrace/qwen3-14b/off N=2 seed 1, 0 problems
+Resuming after 99 finished problems in results/swarm/tree_split_notrace/qwen3-14b_off/n2/seed2.jsonl
+=== tree_split_notrace/qwen3-14b/off N=2 seed 2, 1 problems
+w16-g11-above: wrong_answer, 44204 tokens, 747.94s wall, 747.93s critical path, 37399 ideal
+tree_split_notrace_qwen3-14b_off_n2 done

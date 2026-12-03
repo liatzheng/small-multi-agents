@@ -980,6 +980,85 @@ Per set, the rule team beats the 27B by +0.13 [+0.04, +0.23] on main and +0.19 [
 
    This is the clearest case so far of the gap between self-planned and correct plans being a missing working method in the plan.
 
+## 2026-11-30 evening: a Haiku reference, failure modes, harness v2, the 27B leader rerun
+
+### Haiku 5.5 single agent, `results/ledger_haiku/`
+
+- **Setup:** groups 1-10 of the main and merge sets (120 problems each, 4-32 stores), 32k, the trace single-agent prompt, `anthropic/claude-haiku-5.5` through OpenRouter's `anthropic` endpoint.
+- **Sampling differs from Gemma:** the Haiku endpoints accept no temperature, top_p, top_k, or seed, so it ran at Anthropic's defaults with `reasoning: {"enabled": false}`. The runner was `run_ledger.main()` with `run_wide.SAMPLING` replaced by that reasoning setting and `seed` dropped from each request body. That wrapper is not in the repo.
+- **Content filter:** Anthropic's filter blocked 23 of 240 problems (empty output, scored wrong), mostly at 16 and 32 stores. 17 were blocked again on a retry, so it is mostly deterministic on plain ledgers. Without them Haiku scores 0.94 (main) and 0.96 (merge).
+- **Cost:** about $0.15 for the pilot.
+
+| set, system | 4 | 8 | 16 | 32 | all | median critical tokens |
+|---|---|---|---|---|---|---|
+| main, Haiku | 1.00 | 1.00 | 0.92 | 0.57 | 0.87 | 706 |
+| main, 12B single | 0.96 | 0.72 | 0.28 | 0.11 | 0.52 | 668 |
+| main, 27B single | 0.89 | 0.88 | 0.47 | 0.24 | 0.62 | 662 |
+| main, 12B correct plan | 0.88 | 0.90 | 0.92 | 0.53 | 0.81 | 985 |
+| merge, Haiku | 1.00 | 0.93 | 0.87 | 0.60 | 0.85 | 796 |
+| merge, 27B single | 0.83 | 0.70 | 0.33 | 0.23 | 0.53 | 708 |
+| merge, 12B correct plan | 0.97 | 0.70 | 0.70 | 0.47 | 0.71 | 1464 |
+
+Haiku alone beats every 12B organisation, including the correct-plan team: +0.07 [+0.00, +0.13] on main, +0.14 [+0.03, +0.26] on merge. It is a reference ceiling, not another rung of the Gemma ladder.
+
+### Failure modes of the 12B teams (32k, main and merge sets, existing runs)
+
+1. **Weakest link: nothing checks anything.** With the correct plan each worker errs 1.4-2.2% of the time at every width, and the share of problems with every worker right matches 0.98 to the power of the number of stores: predicted 0.89 / 0.72 against observed 0.93 / 0.74 at 8 / 16 stores (main), 0.72 against 0.69 at 16 (merge). Up to 16 stores the number of wrong workers per problem fits independent slips; at 32 errors cluster, from cut-off workers.
+2. **Coordination tax.** Every worker gets its own copy of the role text and the plan. At 32 stores the leader team spends about 11.5k tokens on those copies against 2.2k of ledger data; the correct plan's short instruction costs 3.7k. Leader teams' workers at 32 stores are left about 300 output tokens and 35-59% of them hit the length limit, against 4-8% with the correct plan; 63-94% of those problems have at least one cut-off worker.
+3. **Some final steps do not split.** `above` needs every customer summed across all stores before the threshold, so the last merger redoes the hard part. The correct-plan team scores 0.60 at 4-8 stores and 0.17 at 16-32, as the single agent does (0.63 / 0.15), and its merger lost correct reports in 39 of 120 `above` problems against 0 of 120 `distinct`.
+4. **Workers or mergers, with the correct plan.** Of wrong answers, workers' reports were wrong in 48 and the merger lost correct reports in 20 (main); 68 and 47 (merge). On merge at 8-16 stores the merger is the main failure (46 of 59); at 32 it is all workers.
+5. **The plan is a single point of failure.** At 4-8 stores, where workers are not starved, the self-planned leader scores 0.78 on totals against 0.97 with the correct plan, and 0.63 against 0.88 on averages.
+
+### Harness v2, `team_v2*` and `reconstruct_R` in `run_ledger.py`
+
+Built on `tree_mergeable`, with four switches, none of which says how to do the task:
+
+- **R:** two workers per store. Where both report and the reports differ (compared by code after removing case, spacing, and markdown, only to decide whether to call an agent), a checker settles the store. A store with one usable report keeps it.
+- **C:** the leader who writes the instruction also answers, continuing its own conversation with the merged reports.
+- **F:** before answering, the final agent may write `ASK: Store k: ...` or `ASK: all stores: ...` once; each question goes to a fresh call with that store's instruction, ledger, and report.
+- **Q:** a prompt prefix shared by a round's calls is charged once, as prompt caching bills it. Results now carry `charged_tokens`; for older systems it equals `total_tokens`.
+
+`reconstruct_R` is the correct plan with R. `run_wide.py` now counts later turns of a conversation in the local token count, and retries Cloudflare 520-524 errors, which DeepInfra returned for hours.
+
+**Live checks on 6 problems (4 and 32 stores) changed R twice:**
+
+- Shown both workers' outputs, a checker repeated worker A's slip on a 4-store total and endorsed it. The checker now works the store alone first, with exactly a worker's prompt, and only then sees the two short reports.
+- Working alone, the checker made the same slip again: it dropped one 9 of the adjacent pair "9, 9" and got 44 instead of 53. **The same model on the same ledger repeats the same error**, so redundancy only catches random slips.
+- A worker that wrote "REPORT:" with nothing after it counted as missing; it is now "(empty)".
+- At 2k tokens per store, two copies leave each worker about 415 output tokens against about 1160 for one copy, and on long plans up to 63 of 64 workers were cut off, while 19-34k of the 64k went unused in reserves. **Decision: run v2 without a budget for now** (10M tokens, so only the provider's 16k output cap applies), with the references rerun the same way.
+
+### No-budget results, main set, `results/ledger_v2/` (partial)
+
+Same 120 problems as the Haiku pilot. The no-budget `tree_mergeable` had not reached 32 stores when this was written.
+
+| system | 4 | 8 | 16 | 32 | all | critical tokens | charged tokens |
+|---|---|---|---|---|---|---|---|
+| Haiku single, 32k | 1.00 | 1.00 | 0.92 | 0.57 | 0.87 | 706 | 2.0k |
+| team_v2, no budget | 0.93 | 0.80 | 0.57 | 0.47 | 0.69 | 1551 | 13.5k |
+| tree_mergeable, no budget (86 problems) | 0.87 | 0.88 | 0.48 | | 0.75 | 1250 | 8.5k |
+| tree_mergeable, 32k | 0.80 | 0.82 | 0.53 | 0.13 | 0.57 | 1340 | 12.1k |
+| 12B single, 32k | 0.96 | 0.72 | 0.28 | 0.11 | 0.52 | 668 | 1.7k |
+
+- team_v2 minus Haiku: -0.18 [-0.27, -0.10]. Minus the 32k leader team: +0.12 [+0.02, +0.23]. Minus the 12B single: +0.17 [+0.07, +0.29].
+- Against `tree_mergeable` without a budget, on the problems both have finished: +0.02 [-0.10, +0.12]. **So far the gain looks like the removed budget, not v2's features.**
+- Without a budget the two copies rarely disagree (median 0-1 disputed stores per problem), so the checker seldom runs, and the leader asked a question in 1 of 120 problems. No call reached the 16k output cap.
+
+### 27B leader over 12B workers, rerun with current prompts, main set, 32k
+
+| system | 4 | 8 | 16 | 32 | all |
+|---|---|---|---|---|---|
+| 27B leader, 12B team (`hierarchy_tree_trace`) | 0.88 | 0.68 | 0.47 | 0.03 | 0.51 |
+| 12B leader, 12B team | 0.84 | 0.71 | 0.63 | 0.14 | 0.58 |
+| 27B single | 0.93 | 0.88 | 0.38 | 0.19 | 0.59 |
+
+The 27B leader is worse than the 12B leader, -0.07 [-0.12, -0.01], and than the 27B alone, -0.08 [-0.13, -0.03]. Its instructions are longer (median 1348 characters against 1065), consistent with failure mode 2: it collapses at 32 stores. This is a 27B leader under a 32k budget, not a 27B leader in general. The merge set and `tree_mergeable` with a 27B leader are still running.
+
+### Open
+
+- No-budget queue: `tree_mergeable` at 32 stores, the correct plan, `reconstruct_R`, the 12B single, then the ablations `team_v2_noR`, `team_v2_noC`, `team_v2_noF`, on both sets.
+- 27B leader on the merge set; the 8-row replication of the shape set.
+- Check whether the two copies agree because they make the same slip, which would explain why R seldom fires.
+
 ## 2026-11-30 night: swarm scaling against single agents at matched accuracy, `results/swarm/`
 
 ### Goal

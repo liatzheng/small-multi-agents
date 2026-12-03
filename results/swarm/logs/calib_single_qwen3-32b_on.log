@@ -1,0 +1,23 @@
+=== single/qwen3-32b/on N=1 seed 0, 20 problems
+w16-g1-top_customer: correct, 5873 tokens, 175.44s wall, 175.44s critical path, 4726 ideal
+w16-g1-above: wrong_answer, 9782 tokens, 356.3s wall, 356.29s critical path, 8629 ideal
+w16-g1-distinct: correct, 3523 tokens, 109.69s wall, 109.68s critical path, 2363 ideal
+w16-g2-top_customer: correct, 8311 tokens, 223.11s wall, 223.1s critical path, 7164 ideal
+w16-g2-above: wrong_answer, 8525 tokens, 207.62s wall, 207.61s critical path, 7372 ideal
+w16-g2-distinct: correct, 4224 tokens, 80.57s wall, 80.56s critical path, 3064 ideal
+w16-g3-top_customer: correct, 7394 tokens, 157.36s wall, 157.35s critical path, 6264 ideal
+w16-g3-above: correct, 9393 tokens, 215.82s wall, 215.82s critical path, 8257 ideal
+w16-g3-distinct: correct, 4914 tokens, 102.22s wall, 102.21s critical path, 3771 ideal
+w16-g4-top_customer: correct, 6722 tokens, 120.72s wall, 120.72s critical path, 5588 ideal
+w16-g4-above: wrong_answer, 7004 tokens, 134.39s wall, 134.38s critical path, 5864 ideal
+w16-g4-distinct: correct, 4828 tokens, 94.37s wall, 94.37s critical path, 3681 ideal
+w16-g5-top_customer: correct, 11110 tokens, 305.86s wall, 305.85s critical path, 9982 ideal
+w16-g5-above: correct, 7759 tokens, 155.38s wall, 155.37s critical path, 6625 ideal
+w16-g5-distinct: correct, 3498 tokens, 52.44s wall, 52.43s critical path, 2357 ideal
+w16-g6-top_customer: correct, 9054 tokens, 202.36s wall, 202.36s critical path, 7942 ideal
+w16-g6-above: correct, 9120 tokens, 254.52s wall, 254.51s critical path, 8002 ideal
+w16-g6-distinct: correct, 3042 tokens, 84.01s wall, 84.0s critical path, 1917 ideal
+w16-g7-top_customer: correct, 6293 tokens, 222.58s wall, 222.58s critical path, 5153 ideal
+Retrying in 1s after HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"qwen/qwen3-32b is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"DeepInfra","is_byok":false,"provider_error_code":"rate_limit_exceeded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/d
+w16-g7-above: correct, 7277 tokens, 292.21s wall, 290.99s critical path, 6131 ideal
+calib_single_qwen3-32b_on done

@@ -353,7 +353,9 @@ SYSTEMS = ("single_agent", "ensemble", "hierarchy_oracle", "hierarchy_reconstruc
            "hierarchy_tree_trace", "hierarchy_json_trace", "hierarchy_json_tree_trace",
            "peers_tree_trace", "tree_backward", "tree_rehearse", "tree_backward_rehearse",
            "tree_mergeable", "tree_leader_rule", "hierarchy_tree2_reconstruct_trace",
-           "hierarchy_tree2_trace", "hierarchy_ceo_trace", "tree_steps", "tree_mergeable_steps")
+           "hierarchy_tree2_trace", "hierarchy_ceo_trace", "tree_steps", "tree_mergeable_steps",
+           "team_v2", "team_v2_noR", "team_v2_noC", "team_v2_noF", "team_v2_noQ",
+           "reconstruct_R")
 # The reconstructor's share is held back from the workers so they cannot starve it.
 RECONSTRUCT_SHARE = 4
 PLAN_SHARE = 8
@@ -459,7 +461,7 @@ def finish(problem, budget, calls, prediction, **fields):
         **problem, **fields, "prediction": prediction, "correct": all(hits),
         "target_accuracy": sum(hits) / len(hits), "calls": calls, "budget": budget,
         "input_tokens": input_tokens, "output_tokens": output_tokens,
-        "total_tokens": input_tokens + output_tokens,
+        "total_tokens": input_tokens + output_tokens, "charged_tokens": spent(calls),
     }
 
 
@@ -658,12 +660,13 @@ def reconstruct_steps(problem, instruction, items, cap, seed, calls, template=RE
 
 
 def merge_steps(problem, instruction, reports, budget, seed, calls, tree,
-                prompts=(RECONSTRUCT_PROMPT, MERGE_PROMPT), fan_in=FAN_IN, per=1):
+                prompts=(RECONSTRUCT_PROMPT, MERGE_PROMPT), fan_in=FAN_IN, final=None, per=1):
     """Merge worker reports in one reconstructor call, or in a tree of mergers when tree is set.
 
     Each tree level runs its mergers in parallel, and the budget left after the workers is
-    split evenly over the merge calls still to come. per is the number of consecutive stores
-    each report covers.
+    split evenly over the merge calls still to come. final, if given, replaces the
+    reconstructor: a generator function of the labelled items, the budget left, and the seed.
+    per is the number of consecutive stores each report covers.
     """
     def label(lo, hi):
         return f"Store {lo}" if lo == hi else f"Stores {lo}-{hi}"
@@ -676,7 +679,7 @@ def merge_steps(problem, instruction, reports, budget, seed, calls, tree,
     pending = sum(sizes) + 1
     seed += 1 + len(reports)
     for level, size in enumerate(sizes, start=1):
-        left = budget - sum(c["total_tokens"] for c in calls)
+        left = budget - spent(calls)
         groups = [items[g * fan_in:(g + 1) * fan_in] for g in range(size)]
         requests = []
         for g, group in enumerate(groups):
@@ -696,10 +699,17 @@ def merge_steps(problem, instruction, reports, budget, seed, calls, tree,
                           "status": reply_status(reply, report), "report": report})
             merged.append((span, report))
         items = merged
-    left = budget - sum(c["total_tokens"] for c in calls)
+    left = budget - spent(calls)
+    if final:
+        return (yield from final([(label(*span), r) for span, r in items], left, seed))
     return (yield from reconstruct_steps(
         problem, instruction, [(label(*span), r) for span, r in items], left, seed, calls,
         prompts[0]))
+
+
+def spent(calls):
+    """Tokens charged so far: a prompt prefix shared by a round's calls is charged once."""
+    return sum(c["total_tokens"] - c.get("shared_tokens", 0) for c in calls)
 
 
 def report_fields(calls):
@@ -1580,6 +1590,241 @@ def ceo_steps(problem, budget, seed, plan_prompt=CEO_PLAN_PROMPT,
     return finish(problem, budget, calls, prediction, **fields)
 
 
+# Harness v2: features the harness adds around a leader, none of which says how to do the task.
+# R: two workers per store; where both report and differ, a checker first works the store alone,
+# like a third worker, and only then sees their reports. Shown the workers' outputs at once, a
+# checker repeated one worker's slip and endorsed it.
+# C: the leader who writes the instruction answers from the merged reports, in the same conversation.
+# F: before answering, the final agent may ask stores one round of questions.
+# Q: a prompt prefix shared by a round's calls is charged once, as prompt caching bills it; without
+# it, two copies of every worker do not fit the budget.
+RECONCILE_TURN = (
+    "Two other workers followed the same instruction on this ledger, and their reports differ:"
+    "\n\n{reports}\n\nCompare their reports with yours and find out which parts are right by "
+    "checking against the ledger. " + TRACE + " Then write a line starting with REPORT: followed "
+    "by the correct report in the form the instruction asks for."
+)
+LEADER_PROMPT = MERGEABLE_PLAN_PROMPT.replace(
+    "A reconstructor will then see the question, your instruction, and every worker's report, "
+    "but not the ledgers, and must answer the question from the reports alone.",
+    "Other agents will merge the workers' reports; later you will see the merged reports, but "
+    "not the ledgers, and must answer the question from them alone.", 1).replace(
+    "the reconstructor does that last step once", "you do that last step once", 1)
+ASK_OPTION = ("If something you need is missing or looks wrong, you may ask first instead of "
+              "answering: write only lines of the form ASK: Store <number>: <question> or "
+              "ASK: all stores: <question>. Each store's worker still has its ledger and will "
+              "reply, and then you answer.")
+ASK = re.compile(r"^[\W_]*ASK[*_\s]*:[*_\s]*(all\s+stores|store\s+(\d+))[*_\s]*[:\-–]\s*(.+?)\s*$",
+                 re.I | re.M)
+ASK_SHARE = 8
+
+
+@functools.cache
+def _tokenizer():
+    from tokenizers import Tokenizer
+    return Tokenizer.from_file(str(tokenizer_file()))
+
+
+def count_tokens(text):
+    return len(_tokenizer().encode(text, add_special_tokens=False).ids)
+
+
+def team_report(reply):
+    """The text after REPORT:, "(empty)" when the marker has nothing after it, or None."""
+    if reply["stop_reason"] != "stop":
+        return None
+    report = extract_report(reply["final_text"])
+    if report is None and REPORT_LINE.search(reply["final_text"]):
+        return "(empty)"
+    return report
+
+
+def same_report(a, b):
+    """Whether two reports say the same thing up to case, spacing, and markdown."""
+    def norm(r):
+        return re.sub(r"[\s*_`]+", "", r.lower())
+    return a is not None and b is not None and norm(a) == norm(b)
+
+
+def parse_asks(text, k):
+    """Questions per store from ASK lines; a question to all stores goes to each of them."""
+    asks = {}
+    for target, store, question in ASK.findall(text or ""):
+        for i in (range(1, k + 1) if not store else [int(store)] if 1 <= int(store) <= k else []):
+            asks.setdefault(i, []).append(question)
+    return asks
+
+
+def shared_round(calls, prefix):
+    """Charge a round's shared prompt prefix once: every call but the first gets it back."""
+    for c in calls[1:]:
+        c["shared_tokens"] = min(prefix, c["input_tokens"])
+
+
+def team_v2_steps(problem, budget, seed, copies=2, leader_answers=True, ask=True, shared=True,
+                  oracle=False):
+    """A leader plans, copies workers follow its instruction on each store, a checker settles
+    stores whose reports differ, a tree of agents merges, and the final agent may ask stores
+    once before answering. oracle gives the workers the correct instruction instead."""
+    k, form = len(problem["stores"]), problem["answer_format"]
+    calls, thread = [], None
+    if oracle:
+        instruction = problem["oracle_instruction"]
+    else:
+        thread = [{"role": "system",
+                   "content": LEADER_PROMPT if leader_answers else MERGEABLE_PLAN_PROMPT},
+                  {"role": "user", "content": f"There are {problem['width']} stores with "
+                                              f"{problem['rows']} rows each. One ledger looks like "
+                                              f"this:\n{problem['stores'][0]}\n\n"
+                                              f"Question: {problem['question']}"}]
+        (reply,) = yield [{"messages": thread, "cap": budget // PLAN_SHARE, "seed": seed,
+                           "job": "plan"}]
+        calls.append({"stage": "planner", "messages": thread, **reply})
+        instruction = reply["final_text"].strip() if reply["stop_reason"] == "stop" else ""
+        if not instruction:
+            status = "invalid_plan" if reply["stop_reason"] == "stop" else reply["stop_reason"]
+            return finish(problem, budget, calls, None, status=status, failed_stage="planner")
+        # Without C the reports go to a fresh reconstructor instead of this conversation.
+        thread = thread + [{"role": "assistant", "content": instruction}] if leader_answers else None
+    held = budget // RECONSTRUCT_SHARE + (budget // ASK_SHARE if ask else 0)
+    pool = budget - spent(calls) - held
+    # With two copies a fifth of the pool is kept for checkers; what they leave goes to merging.
+    if copies > 1:
+        pool = pool * 4 // 5
+    prefix = count_tokens(TRACE_WORK_PROMPT + "\n\n" + instruction) if shared else 0
+    cap = prefix + (pool - prefix) // (copies * k)
+
+    requests = [{"messages": [{"role": "system", "content": TRACE_WORK_PROMPT},
+                              {"role": "user", "content": f"{instruction}\n\n{store}"}],
+                 "cap": cap, "seed": seed + i + 10000 * c}
+                for c in range(copies) for i, store in enumerate(problem["stores"], start=1)]
+    replies = yield requests
+    copy = [[None] * copies for _ in range(k)]
+    workers = []
+    for n, (request, reply) in enumerate(zip(requests, replies)):
+        c, i = divmod(n, k)
+        report = team_report(reply)
+        copy[i][c] = {"stage": "worker", "store": i + 1, "copy": c,
+                      "messages": request["messages"], **reply,
+                      "status": reply_status(reply, report), "report": report}
+        workers.append(copy[i][c])
+    if shared:
+        shared_round(workers, prefix)
+    calls += workers
+    # A store with one usable report keeps it; one whose two reports differ goes to a checker.
+    reports = [copy[i][0]["report"] or (copy[i][1]["report"] if copies > 1 else None)
+               for i in range(k)]
+    differ = [i for i in range(k) if copies > 1 and None not in (copy[i][0]["report"],
+              copy[i][1]["report"]) and not same_report(copy[i][0]["report"], copy[i][1]["report"])]
+    # A check charges at most a worker's allowance for turn one, and for turn two the turn-one
+    # output, the reports, and another allowance; stores past what the budget allows keep copy A.
+    allowance = cap - prefix
+    affordable = max(0, budget - held - spent(calls)) // (3 * allowance + 300)
+    checked = differ[:affordable]
+    if checked:
+        firsts = [{"messages": copy[i][0]["messages"], "cap": cap, "seed": seed + 20000 + i}
+                  for i in checked]
+        replies = yield firsts
+        rechecks, turns = [], []
+        for i, request, reply in zip(checked, firsts, replies):
+            turns.append({"stage": "checker_first", "store": i + 1,
+                          "messages": request["messages"], **reply,
+                          "status": reply_status(reply, team_report(reply)),
+                          "report": team_report(reply)})
+            shown = "\n".join(f"Worker {'AB'[c]}: {copy[i][c]['report']}" for c in range(copies))
+            messages = request["messages"] + [
+                {"role": "assistant", "content": reply["final_text"]},
+                {"role": "user", "content": RECONCILE_TURN.format(reports=shown)}]
+            context = sum(count_tokens(m["content"]) for m in messages) + 8 * len(messages)
+            rechecks.append({"messages": messages, "cap": context + allowance,
+                             "seed": seed + 25000 + i})
+        replies = yield rechecks
+        for i, request, reply, first in zip(checked, rechecks, replies, turns):
+            report = team_report(reply)
+            turn = {"stage": "checker", "store": i + 1, "messages": request["messages"], **reply,
+                    "status": reply_status(reply, report), "report": report}
+            if shared:
+                # Turn one repeats a worker's prompt, and turn two resends turn one.
+                first["shared_tokens"] = min(prefix, first["input_tokens"])
+                turn["shared_tokens"] = min(first["input_tokens"], turn["input_tokens"])
+            # A checker that fails leaves the first copy's report, as one worker would have.
+            reports[i] = report or reports[i]
+            turns.append(turn)
+        calls += turns
+
+    def answer(items, left, final_seed):
+        body = "\n\n".join(f"{label} report:\n{r or '(no report)'}" for label, r in items)
+        directive = ("Combine them to answer the question. " + TRACE + " "
+                     + (ASK_OPTION + " " if ask else "")
+                     + "End your response with the final answer on its own line in the form " + form)
+        if thread:
+            messages = thread + [{"role": "user", "content": f"Here are the merged reports.\n\n"
+                                                             f"{body}\n\n{directive}"}]
+            job = "plan"
+        else:
+            system = TRACE_RECONSTRUCT_PROMPT.format(form=form)
+            if ask:
+                system = system.replace("End your response", ASK_OPTION + " End your response", 1)
+            messages = team_messages(system, problem, instruction, items)
+            job = "merge"
+        (reply,) = yield [{"messages": messages, "cap": left, "seed": final_seed, "job": job}]
+        text = reply["final_text"] if reply["stop_reason"] == "stop" else ""
+        asks = parse_asks(text, k) if ask else {}
+        prediction, _ = parse_answer(text, problem)
+        calls.append({"stage": "reconstructor", "messages": messages, **reply,
+                      "status": "asked" if asks else reply_status(reply, prediction),
+                      "asked": sorted(asks)})
+        if not asks:
+            return prediction, reply_status(reply, prediction)
+
+        targets = sorted(asks)
+        left = (budget - spent(calls)) // 2
+        cap = prefix + (left - prefix) // len(targets)
+        requests = [{"messages": [{"role": "system", "content": TRACE_WORK_PROMPT},
+                                  {"role": "user", "content":
+                                   f"{instruction}\n\n{problem['stores'][i - 1]}\n\n"
+                                   f"Your report was:\n{reports[i - 1] or '(no report)'}\n\n"
+                                   "The team asks: " + " ".join(asks[i]) + "\nAnswer from your "
+                                   "ledger, then write a line starting with REPORT: followed by "
+                                   "your reply."}],
+                     "cap": cap, "seed": seed + 30000 + i} for i in targets]
+        replies = yield requests
+        followups = []
+        for i, request, reply in zip(targets, requests, replies):
+            said = extract_report(reply["final_text"]) if reply["stop_reason"] == "stop" else None
+            followups.append({"stage": "follow_up", "store": i, "messages": request["messages"],
+                              **reply, "status": reply_status(reply, said), "report": said})
+        if shared:
+            shared_round(followups, prefix)
+        calls.extend(followups)
+        shown = "\n\n".join(f"Store {c['store']} replies:\n{c['report'] or '(no reply)'}"
+                            for c in followups)
+        messages = messages + [{"role": "assistant", "content": text},
+                               {"role": "user", "content": f"{shown}\n\nNow answer the question; "
+                                "you cannot ask again. " + TRACE + " End your response with the "
+                                "final answer on its own line in the form " + form}]
+        (reply,) = yield [{"messages": messages, "cap": budget - spent(calls),
+                           "seed": final_seed + 1, "job": job}]
+        prediction, _ = parse_answer(reply["final_text"], problem)
+        calls.append({"stage": "reconstructor", "after_asking": True, "messages": messages, **reply,
+                      "status": reply_status(reply, prediction)})
+        return prediction, reply_status(reply, prediction)
+
+    # With the correct instruction, mergers get the same prompt as the correct-plan reference.
+    prediction, status = yield from merge_steps(
+        problem, instruction, reports, budget, seed, calls, True,
+        _TRACE_MERGE if oracle else (TRACE_RECONSTRUCT_PROMPT, MERGEABLE_MERGE_PROMPT),
+        final=answer)
+    asked = [c["asked"] for c in calls if c.get("asked")]
+    fields = {**report_fields(calls), "instruction": instruction, "differ": len(differ),
+              "asked": asked[0] if asked else []}
+    if oracle:
+        fields["code_merge_correct"] = merge_reports(problem, reports) == problem["answer"]
+    if status != "answered":
+        fields["status"] = status
+    return finish(problem, budget, calls, prediction, **fields)
+
+
 def with_jobs(steps, jobs):
     """Send requests tagged with a job (plan, merge, manager) to that job's model, if one is set."""
     replies = None
@@ -1701,6 +1946,12 @@ SOLVERS.update({
     "hierarchy_ceo_trace": functools.partial(
         ceo_steps, manager_plan_prompt=TRACE_MANAGER_PLAN_PROMPT, work_prompt=TRACE_WORK_PROMPT,
         manager_merge_prompt=TRACE_MANAGER_MERGE_PROMPT, ceo_merge_prompt=TRACE_CEO_MERGE_PROMPT),
+    "team_v2": team_v2_steps,
+    "team_v2_noR": functools.partial(team_v2_steps, copies=1),
+    "team_v2_noC": functools.partial(team_v2_steps, leader_answers=False),
+    "team_v2_noF": functools.partial(team_v2_steps, ask=False),
+    "team_v2_noQ": functools.partial(team_v2_steps, shared=False),
+    "reconstruct_R": functools.partial(team_v2_steps, oracle=True, ask=False),
 })
 
 
@@ -1782,7 +2033,8 @@ def main():
                "peers_tree_trace", "tree_backward", "tree_rehearse",
                "tree_backward_rehearse", "tree_mergeable", "tree_leader_rule",
                "hierarchy_tree2_trace", "hierarchy_ceo_trace", "tree_steps",
-               "tree_mergeable_steps"} & set(args.systems)
+               "tree_mergeable_steps", "team_v2", "team_v2_noR", "team_v2_noC",
+               "team_v2_noF", "team_v2_noQ", "reconstruct_R"} & set(args.systems)
     if planned and any(p.get("links") for p in problems):
         parser.error(f"{', '.join(sorted(planned))} cannot run problems with linked rows")
 

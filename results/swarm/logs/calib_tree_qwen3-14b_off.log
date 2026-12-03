@@ -1,0 +1,7 @@
+=== tree/qwen3-14b/off N=16 seed 0, 5 problems
+w16-g1-top_customer: correct, 14436 tokens, 213.2s wall, 62.81s critical path, 2344 ideal
+w16-g1-above: correct, 12913 tokens, 229.47s wall, 74.22s critical path, 2349 ideal
+w16-g1-distinct: correct, 8794 tokens, 132.01s wall, 25.15s critical path, 797 ideal
+w16-g2-top_customer: wrong_answer, 13132 tokens, 289.9s wall, 87.3s critical path, 2339 ideal
+w16-g2-above: correct, 12647 tokens, 267.9s wall, 90.51s critical path, 2374 ideal
+calib_tree_qwen3-14b_off done

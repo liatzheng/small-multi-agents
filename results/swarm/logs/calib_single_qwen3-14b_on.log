@@ -1,0 +1,22 @@
+=== single/qwen3-14b/on N=1 seed 0, 20 problems
+w16-g1-top_customer: correct, 9630 tokens, 209.39s wall, 209.38s critical path, 8483 ideal
+w16-g1-above: correct, 8660 tokens, 140.28s wall, 140.28s critical path, 7507 ideal
+w16-g1-distinct: correct, 3102 tokens, 40.78s wall, 40.78s critical path, 1942 ideal
+w16-g2-top_customer: wrong_answer, 8739 tokens, 136.39s wall, 136.39s critical path, 7592 ideal
+w16-g2-above: wrong_answer, 7465 tokens, 118.59s wall, 118.58s critical path, 6312 ideal
+w16-g2-distinct: correct, 2694 tokens, 26.03s wall, 26.02s critical path, 1534 ideal
+w16-g3-top_customer: wrong_answer, 5736 tokens, 103.99s wall, 103.98s critical path, 4606 ideal
+w16-g3-above: correct, 6094 tokens, 92.13s wall, 92.12s critical path, 4958 ideal
+w16-g3-distinct: wrong_answer, 3424 tokens, 52.92s wall, 52.91s critical path, 2281 ideal
+w16-g4-top_customer: correct, 6646 tokens, 115.48s wall, 115.47s critical path, 5512 ideal
+w16-g4-above: wrong_answer, 5846 tokens, 124.12s wall, 124.11s critical path, 4706 ideal
+w16-g4-distinct: correct, 4516 tokens, 85.85s wall, 85.84s critical path, 3369 ideal
+w16-g5-top_customer: wrong_answer, 6706 tokens, 140.98s wall, 140.98s critical path, 5578 ideal
+w16-g5-above: correct, 9290 tokens, 290.77s wall, 290.77s critical path, 8156 ideal
+w16-g5-distinct: correct, 2193 tokens, 22.54s wall, 22.53s critical path, 1052 ideal
+w16-g6-top_customer: correct, 8283 tokens, 221.15s wall, 221.14s critical path, 7171 ideal
+w16-g6-above: correct, 8458 tokens, 173.33s wall, 173.32s critical path, 7340 ideal
+w16-g6-distinct: wrong_answer, 3126 tokens, 44.56s wall, 44.55s critical path, 2001 ideal
+w16-g7-top_customer: correct, 6872 tokens, 122.4s wall, 122.4s critical path, 5732 ideal
+w16-g7-above: correct, 10798 tokens, 264.05s wall, 264.05s critical path, 9652 ideal
+calib_single_qwen3-14b_on done
