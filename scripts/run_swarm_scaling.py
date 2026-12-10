@@ -1,13 +1,11 @@
-"""Paired 4/8-worker Qwen and Gemma rerun. Completed trials are flushed to resumable JSONL."""
+"""Paired 2/4/8/16-worker Qwen and Gemma runs with resumable JSONL logs."""
 import argparse
-import sys
 import concurrent.futures as cf
 import fcntl
 import hashlib
 import http.client
 import json
 import os
-import subprocess
 import threading
 import time
 import urllib.error
@@ -15,19 +13,16 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from jinja2.sandbox import ImmutableSandboxedEnvironment
-
-SOURCE = Path.home() / ".codex/worktrees/gemma-swarm-reproduction/small-multi-agents"
-sys.path.insert(0, str(SOURCE))
-
 import run_swarm as ref
-from compare_swarm_questions import CORPUS
-from run_gemma_swarm import GemmaChat, invalid_template
-from run_qwen_paired import CORPUS_HASH, INFLIGHT, LIMIT
+from swarm_tokenizers import asset, load_template
 
 HERE = Path(__file__).resolve().parents[1]
-OUT = HERE / "results/qwen-gemma-2-4-8-16"
-GEMMA_ASSETS = Path.home() / "Library/Application Support/cs2823-gemma-swarm/tokenizers/gemma3"
+CORPUS = HERE / "results/swarm/problems.jsonl"
+CORPUS_HASH = "c96c66780735816cb009ea70db20d4e150a4893b6cb109b6f408836d6273cfe7"
+RUN_NAME = "qwen-gemma-2-4-8-16"
+OUT = Path(os.environ.get("SWARM_RUNS_DIR", HERE / "runs")) / RUN_NAME
+INFLIGHT = 64
+LIMIT = 200_000
 ROUTES = {"qwen": ("qwen/qwen3-14b", "deepinfra/fp8/priority"),
           "gemma": ("google/gemma-3-12b-it", "deepinfra/bf16/priority")}
 SAMPLING = {**ref.SAMPLING[False], "frequency_penalty": 0, "presence_penalty": 0,
@@ -44,6 +39,37 @@ def retryable(status):
     return status in RETRY["http_codes"] or 500 <= status < 600
 
 
+def source_hashes():
+    names = ("run_swarm_scaling.py", "run_swarm.py", "run_ledger.py", "run_wide.py",
+             "generate_ledger.py", "swarm_tokenizers.py")
+    return {f"scripts/{name}": hashlib.sha256((HERE / "scripts" / name).read_bytes()).hexdigest()
+            for name in names}
+
+
+def load_corpus():
+    problems = ref.read_problems(CORPUS)
+    if hashlib.sha256(CORPUS.read_bytes()).hexdigest() != CORPUS_HASH or len({ref.problem_id(p) for p in problems}) != 100:
+        raise ValueError("Unexpected 100-question corpus")
+    return problems
+
+
+def swarm_settings():
+    manifest = OUT / "manifest.json"
+    if not manifest.exists():
+        raise SystemExit(f"Run scripts/run_swarm_scaling.py first; missing {manifest}")
+    settings = json.loads(manifest.read_text())["settings"]
+    if settings["sources"] != source_hashes() or settings["corpus_sha256"] != CORPUS_HASH:
+        raise ValueError("The swarm results were recorded with a different harness or corpus")
+    return settings
+
+
+def api_key():
+    key = os.environ.get("OPENROUTER_API_KEY")
+    if not key:
+        raise SystemExit("Set OPENROUTER_API_KEY before running live trials")
+    return key
+
+
 def fetch_endpoint(key):
     model, tag = ROUTES[key]
     with urllib.request.urlopen(f"https://openrouter.ai/api/v1/models/{model}/endpoints", timeout=60) as r:
@@ -57,24 +83,26 @@ def fetch_endpoint(key):
 
 
 class MatchedChat(ref.QwenChat):
+    expected_provider = "deepinfra"
+
     def __init__(self, key, auth, context, max_output):
         model, provider = ROUTES[key]
-        tokenizer = ref.tokenizer_file() if key == "qwen" else GEMMA_ASSETS / "tokenizer.json"
-        ref.OpenRouterChat.__init__(self, model, provider, auth, tokenizer, INFLIGHT)
+        self.setup(model, provider, auth, context, max_output,
+                   False if key == "qwen" else None, "qwen" if key == "qwen" else "gemma3")
+
+    def setup(self, model, provider, auth, context, max_output, thinking, family):
+        ref.OpenRouterChat.__init__(self, model, provider, auth, asset(family, "tokenizer.json"), INFLIGHT)
         self.context, self.max_output = context, max_output
-        self.thinking = False if key == "qwen" else None
-        self.stream = True
+        self.thinking, self.stream = thinking, True
         self.details = threading.local()
-        if key == "gemma":
-            env = ImmutableSandboxedEnvironment(trim_blocks=True, lstrip_blocks=True,
-                                                extensions=["jinja2.ext.loopcontrols"])
-            env.globals["raise_exception"] = invalid_template
-            self.template = env.from_string((GEMMA_ASSETS / "chat_template.jinja").read_text())
+        self.template = None if family == "qwen" else load_template(family)
 
     def count(self, messages):
-        if self.thinking is None:
-            return GemmaChat.count(self, messages)
-        return super().count(messages)
+        if self.template is None:
+            return super().count(messages)
+        text = self.template.render(messages=messages, bos_token="<bos>", eos_token="<eos>",
+                                    enable_thinking=self.thinking is True, add_generation_prompt=True)
+        return len(self.tokenizer.encode(text, add_special_tokens=False).ids)
 
     def call(self, request):
         self.details.trace = {}
@@ -109,7 +137,7 @@ class MatchedChat(ref.QwenChat):
             except (OSError, ValueError, http.client.HTTPException) as exc:
                 issue = repr(exc)[:200]
             else:
-                if (data.get("provider") or "").lower() != "deepinfra" or data["reasoning_chars"]:
+                if (data.get("provider") or "").lower() != self.expected_provider or data["reasoning_chars"]:
                     raise RuntimeError("Unexpected provider or reasoning content in response")
                 self.details.trace = {"failed_attempts": failed, "cost_usd": data["usage"].get("cost"),
                                       "served_model": data.get("served_model")}
@@ -169,9 +197,8 @@ def main():
     args = parser.parse_args()
     if args.pilot:
         OUT = OUT.with_name(OUT.name + '-pilot')
-    problems = ref.read_problems(CORPUS)
-    if hashlib.sha256(CORPUS.read_bytes()).hexdigest() != CORPUS_HASH or len({ref.problem_id(p) for p in problems}) != 100:
-        raise ValueError("Unexpected 100-question corpus")
+    problems = load_corpus()
+    auth = api_key()
     OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / "run.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -183,10 +210,7 @@ def main():
             routes=ROUTES, context=context, max_output=max_output, corpus_sha256=CORPUS_HASH,
             sampling=SAMPLING, retry=RETRY, conditions=CELLS, order=ORDERS, inflight=INFLIGHT,
             safety_limit=LIMIT, pilot=args.pilot,
-            sources={str(path): hashlib.sha256(path.read_bytes()).hexdigest()
-                     for path in [Path(__file__), *(SOURCE / name for name in (
-                         "run_swarm.py", "run_gemma_swarm.py", "run_qwen_paired.py",
-                         "compare_swarm_questions.py"))]})))
+            sources=source_hashes())))
         if manifest.exists():
             previous = json.loads(manifest.read_text())
             if previous["settings"] != settings:
@@ -195,8 +219,6 @@ def main():
             manifest.write_text(json.dumps(dict(
                 started_utc=datetime.now(timezone.utc).isoformat(),
                 endpoints=endpoints, settings=settings), indent=2) + "\n")
-        auth = os.getenv("OPENROUTER_API_KEY") or subprocess.check_output(
-            ["/usr/bin/security", "find-generic-password", "-s", "OpenRouter", "-w"], text=True).strip()
         chats = {k: MatchedChat(k, auth, context, max_output) for k in ROUTES}
         try:
             blocks = 1 if args.pilot else 8

@@ -114,4 +114,31 @@ Each round of model calls across a batch of problems (`--batch-size`, default 64
 - `results/` and `figures/` — tracked run data and figures at their existing paths.
 - `docs/` — worklog, examples, and paper source.
 
-`scripts/results` is a compatibility link to `results/`: the archived QA runs validate source hashes and expect results beside their runners. The matched Qwen/Gemma rerun scripts still require the original harness worktree and tokenizer assets recorded in the run manifests; the saved logs and plots do not require these dependencies.
+`scripts/results` is a compatibility link to `results/`: the archived QA runs validate source hashes and expect results beside their runners.
+
+## Matched Qwen and Gemma swarms
+
+From the root of a fresh clone on macOS or Linux:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-swarm.txt
+python scripts/plot_swarm_scaling_ratios.py
+```
+
+The plot command uses the checked-in swarm and solo logs and writes to `runs/matched-accuracy-plots/`. It needs neither credentials nor tokenizers.
+
+For live experiments, set `OPENROUTER_API_KEY` in your environment, then run:
+
+```sh
+python scripts/run_swarm_scaling.py --pilot
+python scripts/run_swarm_scaling.py
+python scripts/run_solo_ladders.py
+python scripts/run_cloudflare_solo.py
+python scripts/run_cloudflare_solo.py --qwen32
+```
+
+Live runs send benchmark prompts to OpenRouter and can incur charges. The scripts download revision-pinned tokenizers and Gemma chat templates into the standard Hugging Face cache. Set `HF_TOKEN` if a checkpoint requires Hugging Face access. Route availability and parameter support are checked before trials; the solo ladder reports incompatible routes rather than silently changing settings. Cloudflare and the lower Qwen3-32B cap are labeled in the plots.
+
+New logs go under `runs/` (override with `SWARM_RUNS_DIR`); the checked-in logs and their original manifests remain archival. Use the same run root for the swarm, solo ladder, and supplemental runs. On macOS, prefix a live command with `caffeinate -i` to prevent idle sleep.

@@ -159,7 +159,7 @@ def tree_steps(problem, budget, seed, workers, merge="trace"):
     return finish(problem, budget, calls, prediction, **fields)
 
 
-def read_stream(request):
+def read_stream(request, *, deadline_seconds=None):
     """Read a streamed completion into the shape of a plain one, with when the first token came.
 
     The first token is the first chunk carrying any text or thinking, so the time to it covers
@@ -167,8 +167,12 @@ def read_stream(request):
     """
     content, reasoning, first = [], [], None
     data = {"choices": [{"message": {}, "finish_reason": None}], "usage": None}
+    deadline = time.monotonic() + deadline_seconds if deadline_seconds is not None else None
+    http_start = time.perf_counter()
     with urllib.request.urlopen(request, timeout=600) as response:
         for raw in response:
+            if deadline is not None and time.monotonic() >= deadline:
+                raise TimeoutError("stream exceeded its request deadline")
             line = raw.decode("utf-8", errors="replace").strip()
             if not line.startswith("data:"):
                 continue
@@ -182,6 +186,8 @@ def read_stream(request):
                 break
             data["id"] = chunk.get("id", data.get("id"))
             data["provider"] = chunk.get("provider", data.get("provider"))
+            if chunk.get("model"):
+                data["served_model"] = chunk["model"]
             if chunk.get("usage"):
                 data["usage"] = chunk["usage"]
             for choice in chunk.get("choices") or []:
@@ -193,6 +199,8 @@ def read_stream(request):
                 reasoning.append(thought)
                 if choice.get("finish_reason"):
                     data["choices"][0]["finish_reason"] = choice["finish_reason"]
+    data["http_stream_seconds"] = round(time.perf_counter() - http_start, 4)
+    data["http_first_token_seconds"] = None if first is None else round(first - http_start, 4)
     if data["usage"] is None and data["choices"][0]["finish_reason"] != "error":
         raise ValueError("stream ended without usage")
     data["choices"][0]["message"]["content"] = "".join(content)
@@ -318,6 +326,8 @@ class QwenChat(OpenRouterChat):
             # seconds is the successful attempt; call_seconds adds failed attempts and waits.
             "seconds": seconds, "call_seconds": round(ended - started, 2),
             "first_token_seconds": first, "retries": retries,
+            "http_stream_seconds": data.get("http_stream_seconds"),
+            "http_first_token_seconds": data.get("http_first_token_seconds"),
             "started_at": started, "ended_at": ended, "generation_id": data.get("id"),
             "model": self.model, "provider": data.get("provider"),
         }
@@ -419,6 +429,9 @@ def run_limited(steps, chat, problem, limit):
     calls = [c for rs in rounds for c in rs]
     for name, measure in TIME_MEASURES.items():
         result[name] = round(measure(rounds, calls), 2) if calls else 0
+    if calls and all(c.get("http_stream_seconds") is not None for c in calls):
+        result["http_round_seconds"] = round(sum(max(c["http_stream_seconds"] for c in rs)
+                                                 for rs in rounds), 4)
     result["critical_seconds"] = result["round_seconds"]
     result["critical_output_tokens"] = result["ideal_time"]
     return result

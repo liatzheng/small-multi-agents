@@ -1,8 +1,7 @@
+import argparse
 import concurrent.futures as futures
 import json
-import threading
 from functools import partial
-from pathlib import Path
 
 import run_swarm_scaling as shared
 import plot_swarm_scaling_ratios as figures
@@ -27,25 +26,10 @@ LADDERS = {
 
 class SoloChat(shared.MatchedChat):
     def __init__(self, family, model, route, auth, context, max_output, thinking):
-        assets = None
+        tokenizer_family = "qwen"
         if family == "gemma":
-            folder = "26b" if "26b" in model else "31b" if "31b" in model else "gemma3"
-            assets = shared.GEMMA_ASSETS.with_name(folder)
-        tokenizer = assets / "tokenizer.json" if assets else shared.ref.tokenizer_file()
-        shared.ref.OpenRouterChat.__init__(self, model, route, auth, tokenizer, shared.INFLIGHT)
-        self.context, self.max_output = context, max_output
-        self.thinking, self.stream = thinking, True
-        self.details = threading.local()
-        if assets:
-            env = shared.ImmutableSandboxedEnvironment(trim_blocks=True, lstrip_blocks=True,
-                                                       extensions=["jinja2.ext.loopcontrols"])
-            env.globals["raise_exception"] = shared.invalid_template
-            self.template = env.from_string((assets / "chat_template.jinja").read_text())
-
-    def count(self, messages):
-        if hasattr(self, "template"):
-            return shared.GemmaChat.count(self, messages)
-        return shared.ref.QwenChat.count(self, messages)
+            tokenizer_family = "26b" if "26b" in model else "31b" if "31b" in model else "gemma3"
+        self.setup(model, route, auth, context, max_output, thinking, tokenizer_family)
 
 
 def endpoint(model, precision, thinking, context, max_output):
@@ -95,13 +79,10 @@ def collect(config, chat, problems, seed, block):
 
 
 def main():
-    swarm = json.loads((shared.OUT / "manifest.json").read_text())["settings"]
-    for filename, digest in swarm["sources"].items():
-        if shared.hashlib.sha256(Path(filename).read_bytes()).hexdigest() != digest:
-            raise ValueError(f"Swarm source changed: {filename}")
-    if shared.hashlib.sha256(shared.CORPUS.read_bytes()).hexdigest() != swarm["corpus_sha256"]:
-        raise ValueError("Swarm corpus changed")
-    problems = shared.ref.read_problems(shared.CORPUS)
+    argparse.ArgumentParser(description="Run the matched Qwen and Gemma solo ladders").parse_args()
+    auth = shared.api_key()
+    swarm = shared.swarm_settings()
+    problems = shared.load_corpus()
     context, max_output = swarm["context"], swarm["max_output"]
     routes, errors = {}, {}
     for family, ladder in LADDERS.items():
@@ -125,8 +106,6 @@ def main():
         if manifest.exists() and json.loads(manifest.read_text()) != provenance:
             raise ValueError("Solo manifest changed")
         manifest.write_text(json.dumps(provenance, indent=2) + "\n")
-        auth = shared.os.getenv("OPENROUTER_API_KEY") or shared.subprocess.check_output(
-            ["/usr/bin/security", "find-generic-password", "-s", "OpenRouter", "-w"], text=True).strip()
         chats = {config: SoloChat(family, model, route, auth, context, max_output, thinking)
                  for config, (family, model, route, thinking) in routes.items()}
         try:
@@ -140,7 +119,7 @@ def main():
             for chat in chats.values():
                 chat.pool.shutdown()
                 chat.fetchers.shutdown()
-        figures.main(solo_root=OUT / "single")
+        figures.main(solo_root=OUT / "single", swarm_root=shared.OUT)
         print(f"COMPLETE: {len(routes) * 300} trials; {len(errors)} incompatible checkpoints", flush=True)
 
 

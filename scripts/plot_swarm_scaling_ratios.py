@@ -1,6 +1,6 @@
+import argparse
 import csv
 import json
-import sys
 from pathlib import Path
 
 import matplotlib
@@ -11,25 +11,22 @@ from matplotlib.lines import Line2D
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = Path.home() / ".codex/worktrees/gemma-swarm-reproduction/small-multi-agents"
-sys.path.insert(0, str(SOURCE))
 
 from run_swarm import problem_id, read_problems
 from swarm_analysis import Table, quantiles, side, subsets
 
 RUNS = ROOT / "results/qwen-gemma-2-4-8-16"
-GEMMA = Path.home() / "Library/Application Support/cs2823-gemma-swarm/runs/single"
 WORKERS = {2: "o", 4: "^", 8: "s", 16: "D"}
 LEVELS = (.10, .20, .30, .40, .50, .60, .70, .80)
 MIN_SUPPORT = .90
 METRICS = ("wall_seconds", "total_tokens")
 BASELINES = {
-    "qwen": ("Qwen3 14B", SOURCE / "results/swarm/single", {
+    "qwen": ("Qwen3 14B", {
         "qwen3-30b-a3b": "Qwen3 30B A3B",
         "qwen3-32b": "Qwen3 32B",
         "qwen3-235b-a22b-2507": "Qwen3 235B A22B",
     }),
-    "gemma": ("Gemma 3 12B", GEMMA, {
+    "gemma": ("Gemma 3 12B", {
         "gemma-3-27b-it": "Gemma 3 27B",
         "gemma-4-26b-a4b-it": "Gemma 4 26B A4B",
         "gemma-4-31b-it": "Gemma 4 31B",
@@ -62,9 +59,9 @@ def summarize(directory, config, workers, corpus, seeds, draws):
     return np.median(samples, axis=0), support
 
 
-def collect(family, solo_root, models, corpus, seeds, extra_solo):
+def collect(family, solo_root, models, corpus, seeds, extra_solo, swarm_root=RUNS):
     draws = subsets(np.random.default_rng(0), 2000, len(corpus), seeds, 3) if seeds > 3 else None
-    swarms = {workers: summarize(RUNS / family / f"n{workers}", family, workers, corpus, 3, None)
+    swarms = {workers: summarize(swarm_root / family / f"n{workers}", family, workers, corpus, 3, None)
               for workers in WORKERS}
     rows = []
     excluded = []
@@ -137,17 +134,27 @@ def plot(family, title, rows, styles, output, limits, historical):
     plt.close(figure)
 
 
-def main(solo_root=None, extra_solo=None):
-    problems = read_problems(SOURCE / "results/swarm/problems.jsonl")
+def supplemental_baselines(primary):
+    return {
+        "single/gemma-4-26b-a4b-it/off": (
+            primary.with_name(primary.name + "-cloudflare") / "single", "Cloudflare; cross-provider"),
+        "single/qwen3-32b/off": (
+            primary.with_name(primary.name + "-qwen32") / "single", "16,384 output-token cap"),
+    }
+
+
+def main(solo_root=None, extra_solo=None, swarm_root=RUNS, output=None):
+    problems = read_problems(ROOT / "results/swarm/problems.jsonl")
     corpus = {problem_id(problem): problem for problem in problems}
     if len(corpus) != 100:
         raise ValueError("Expected the 100-question swarm corpus")
-    historical = solo_root is None
-    output = RUNS / ("matched-accuracy" if historical else "matched-accuracy-solo-rerun")
-    output.mkdir(exist_ok=True)
-    results = {family: (title, *collect(family, solo_root or archive, models, corpus,
-                                       16 if historical else 3, extra_solo or {}))
-               for family, (title, archive, models) in BASELINES.items()}
+    primary = swarm_root.with_name(swarm_root.name + "-solo")
+    solo_root = solo_root or primary / "single"
+    extra_solo = supplemental_baselines(primary) if extra_solo is None else extra_solo
+    output = output or swarm_root / "matched-accuracy-solo-rerun"
+    output.mkdir(parents=True, exist_ok=True)
+    results = {family: (title, *collect(family, solo_root, models, corpus, 3, extra_solo, swarm_root))
+               for family, (title, models) in BASELINES.items()}
     limits = []
     for metric in ("time_ratio", "token_ratio"):
         values = [1, *(row[metric] for _, rows, _, _ in results.values() for row in rows)]
@@ -156,13 +163,14 @@ def main(solo_root=None, extra_solo=None):
         if not rows:
             print(f"{family}: no supported points to plot")
             continue
-        plot(family, title, rows, styles, output, limits, historical)
+        plot(family, title, rows, styles, output, limits, historical=False)
         with (output / f"{family}-matched-accuracy.csv").open("w", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
             writer.writeheader()
             writer.writerows(rows)
         with (output / f"{family}-excluded-points.csv").open("w", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(excluded[0]))
+            writer = csv.DictWriter(stream, fieldnames=("solo", "workers", "accuracy", "route_note",
+                                                        "solo_support", "swarm_support"))
             writer.writeheader()
             writer.writerows(excluded)
         print(f"{family}: {len(rows)} points, {len(excluded)} excluded; "
@@ -170,4 +178,8 @@ def main(solo_root=None, extra_solo=None):
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Regenerate matched-accuracy ratio plots")
+    parser.add_argument("--swarm-root", type=Path, default=RUNS)
+    parser.add_argument("--output", type=Path, default=ROOT / "runs/matched-accuracy-plots")
+    args = parser.parse_args()
+    main(swarm_root=args.swarm_root, output=args.output)
