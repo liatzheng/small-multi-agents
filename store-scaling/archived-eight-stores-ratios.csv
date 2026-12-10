@@ -1,0 +1,2 @@
+solo,swarm,mean_accuracy,solo_over_swarm_time,solo_over_swarm_cost,solo_mean_usd,swarm_mean_usd,solo_median_s,swarm_median_s,solo_low,solo_high,solo_high_fraction,swarm_low,swarm_high,swarm_high_fraction
+Gemma 27B solo,12B team,0.7,0.4005951948900341,0.14477583898363533,0.00020291733333333334,0.0014015966666666667,27.595,68.885,32000,32000,0.0,32000,32000,0.0

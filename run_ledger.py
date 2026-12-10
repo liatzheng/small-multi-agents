@@ -661,6 +661,7 @@ def reconstruct_steps(problem, instruction, items, cap, seed, calls, template=RE
 
 def merge_steps(problem, instruction, reports, budget, seed, calls, tree,
                 prompts=(RECONSTRUCT_PROMPT, MERGE_PROMPT), fan_in=FAN_IN, final=None, per=1):
+                prompts=(RECONSTRUCT_PROMPT, MERGE_PROMPT), fan_in=FAN_IN, final=None):
     """Merge worker reports in one reconstructor call, or in a tree of mergers when tree is set.
 
     Each tree level runs its mergers in parallel, and the budget left after the workers is

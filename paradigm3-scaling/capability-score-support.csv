@@ -1,0 +1,16 @@
+system,agents,budget_M,series,runs,mean_score_pct
+GPT-6.1 Terra swarm,2,2.0,original,3,11.285966666666667
+GPT-6.1 Terra swarm,2,8.0,original,3,16.266833333333334
+GPT-6.1 Terra swarm,2,32.0,original,10,29.06328
+GPT-6.1 Terra swarm,4,2.0,original,3,9.958633333333333
+GPT-6.1 Terra swarm,4,8.0,original,3,15.420133333333334
+GPT-6.1 Terra swarm,4,32.0,original,10,25.357499999999998
+GPT-6.1 Terra swarm,8,2.0,original,3,8.410233333333332
+GPT-6.1 Terra swarm,8,8.0,original,3,17.839733333333335
+GPT-6.1 Terra swarm,8,32.0,original,10,31.999969999999998
+GPT-6.1 Terra swarm,8,32.0,rerun,5,31.47768
+GPT-6.1 Terra swarm,16,32.0,original,5,33.297799999999995
+GPT-6.1 Terra swarm,32,32.0,original,5,23.197819999999997
+GPT-6.1 Terra,1,8.0,plain solo,3,16.5209
+Claude Sonnet 5.5,1,8.0,plain solo,3,41.71586666666666
+GPT-6.1 Sol,1,8.0,plain solo,10,53.270050000000005
