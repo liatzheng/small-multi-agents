@@ -11,18 +11,18 @@ The committed baseline outputs provide the plans, single-agent answers, old-team
 From the repository root, the score table can be rebuilt offline using the Python standard library.
 
 ```sh
-python3 score_qa_quoted_handoff.py --out /tmp/quoted-handoff-score
+python3 scripts/score_qa_quoted_handoff.py --out /tmp/quoted-handoff-score
 ```
 
 For an offline replay that verifies request signatures and token budgets, use the same Python environment and pinned tokenizers as the original replication. Set the two tokenizer paths in the command below. Replay needs no API credential.
 
 ```sh
-python run_qa_quoted_handoff.py --gemma-tokenizer "$gemma_tokenizer" --qwen-tokenizer "$qwen_tokenizer" --replay
+python scripts/run_qa_quoted_handoff.py --gemma-tokenizer "$gemma_tokenizer" --qwen-tokenizer "$qwen_tokenizer" --replay
 ```
 
 For fresh inference, omit `--replay` and supply `--out` with a new directory. The runner reads the provider credential from the environment or prompts privately, checkpoints completed generations, and resumes interrupted runs. The scorer's `--dir` selects the new results. Use `--pending` to list any answers that need a new reference-equivalence decision, then save those decisions by key as 0 or 1 in that directory's `review_decisions.json`.
 
-[Original design and pinned tokenizers](../qa_replication/README.md) · [Inference runner](../../run_qa_quoted_handoff.py) · [Scoring and audit](../../score_qa_quoted_handoff.py) · [Results](RESULTS.md)
+[Original design and pinned tokenizers](../qa_replication/README.md) · [Inference runner](../../scripts/run_qa_quoted_handoff.py) · [Scoring and audit](../../scripts/score_qa_quoted_handoff.py) · [Results](RESULTS.md)
 
 ## What changed in the reader reports
 

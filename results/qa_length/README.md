@@ -15,13 +15,13 @@ Expanded Wikipedia prose is adapted from the contributors to the individual Engl
 From the repository root, run with the same two tokenizer files used by the previous pilot. Inputs are prebuilt. The optional preparation script additionally uses `mwparserfromhell==0.7.2`. Pass an empty output directory when building new inputs. Article revisions fetched on a different date can differ.
 
 ```sh
-python run_qa_length.py --gemma-tokenizer /path/to/gemma3-tokenizer.json --qwen-tokenizer /path/to/qwen14-tokenizer.json --resume
+python scripts/run_qa_length.py --gemma-tokenizer /path/to/gemma3-tokenizer.json --qwen-tokenizer /path/to/qwen14-tokenizer.json --resume
 ```
 
 To regenerate the tables offline from the recorded runs, execute the following in the repository root. The scorer combines the original short-pilot reviews, exact matches, and the stored judgments of the remaining masked answers.
 
 ```sh
-python score_qa_length.py
+python scripts/score_qa_length.py
 ```
 
 [Results](RESULTS.md) · [Scored answers](answer_review.jsonl) · [Review decisions](review_decisions.json)

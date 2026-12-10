@@ -17,15 +17,15 @@ Score whether the final answer matches a published reference in meaning. One ass
 To check the window geometry offline, run the following from the repository root. Drop `--check` for inference. Existing completed pairs are reused when their run settings match.
 
 ```sh
-python run_qa_window.py --gemma-tokenizer /path/to/gemma3-tokenizer.json --qwen-tokenizer /path/to/qwen14-tokenizer.json --check
-python score_qa_window.py
+python scripts/run_qa_window.py --gemma-tokenizer /path/to/gemma3-tokenizer.json --qwen-tokenizer /path/to/qwen14-tokenizer.json --check
+python scripts/score_qa_window.py
 ```
 
 [Corpus and article sources](../qa_length/README.md) · [Results](RESULTS.md) · [Raw calls](runs/) · [Reviewed predictions](answer_review.jsonl)
 
 ## Follow-up on note length
 
-After the primary run, Gemma had used the entire 384-token note allowance in 22 of 30 two-window answers. We repeated both Gemma policies on all 30 questions with a 768-token limit for both self-notes and team reader reports. Window size, shared budget, batch order, prompts, seed, model, plan and answer limits stay fixed. Identical requests reuse the original responses and are fully metered. This exploratory sensitivity check was chosen after the primary results. Run `python run_qa_window_notes.py --gemma-tokenizer /path/to/gemma3-tokenizer.json` to reproduce it from the primary runs.
+After the primary run, Gemma had used the entire 384-token note allowance in 22 of 30 two-window answers. We repeated both Gemma policies on all 30 questions with a 768-token limit for both self-notes and team reader reports. Window size, shared budget, batch order, prompts, seed, model, plan and answer limits stay fixed. Identical requests reuse the original responses and are fully metered. This exploratory sensitivity check was chosen after the primary results. Run `python scripts/run_qa_window_notes.py --gemma-tokenizer /path/to/gemma3-tokenizer.json` to reproduce it from the primary runs.
 
 
 ## Interpretation of the recorded run

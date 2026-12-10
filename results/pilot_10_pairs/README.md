@@ -43,10 +43,10 @@ All 60 predictions matched the answer key.
 To reproduce from the repository root in the project Python environment, save fresh logs to new paths.
 
 ```sh
-python generate_problems.py --pairs 10 --seed 2026 > pilot-problems.jsonl
-python run_single_agent.py pilot-problems.jsonl --budget 4000 --seed 42 --output single-agent-rerun.jsonl
-python run_ensemble.py pilot-problems.jsonl --budget 4000 --seed 42 --output ensemble-rerun.jsonl
-python run_hierarchy.py pilot-problems.jsonl --budget 4000 --seed 42 --output hierarchy-rerun.jsonl
+python scripts/generate_problems.py --pairs 10 --seed 2026 > pilot-problems.jsonl
+python scripts/run_single_agent.py pilot-problems.jsonl --budget 4000 --seed 42 --output single-agent-rerun.jsonl
+python scripts/run_ensemble.py pilot-problems.jsonl --budget 4000 --seed 42 --output ensemble-rerun.jsonl
+python scripts/run_hierarchy.py pilot-problems.jsonl --budget 4000 --seed 42 --output hierarchy-rerun.jsonl
 ```
 
 This pilot covers one model, one starting seed for each system, one budget, and single-digit problems with two arithmetic steps. Accuracy changes by 10 percentage points for each additional correct problem within a kind.

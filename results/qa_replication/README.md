@@ -24,7 +24,7 @@ Run these commands from the repository root on macOS or Linux with Python 3.9 or
 
 ```sh
 output_dir=$(mktemp -d)
-python3 score_qa_replication.py --out "$output_dir"
+python3 scripts/score_qa_replication.py --out "$output_dir"
 cmp results/qa_replication/RESULTS.md "$output_dir/RESULTS.md"
 cmp results/qa_replication/answer_review.jsonl "$output_dir/answer_review.jsonl"
 ```
@@ -38,7 +38,7 @@ python -m pip install tokenizers==0.22.2
 tokenizer_dir=$(mktemp -d)
 curl -fL https://huggingface.co/unsloth/gemma-3-4b-it/resolve/bf46152c47f5dd20b896357cb51abc4c03b8ee8c/tokenizer.json -o "$tokenizer_dir/gemma.json"
 curl -fL https://huggingface.co/Qwen/Qwen3-14B/resolve/40c069824f4251a91eefaf281ebe4c544efd3e18/tokenizer.json -o "$tokenizer_dir/qwen.json"
-python run_qa_replication.py --gemma-tokenizer "$tokenizer_dir/gemma.json" --qwen-tokenizer "$tokenizer_dir/qwen.json" --replay
+python scripts/run_qa_replication.py --gemma-tokenizer "$tokenizer_dir/gemma.json" --qwen-tokenizer "$tokenizer_dir/qwen.json" --replay
 ```
 
 For a fresh paid run, use a new output directory with the frozen input corpus. The runner reads `OPENROUTER_API_KEY` from the environment or prompts for it privately. Repeating the command resumes completed work. New generations can differ at the same seed.
@@ -46,8 +46,8 @@ For a fresh paid run, use a new output directory with the frozen input corpus. T
 ```sh
 run_dir=$(mktemp -d)
 cp results/qa_replication/cases.jsonl.gz results/qa_replication/review_decisions.json "$run_dir/"
-python run_qa_replication.py --dir "$run_dir" --gemma-tokenizer "$tokenizer_dir/gemma.json" --qwen-tokenizer "$tokenizer_dir/qwen.json"
-python score_qa_replication.py --dir "$run_dir" --pending
+python scripts/run_qa_replication.py --dir "$run_dir" --gemma-tokenizer "$tokenizer_dir/gemma.json" --qwen-tokenizer "$tokenizer_dir/qwen.json"
+python scripts/score_qa_replication.py --dir "$run_dir" --pending
 ```
 
-For each new answer listed by `--pending`, record its `key` as 1 or 0 in the run directory’s `review_decisions.json` using the rubric above. Then run `python score_qa_replication.py --dir "$run_dir"`. The frozen corpus is sufficient for both replay and fresh inference. The optional corpus builder uses `mwparserfromhell==0.7.2` and fetches Wikipedia revisions available at preparation time. [Corpus builder](../../prepare_qa_replication.py) · [Inference runner](../../run_qa_replication.py) · [Scorer](../../score_qa_replication.py)
+For each new answer listed by `--pending`, record its `key` as 1 or 0 in the run directory’s `review_decisions.json` using the rubric above. Then run `python scripts/score_qa_replication.py --dir "$run_dir"`. The frozen corpus is sufficient for both replay and fresh inference. The optional corpus builder uses `mwparserfromhell==0.7.2` and fetches Wikipedia revisions available at preparation time. [Corpus builder](../../scripts/prepare_qa_replication.py) · [Inference runner](../../scripts/run_qa_replication.py) · [Scorer](../../scripts/score_qa_replication.py)

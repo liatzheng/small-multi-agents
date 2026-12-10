@@ -13,19 +13,19 @@ The size check replaced `2hop__156700_73244` with the first eligible reserve bef
 From the repository root, the saved generations and shared answer decisions suffice for offline scoring. The following command writes the tables and the outcome for every matched evaluation.
 
 ```sh
-python3 score_qa_holdout.py --out /tmp/qa-holdout-score
+python3 scripts/score_qa_holdout.py --out /tmp/qa-holdout-score
 ```
 
 For offline request replay, use the two [pinned tokenizers and Python environment](../qa_replication/README.md) with the original inference scripts. Assign their local paths to `gemma_tokenizer` and `qwen_tokenizer`.
 
 ```sh
 study=results/qa_handoff_holdout
-python run_qa_replication.py --dir "$study/baseline" --gemma-tokenizer "$gemma_tokenizer" --qwen-tokenizer "$qwen_tokenizer" --replay
-python run_qa_quoted_handoff.py --baseline "$study/baseline" --out "$study/handoff" --gemma-tokenizer "$gemma_tokenizer" --qwen-tokenizer "$qwen_tokenizer" --replay
+python scripts/run_qa_replication.py --dir "$study/baseline" --gemma-tokenizer "$gemma_tokenizer" --qwen-tokenizer "$qwen_tokenizer" --replay
+python scripts/run_qa_quoted_handoff.py --baseline "$study/baseline" --out "$study/handoff" --gemma-tokenizer "$gemma_tokenizer" --qwen-tokenizer "$qwen_tokenizer" --replay
 ```
 
 For fresh provider generations, copy the frozen corpus into a new study's `baseline` folder and run the same two inference commands there without `--replay`. The scripts charge cached plans to each team's logical budget. The scorer's `--dir` selects that study. Use `--pending` for any new non-exact answers, saving their equivalence decisions by key in its top-level `review_decisions.json`. During this experiment, baseline and new-team calls were interleaved across questions. One reviewer assessed unique answers from the three methods against the references, with condition labels hidden.
 
 The corpus-builder options for this sample are `--selection-seed 79308 --exclude results/qa_replication/cases.jsonl.gz` alongside the usual source cache, Wikipedia cache, tokenizer paths and destination. Wikipedia can change when the builder fetches live revisions. Use the frozen corpus to reproduce the exact inputs.
 
-[Comparison and per-seed results](RESULTS.md) · [Scoring code](../../score_qa_holdout.py) · [Per-evaluation outcomes](answer_review.jsonl)
+[Comparison and per-seed results](RESULTS.md) · [Scoring code](../../scripts/score_qa_holdout.py) · [Per-evaluation outcomes](answer_review.jsonl)

@@ -13,9 +13,9 @@ Compare final calls skipped and paired reference-equivalent accuracy with the tw
 From the repository root, use the [pinned tokenizers and Python environment](../qa_replication/README.md). The check command calculates affordability offline, and replay verifies the saved model requests and budget charges.
 
 ```sh
-python run_qa_second_report.py --gemma-tokenizer "$tokenizer_dir/gemma.json" --qwen-tokenizer "$tokenizer_dir/qwen.json" --check
-python run_qa_second_report.py --gemma-tokenizer "$tokenizer_dir/gemma.json" --qwen-tokenizer "$tokenizer_dir/qwen.json" --replay
-python score_qa_second_report.py --out /tmp/qa-second-report-scores
+python scripts/run_qa_second_report.py --gemma-tokenizer "$tokenizer_dir/gemma.json" --qwen-tokenizer "$tokenizer_dir/qwen.json" --check
+python scripts/run_qa_second_report.py --gemma-tokenizer "$tokenizer_dir/gemma.json" --qwen-tokenizer "$tokenizer_dir/qwen.json" --replay
+python scripts/score_qa_second_report.py --out /tmp/qa-second-report-scores
 ```
 
 For live inference, omit the mode flag and give the runner a new output directory with `--out`. The scorer accepts this directory with `--dir`. Use `--pending` to list unseen answers, then store their binary equivalence decisions by key in that directory’s `review_decisions.json`. Each run references the original upstream calls by signature and SHA-256 of the matching saved-notes run file.

@@ -29,13 +29,13 @@ The prepared questions are ready for use. Python 3.9+ and the `tokenizers` packa
 ```sh
 python -m pip install tokenizers
 python -m unittest test_qa
-python run_qa.py results/qa_pilot/cases.jsonl --output results/qa_pilot/gemma12b.jsonl --resume
+python scripts/run_qa.py results/qa_pilot/cases.jsonl --output results/qa_pilot/gemma12b.jsonl --resume
 ```
 
 Use `--dataset musique --limit 1` for one question. Removing these options and using the same output with `--resume` fills in the rest. Use `--summary` to read existing logs without sending requests. To reconstruct the pilot file, install `pyarrow` and choose a fresh output path.
 
 ```sh
-python prepare_qa.py --cache /tmp/qa-source --output /tmp/qa-pilot-cases.jsonl
+python scripts/prepare_qa.py --cache /tmp/qa-source --output /tmp/qa-pilot-cases.jsonl
 ```
 
 ## Reading the results

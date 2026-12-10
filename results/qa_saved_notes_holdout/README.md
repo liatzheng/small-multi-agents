@@ -11,9 +11,9 @@ The primary endpoint is the original reference-equivalent answer score. Reuse pr
 From the repository root, use the environment and tokenizers in the [replication instructions](../qa_replication/README.md). The commands below use the same `tokenizer_dir` variable as those instructions.
 
 ```sh
-python run_qa_saved_notes.py --gemma-tokenizer "$tokenizer_dir/gemma.json" --qwen-tokenizer "$tokenizer_dir/qwen.json" --check
-python run_qa_saved_notes.py --gemma-tokenizer "$tokenizer_dir/gemma.json" --qwen-tokenizer "$tokenizer_dir/qwen.json" --replay
-python score_qa_saved_notes.py --out /tmp/qa-saved-notes-score
+python scripts/run_qa_saved_notes.py --gemma-tokenizer "$tokenizer_dir/gemma.json" --qwen-tokenizer "$tokenizer_dir/qwen.json" --check
+python scripts/run_qa_saved_notes.py --gemma-tokenizer "$tokenizer_dir/gemma.json" --qwen-tokenizer "$tokenizer_dir/qwen.json" --replay
+python scripts/score_qa_saved_notes.py --out /tmp/qa-saved-notes-score
 ```
 
 For fresh inference, omit the mode flag and set `--out` to a new study directory. Set `OPENROUTER_API_KEY` in the process environment or enter the credential at the private prompt. For grading a new run, pass the same directory to the scorer with `--dir` and use `--pending` to list answers requiring review.

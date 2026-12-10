@@ -1,6 +1,6 @@
 # What the single agent wrote in the 50 missed-clue runs
 
-The earlier audit identified 50 matched runs across 19 fresh questions in which the split team’s first reader missed the expected intermediate clue, the team answered incorrectly, and the single agent earned credit. I reviewed the single agent’s saved first-half notes and final text and checked the supporting passages in its second batch. Both policies read the same two ten-document batches in the same order. [Original loss audit](FRESH_HANDOFF_LOSSES.md) · [Frozen passages](baseline/cases.jsonl.gz) · [Original grades](answer_review.jsonl) · [Single-agent prompt](../../run_qa_window.py)
+The earlier audit identified 50 matched runs across 19 fresh questions in which the split team’s first reader missed the expected intermediate clue, the team answered incorrectly, and the single agent earned credit. I reviewed the single agent’s saved first-half notes and final text and checked the supporting passages in its second batch. Both policies read the same two ten-document batches in the same order. [Original loss audit](FRESH_HANDOFF_LOSSES.md) · [Frozen passages](baseline/cases.jsonl.gz) · [Original grades](answer_review.jsonl) · [Single-agent prompt](../../scripts/run_qa_window.py)
 
 | What was in the single agent’s first-half notes | Gemma 3 12B | Qwen3-14B | Total |
 |---|---:|---:|---:|

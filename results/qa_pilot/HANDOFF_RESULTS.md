@@ -36,8 +36,8 @@ One response had an empty answer field and no answer in prose. The primary exact
 
 ## Reproducing the comparison
 
-Use the same pilot case file and Gemma baseline log. The runner takes the ledger Gemma tokenizer and the Qwen3-14B tokenizer pinned below. It reads the OpenRouter key from the environment or a hidden terminal prompt. Data, runner and tokenizer hashes are recorded in each output row. [Runner](../../run_qa_handoff.py) · [Pinned Qwen tokenizer](https://huggingface.co/Qwen/Qwen3-14B/blob/40c069824f4251a91eefaf281ebe4c544efd3e18/tokenizer.json)
+Use the same pilot case file and Gemma baseline log. The runner takes the ledger Gemma tokenizer and the Qwen3-14B tokenizer pinned below. It reads the OpenRouter key from the environment or a hidden terminal prompt. Data, runner and tokenizer hashes are recorded in each output row. [Runner](../../scripts/run_qa_handoff.py) · [Pinned Qwen tokenizer](https://huggingface.co/Qwen/Qwen3-14B/blob/40c069824f4251a91eefaf281ebe4c544efd3e18/tokenizer.json)
 
 ```sh
-python run_qa_handoff.py --gemma-tokenizer /path/to/gemma3-tokenizer.json --qwen-tokenizer /path/to/qwen14-tokenizer.json --output /tmp/new-handoff.jsonl --resume
+python scripts/run_qa_handoff.py --gemma-tokenizer /path/to/gemma3-tokenizer.json --qwen-tokenizer /path/to/qwen14-tokenizer.json --output /tmp/new-handoff.jsonl --resume
 ```

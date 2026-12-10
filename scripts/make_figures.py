@@ -16,7 +16,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-RESULTS = Path(__file__).parent / "results"
+RESULTS = Path(__file__).resolve().parents[1] / "results"
 TRACE = RESULTS / "ledger_trace/gemma-3-12b-it/b32000"
 NONE = RESULTS / "ledger_min/gemma-3-12b-it/b32000"
 NO_BUDGET = RESULTS / "ledger_v2/{}/gemma-3-12b-it/b10000000"
@@ -360,7 +360,7 @@ def interventions(out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--out", type=Path, default=Path(__file__).parent / "figures")
+    parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "figures")
     args = parser.parse_args()
     args.out.mkdir(exist_ok=True)
     for draw in (headline, width_panels, trace_ablation, where_lost, time_accuracy, hierarchies,

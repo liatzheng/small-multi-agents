@@ -21,8 +21,8 @@ The cap is a total token allowance across calls. Each model can take the full bu
 From the repository root, reproduce the live sweep or regenerate the report from saved outputs with these commands.
 
 ```sh
-python run_qa_budget.py --gemma-tokenizer /path/to/gemma3-tokenizer.json --qwen-tokenizer /path/to/qwen14-tokenizer.json
-python score_qa_budget.py
+python scripts/run_qa_budget.py --gemma-tokenizer /path/to/gemma3-tokenizer.json --qwen-tokenizer /path/to/qwen14-tokenizer.json
+python scripts/score_qa_budget.py
 ```
 
 

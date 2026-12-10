@@ -9,7 +9,7 @@ Across 720 matched evaluations, the single agent with notes was correct and the 
 | Missed the intended clue | 35 | 10 | 5 | 50 |
 | **Total** | **70** | **10** | **19** | **99** |
 
-The second reader received the complete first handoff and the ten passages from the other half. The final answerer received the original question and both reports. All 99 final calls ran and all 198 reader calls and 99 final calls finished normally. [Reader-to-reader prompt](../../run_qa_handoff.py) · [Final-answer prompt](../../run_qa.py)
+The second reader received the complete first handoff and the ten passages from the other half. The final answerer received the original question and both reports. All 99 final calls ran and all 198 reader calls and 99 final calls finished normally. [Reader-to-reader prompt](../../scripts/run_qa_handoff.py) · [Final-answer prompt](../../scripts/run_qa.py)
 
 A selected clue means the first reader singled out the intended person, place, or fact as the subject of the lookup, or already supplied the correct chain. It can still propose a false answer about that subject. A partial or conflicting clue includes a correct name in a contradictory quote, a competing lookup subject, or a location at the wrong geographic scale. A missed clue means the handoff supplied no usable identification of the intended subject. These judgments use the whole handoff, including its open question.
 

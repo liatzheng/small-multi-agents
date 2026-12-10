@@ -25,7 +25,7 @@ from compare_swarm_questions import CORPUS
 from run_gemma_swarm import GemmaChat, invalid_template
 from run_qwen_paired import CORPUS_HASH, INFLIGHT, LIMIT
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]
 OUT = HERE / "results/qwen-gemma-2-4-8-16"
 GEMMA_ASSETS = Path.home() / "Library/Application Support/cs2823-gemma-swarm/tokenizers/gemma3"
 ROUTES = {"qwen": ("qwen/qwen3-14b", "deepinfra/fp8/priority"),

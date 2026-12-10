@@ -19,7 +19,7 @@ from swarm_analysis import (TARGETS, Draws, Single, Table, accuracy_curve, compa
                             plot_diagnostic, plot_size_curves, quantiles, side, summarize,
                             time_agreement)
 
-RESULTS = Path(__file__).parent / "results"
+RESULTS = Path(__file__).resolve().parents[1] / "results"
 # The old logs have only these two time measures.
 TIMES = ("wall_seconds", "ideal_time")
 WIDTHS = (4, 8, 16, 32)
@@ -148,7 +148,7 @@ def report(summary):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--out", type=Path, default=Path(__file__).parent / "figures" / "swarm_pilot")
+    parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "figures" / "swarm_pilot")
     parser.add_argument("--boot", type=int, default=2000)
     args = parser.parse_args()
     for family, spec in FAMILIES.items():

@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path.home() / ".codex/worktrees/gemma-swarm-reproduction/small-multi-agents"
 sys.path.insert(0, str(SOURCE))
 

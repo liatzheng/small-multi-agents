@@ -6,7 +6,7 @@ On 60 fresh MuSiQue questions, one agent taking notes answered more questions co
 
 ## Run on Google Colab
 
-[Open the notebook in Colab](https://colab.research.google.com/github/liatzheng/small-multi-agents/blob/main/colab.ipynb)
+[Open the notebook in Colab](https://colab.research.google.com/github/liatzheng/small-multi-agents/blob/main/notebooks/colab.ipynb)
 
 Select **Runtime → Change runtime type → T4 GPU or A100 GPU**, then run the notebook cells in order and approve Google Drive access. It loads Qwen3-4B once and runs all three systems on the same problems. T4 uses FP16 and A100 uses BF16, with full model weights. CUDA loading streams weights onto the GPU to reduce host RAM use. Colab's installed CUDA PyTorch is retained, and its version is recorded alongside the model revision, GPU, precision, seeds, and repository commit.
 
@@ -16,7 +16,7 @@ The notebook saves each completed problem to `MyDrive/small-multi-agents/runs/<R
 
 ## Follow up the initial Colab run
 
-[Open the 8k/16k budget sweep in Colab](https://colab.research.google.com/github/liatzheng/small-multi-agents/blob/main/budget_sweep.ipynb). Select a T4 to match `initialresultscolab.ipynb`, then run all cells. It evaluates all three systems on the same four length-2/length-4 problems at 8k and 16k, for 24 new evaluations. The experiment code is pinned to the initial run's commit. Each problem is checkpointed in Drive, and the tables report accuracy, token usage, ensemble attempt outcomes, and hierarchy stage failures. Existing 4k logs are included when their environment and inputs match.
+[Open the 8k/16k budget sweep in Colab](https://colab.research.google.com/github/liatzheng/small-multi-agents/blob/main/notebooks/budget_sweep.ipynb). Select a T4 to match `initialresultscolab.ipynb`, then run all cells. It evaluates all three systems on the same four length-2/length-4 problems at 8k and 16k, for 24 new evaluations. The experiment code is pinned to the initial run's commit. Each problem is checkpointed in Drive, and the tables report accuracy, token usage, ensemble attempt outcomes, and hierarchy stage failures. Existing 4k logs are included when their environment and inputs match.
 
 ## Run the single-agent baseline
 
@@ -26,8 +26,8 @@ From the repository root, install the dependencies and generate one pair of prob
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python generate_problems.py --pairs 1 --seed 42 > problems.jsonl
-python run_single_agent.py problems.jsonl --budget 4000 --seed 42 --output results.jsonl
+python scripts/generate_problems.py --pairs 1 --seed 42 > problems.jsonl
+python scripts/run_single_agent.py problems.jsonl --budget 4000 --seed 42 --output results.jsonl
 ```
 
 Increase `--pairs` to generate a larger dataset. Each input line gets one fresh chat with the same system instruction. Only the problem text is sent to the model. The first seed selects problems and the second sets the sampling seed for each chat. The runner uses the original Qwen3-4B weights with thinking enabled and samples with temperature 0.6, top-p 0.95, and top-k 20. [Qwen model card](https://huggingface.co/Qwen/Qwen3-4B)
@@ -43,7 +43,7 @@ The [two-problem sample log](results/single_agent_smoke.jsonl) was produced on A
 Use the same generated input file and environment as the single-agent run.
 
 ```sh
-python run_ensemble.py problems.jsonl --budget 4000 --seed 42 --output ensemble_results.jsonl
+python scripts/run_ensemble.py problems.jsonl --budget 4000 --seed 42 --output ensemble_results.jsonl
 ```
 
 Each problem gets three fresh chats with sampling seeds 42, 43, and 44 when using the command above. Each chat sees the same problem and system instruction. The three caps are 1,333, 1,333, and 1,334 tokens, including each copy of the prompt. An attempt that finishes early leaves its remaining tokens unused.
@@ -57,7 +57,7 @@ The [ensemble sample log](results/ensemble_smoke.jsonl) records the three attemp
 Use the same input JSONL and environment as the baselines.
 
 ```sh
-python run_hierarchy.py problems.jsonl --budget 4000 --seed 42 --output hierarchy_results.jsonl
+python scripts/run_hierarchy.py problems.jsonl --budget 4000 --seed 42 --output hierarchy_results.jsonl
 ```
 
 1. The Qwen3-4B orchestrator reads the problem and writes one assignment for each worker. Its plan includes a boolean indicating whether worker 2 needs worker 1's result.
@@ -72,8 +72,8 @@ The [hierarchy sample log](results/hierarchy_smoke.jsonl) contains each stage's 
 ## Generate harder dependency problems
 
 ```sh
-python generate_problems.py --pairs 10 --seed 2028 --chain-length 2 > chains.jsonl
-python run_single_agent.py chains.jsonl --budget 4000 --seed 42 --output chain-results.jsonl
+python scripts/generate_problems.py --pairs 10 --seed 2028 --chain-length 2 > chains.jsonl
+python scripts/run_single_agent.py chains.jsonl --budget 4000 --seed 42 --output chain-results.jsonl
 ```
 
 Each target chain has `--chain-length` updates of the form `next = (factor * previous + offset) mod 97`. The prompt shuffles the equations and interleaves a third chain as a distractor. It has the same length unless `--distractor-length` sets another. Setting it to `N - 2D` keeps every prompt at `N` equations, so changing `D` changes the dependency path without changing the amount of text to read. `--modulus` (a prime), `--max-factor`, and `--max-offset` set the arithmetic in each update; the defaults are 97, 5, and 19. The solver must find the two requested variables and return their values in order.
@@ -82,7 +82,7 @@ Both members of a pair have the same givens, target labels, coefficients, and eq
 
 ## Run on Colab
 
-[budget_check.ipynb](budget_check.ipynb) runs the length-2 calibration pair through all three systems at 4k, 8k, and 16k tokens on an L4 GPU and summarizes accuracy, token use, cap hits, and time. It clones this repository, so push changes before running it. Results are saved in Google Drive under `MyDrive/small-multi-agents/results/budget_check/`, with a `b<budget>/` folder of per-system logs and two summary CSV files. Rerunning the cells after a disconnect resumes each run.
+[budget_check.ipynb](notebooks/budget_check.ipynb) runs the length-2 calibration pair through all three systems at 4k, 8k, and 16k tokens on an L4 GPU and summarizes accuracy, token use, cap hits, and time. It clones this repository, so push changes before running it. Results are saved in Google Drive under `MyDrive/small-multi-agents/results/budget_check/`, with a `b<budget>/` folder of per-system logs and two summary CSV files. Rerunning the cells after a disconnect resumes each run.
 
 ## Run with vLLM
 
@@ -90,19 +90,28 @@ Both members of a pair have the same givens, target labels, coefficients, and eq
 
 ```sh
 pip install -r requirements-vllm.txt
-python run_vllm.py chains.jsonl --out-dir runs/chains --budgets 4000 8000 16000 --resume
+python scripts/run_vllm.py chains.jsonl --out-dir runs/chains --budgets 4000 8000 16000 --resume
 ```
 
 Each round of model calls across a batch of problems (`--batch-size`, default 64) goes to vLLM together: one call per problem for the single agent, three for the ensemble, and one per stage for the hierarchy. Results are saved after each batch, and `--resume` continues from the last saved batch. Batched problems share wall time, so each record's `seconds` is an equal share of its batch, alongside `batch_size`. Records carry `backend: "vllm"`, and resume refuses to mix backends in one log. vLLM samples differently from Transformers, so compare systems only within one backend. vLLM 0.33.0 needs its own torch and transformers versions, so install it in a separate environment from `requirements.txt`. `--no-thinking` renders every call with Qwen3's thinking mode off; records carry `thinking`, and resume refuses to mix the two modes. For the hierarchy, `--thinking-stages planner` (with `--no-thinking`) lets only the listed stages think, and `--plan-prompt trace` gives the planner step-by-step instructions to trace each requested variable; hierarchy records carry `thinking_stages` and `plan_prompt`.
 
-[vllm_check.ipynb](vllm_check.ipynb) runs it on Colab against the existing Transformers pilot and budget-check results.
+[vllm_check.ipynb](notebooks/vllm_check.ipynb) runs it on Colab against the existing Transformers pilot and budget-check results.
 
-[calibrate_depth.ipynb](calibrate_depth.ipynb) runs the single agent with vLLM on development chain problems at several depths, with every prompt holding the same number of equations, to choose the depths and middle budget for the main grid. It uses development seed 3001, so the main grid must use another seed.
+[calibrate_depth.ipynb](notebooks/calibrate_depth.ipynb) runs the single agent with vLLM on development chain problems at several depths, with every prompt holding the same number of equations, to choose the depths and middle budget for the main grid. It uses development seed 3001, so the main grid must use another seed.
 
-[calibrate_hard.ipynb](calibrate_hard.ipynb) is the next step: the same development problems with harder arithmetic in each update (`mod 997`, factors up to 99, offsets up to 199), at 8k and 16k tokens. It reads the `calibrate_depth` results from Drive and compares the two. Each step has its own notebook and Drive folder, and later steps read earlier steps' saved files.
+[calibrate_hard.ipynb](notebooks/calibrate_hard.ipynb) is the next step: the same development problems with harder arithmetic in each update (`mod 997`, factors up to 99, offsets up to 199), at 8k and 16k tokens. It reads the `calibrate_depth` results from Drive and compares the two. Each step has its own notebook and Drive folder, and later steps read earlier steps' saved files.
 
-[find_failures.ipynb](find_failures.ipynb) looks for settings where the single agent makes mistakes, since it solved nearly every `calibrate_hard` problem at 16k. It runs the single agent at 8k and 16k under four options, each changing one thing: thinking off, Qwen3-1.7B, `mod 9973` arithmetic, or 28 equations per prompt.
+[find_failures.ipynb](notebooks/find_failures.ipynb) looks for settings where the single agent makes mistakes, since it solved nearly every `calibrate_hard` problem at 16k. It runs the single agent at 8k and 16k under four options, each changing one thing: thinking off, Qwen3-1.7B, `mod 9973` arithmetic, or 28 equations per prompt.
 
-[dev_systems.ipynb](dev_systems.ipynb) runs the single agent, ensemble, and hierarchy with thinking off on the `find_failures` `no_thinking` problems at 12k and 16k, where the single agent fails by wrong arithmetic and every system has room for a full solve. It adds tables for ensemble attempts and hierarchy stages.
+[dev_systems.ipynb](notebooks/dev_systems.ipynb) runs the single agent, ensemble, and hierarchy with thinking off on the `find_failures` `no_thinking` problems at 12k and 16k, where the single agent fails by wrong arithmetic and every system has room for a full solve. It adds tables for ensemble attempts and hierarchy stages.
 
-[dev_planner.ipynb](dev_planner.ipynb) reruns only the hierarchy on those problems at 16k with two planner fixes, since the default planner without thinking rarely split the work: a planner that thinks while the other stages do not, and the `trace` planner prompt. It compares both with the `dev_systems` runs and scores each planner's plans.
+[dev_planner.ipynb](notebooks/dev_planner.ipynb) reruns only the hierarchy on those problems at 16k with two planner fixes, since the default planner without thinking rarely split the work: a planner that thinks while the other stages do not, and the `trace` planner prompt. It compares both with the `dev_systems` runs and scores each planner's plans.
+## Repository layout
+
+- `scripts/` — Python runners, generators, scoring, plotting, and tests. Run commands from the repository root.
+- `notebooks/` — Colab and development notebooks. The pinned budget sweep still checks out its original revision.
+- `experiments/` — self-contained store and paradigm scaling studies.
+- `results/` and `figures/` — tracked run data and figures at their existing paths.
+- `docs/` — worklog, examples, and paper source.
+
+`scripts/results` is a compatibility link to `results/`: the archived QA runs validate source hashes and expect results beside their runners. The matched Qwen/Gemma rerun scripts still require the original harness worktree and tokenizer assets recorded in the run manifests; the saved logs and plots do not require these dependencies.
