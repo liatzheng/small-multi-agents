@@ -1,0 +1,34 @@
+solo,workers,accuracy,route_note,solo_support,swarm_support
+single/qwen3-30b-a3b/off,2,0.5,,1.0,0.0
+single/qwen3-30b-a3b/off,2,0.6,,1.0,0.0
+single/qwen3-30b-a3b/off,2,0.7,,1.0,0.0
+single/qwen3-30b-a3b/off,2,0.8,,0.0,0.0
+single/qwen3-30b-a3b/off,4,0.6,,1.0,0.0
+single/qwen3-30b-a3b/off,4,0.7,,1.0,0.0
+single/qwen3-30b-a3b/off,4,0.8,,0.0,0.0
+single/qwen3-30b-a3b/off,8,0.6,,1.0,0.0
+single/qwen3-30b-a3b/off,8,0.7,,1.0,0.0
+single/qwen3-30b-a3b/off,8,0.8,,0.0,0.0
+single/qwen3-30b-a3b/off,16,0.8,,0.0,1.0
+single/qwen3-32b/off,2,0.5,"16,384 output-token cap",1.0,0.0
+single/qwen3-32b/off,2,0.6,"16,384 output-token cap",1.0,0.0
+single/qwen3-32b/off,2,0.7,"16,384 output-token cap",0.0,0.0
+single/qwen3-32b/off,2,0.8,"16,384 output-token cap",0.0,0.0
+single/qwen3-32b/off,4,0.6,"16,384 output-token cap",1.0,0.0
+single/qwen3-32b/off,4,0.7,"16,384 output-token cap",0.0,0.0
+single/qwen3-32b/off,4,0.8,"16,384 output-token cap",0.0,0.0
+single/qwen3-32b/off,8,0.6,"16,384 output-token cap",1.0,0.0
+single/qwen3-32b/off,8,0.7,"16,384 output-token cap",0.0,0.0
+single/qwen3-32b/off,8,0.8,"16,384 output-token cap",0.0,0.0
+single/qwen3-32b/off,16,0.7,"16,384 output-token cap",0.0,1.0
+single/qwen3-32b/off,16,0.8,"16,384 output-token cap",0.0,1.0
+single/qwen3-235b-a22b-2507/none,2,0.5,,1.0,0.0
+single/qwen3-235b-a22b-2507/none,2,0.6,,1.0,0.0
+single/qwen3-235b-a22b-2507/none,2,0.7,,1.0,0.0
+single/qwen3-235b-a22b-2507/none,2,0.8,,1.0,0.0
+single/qwen3-235b-a22b-2507/none,4,0.6,,1.0,0.0
+single/qwen3-235b-a22b-2507/none,4,0.7,,1.0,0.0
+single/qwen3-235b-a22b-2507/none,4,0.8,,1.0,0.0
+single/qwen3-235b-a22b-2507/none,8,0.6,,1.0,0.0
+single/qwen3-235b-a22b-2507/none,8,0.7,,1.0,0.0
+single/qwen3-235b-a22b-2507/none,8,0.8,,1.0,0.0

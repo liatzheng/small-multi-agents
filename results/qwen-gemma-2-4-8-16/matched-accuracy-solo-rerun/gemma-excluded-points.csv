@@ -1,0 +1,47 @@
+solo,workers,accuracy,route_note,solo_support,swarm_support
+single/gemma-3-27b-it/none,2,0.4,,0.0,0.0
+single/gemma-3-27b-it/none,2,0.5,,0.0,0.0
+single/gemma-3-27b-it/none,2,0.6,,0.0,0.0
+single/gemma-3-27b-it/none,2,0.7,,0.0,0.0
+single/gemma-3-27b-it/none,2,0.8,,0.0,0.0
+single/gemma-3-27b-it/none,4,0.4,,0.0,1.0
+single/gemma-3-27b-it/none,4,0.5,,0.0,0.0
+single/gemma-3-27b-it/none,4,0.6,,0.0,0.0
+single/gemma-3-27b-it/none,4,0.7,,0.0,0.0
+single/gemma-3-27b-it/none,4,0.8,,0.0,0.0
+single/gemma-3-27b-it/none,8,0.4,,0.0,1.0
+single/gemma-3-27b-it/none,8,0.5,,0.0,1.0
+single/gemma-3-27b-it/none,8,0.6,,0.0,0.0
+single/gemma-3-27b-it/none,8,0.7,,0.0,0.0
+single/gemma-3-27b-it/none,8,0.8,,0.0,0.0
+single/gemma-3-27b-it/none,16,0.4,,0.0,1.0
+single/gemma-3-27b-it/none,16,0.5,,0.0,1.0
+single/gemma-3-27b-it/none,16,0.6,,0.0,1.0
+single/gemma-3-27b-it/none,16,0.7,,0.0,1.0
+single/gemma-3-27b-it/none,16,0.8,,0.0,0.0
+single/gemma-4-26b-a4b-it/off,2,0.4,Cloudflare; cross-provider,1.0,0.0
+single/gemma-4-26b-a4b-it/off,2,0.5,Cloudflare; cross-provider,1.0,0.0
+single/gemma-4-26b-a4b-it/off,2,0.6,Cloudflare; cross-provider,1.0,0.0
+single/gemma-4-26b-a4b-it/off,2,0.7,Cloudflare; cross-provider,1.0,0.0
+single/gemma-4-26b-a4b-it/off,2,0.8,Cloudflare; cross-provider,1.0,0.0
+single/gemma-4-26b-a4b-it/off,4,0.5,Cloudflare; cross-provider,1.0,0.0
+single/gemma-4-26b-a4b-it/off,4,0.6,Cloudflare; cross-provider,1.0,0.0
+single/gemma-4-26b-a4b-it/off,4,0.7,Cloudflare; cross-provider,1.0,0.0
+single/gemma-4-26b-a4b-it/off,4,0.8,Cloudflare; cross-provider,1.0,0.0
+single/gemma-4-26b-a4b-it/off,8,0.6,Cloudflare; cross-provider,1.0,0.0
+single/gemma-4-26b-a4b-it/off,8,0.7,Cloudflare; cross-provider,1.0,0.0
+single/gemma-4-26b-a4b-it/off,8,0.8,Cloudflare; cross-provider,1.0,0.0
+single/gemma-4-26b-a4b-it/off,16,0.8,Cloudflare; cross-provider,1.0,0.0
+single/gemma-4-31b-it/off,2,0.4,,1.0,0.0
+single/gemma-4-31b-it/off,2,0.5,,1.0,0.0
+single/gemma-4-31b-it/off,2,0.6,,1.0,0.0
+single/gemma-4-31b-it/off,2,0.7,,1.0,0.0
+single/gemma-4-31b-it/off,2,0.8,,1.0,0.0
+single/gemma-4-31b-it/off,4,0.5,,1.0,0.0
+single/gemma-4-31b-it/off,4,0.6,,1.0,0.0
+single/gemma-4-31b-it/off,4,0.7,,1.0,0.0
+single/gemma-4-31b-it/off,4,0.8,,1.0,0.0
+single/gemma-4-31b-it/off,8,0.6,,1.0,0.0
+single/gemma-4-31b-it/off,8,0.7,,1.0,0.0
+single/gemma-4-31b-it/off,8,0.8,,1.0,0.0
+single/gemma-4-31b-it/off,16,0.8,,1.0,0.0

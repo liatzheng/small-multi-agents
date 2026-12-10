@@ -1,0 +1,269 @@
+{
+  "started_utc": "2026-12-08T06:16:02.466721+00:00",
+  "endpoints": {
+    "qwen": {
+      "name": "DeepInfra | qwen/qwen3-14b-04-28",
+      "model_id": "qwen/qwen3-14b",
+      "model_name": "Qwen: Qwen3 14B",
+      "context_length": 40960,
+      "pricing": {
+        "prompt": "0.00000018",
+        "completion": "0.00000036",
+        "discount": 0
+      },
+      "provider_name": "DeepInfra",
+      "tag": "deepinfra/fp8/priority",
+      "service_tier": "priority",
+      "quantization": "fp8",
+      "max_completion_tokens": 36864,
+      "max_prompt_tokens": null,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "stop",
+        "frequency_penalty",
+        "presence_penalty",
+        "repetition_penalty",
+        "top_k",
+        "seed",
+        "min_p",
+        "logit_bias",
+        "response_format",
+        "structured_outputs"
+      ],
+      "supports_tool_choice": {
+        "none": true,
+        "auto": true,
+        "required": true,
+        "function": true
+      },
+      "status": 0,
+      "uptime_last_30m": 100,
+      "uptime_last_5m": null,
+      "uptime_last_1d": 98.92802450229709,
+      "supports_implicit_caching": false,
+      "native_tools": {},
+      "supports_voice_cloning": false,
+      "supports_multiple_audio_references": false,
+      "supports_image_reference": false,
+      "supports_diarization": false,
+      "latency_last_30m": null,
+      "throughput_last_30m": null
+    },
+    "gemma": {
+      "name": "DeepInfra | google/gemma-3-12b-it",
+      "model_id": "google/gemma-3-12b-it",
+      "model_name": "Google: Gemma 3 12B",
+      "context_length": 131072,
+      "pricing": {
+        "prompt": "0.000000075",
+        "completion": "0.000000225",
+        "discount": 0
+      },
+      "provider_name": "DeepInfra",
+      "tag": "deepinfra/bf16/priority",
+      "service_tier": "priority",
+      "quantization": "bf16",
+      "max_completion_tokens": 117964,
+      "max_prompt_tokens": null,
+      "supported_parameters": [
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "stop",
+        "frequency_penalty",
+        "presence_penalty",
+        "repetition_penalty",
+        "top_k",
+        "seed",
+        "min_p",
+        "logit_bias",
+        "response_format",
+        "structured_outputs"
+      ],
+      "supports_tool_choice": {
+        "none": true,
+        "auto": true,
+        "required": true,
+        "function": true
+      },
+      "status": 0,
+      "uptime_last_30m": 100,
+      "uptime_last_5m": 100,
+      "uptime_last_1d": 100,
+      "supports_implicit_caching": false,
+      "native_tools": {},
+      "supports_voice_cloning": false,
+      "supports_multiple_audio_references": false,
+      "supports_image_reference": false,
+      "supports_diarization": false,
+      "latency_last_30m": null,
+      "throughput_last_30m": null
+    }
+  },
+  "settings": {
+    "routes": {
+      "qwen": [
+        "qwen/qwen3-14b",
+        "deepinfra/fp8/priority"
+      ],
+      "gemma": [
+        "google/gemma-3-12b-it",
+        "deepinfra/bf16/priority"
+      ]
+    },
+    "context": 40960,
+    "max_output": 36864,
+    "corpus_sha256": "c96c66780735816cb009ea70db20d4e150a4893b6cb109b6f408836d6273cfe7",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0,
+      "frequency_penalty": 0,
+      "presence_penalty": 0,
+      "repetition_penalty": 1
+    },
+    "retry": {
+      "attempts": 8,
+      "exponential_backoff_cap_s": 60,
+      "socket_timeout_s": 600,
+      "stream_deadline_s": 900,
+      "http_codes": [
+        408,
+        425,
+        429
+      ],
+      "all_5xx": true
+    },
+    "conditions": [
+      [
+        "qwen",
+        2
+      ],
+      [
+        "gemma",
+        2
+      ],
+      [
+        "qwen",
+        4
+      ],
+      [
+        "gemma",
+        4
+      ],
+      [
+        "qwen",
+        8
+      ],
+      [
+        "gemma",
+        8
+      ],
+      [
+        "qwen",
+        16
+      ],
+      [
+        "gemma",
+        16
+      ]
+    ],
+    "order": [
+      [
+        0,
+        1,
+        7,
+        2,
+        6,
+        3,
+        5,
+        4
+      ],
+      [
+        1,
+        2,
+        0,
+        3,
+        7,
+        4,
+        6,
+        5
+      ],
+      [
+        2,
+        3,
+        1,
+        4,
+        0,
+        5,
+        7,
+        6
+      ],
+      [
+        3,
+        4,
+        2,
+        5,
+        1,
+        6,
+        0,
+        7
+      ],
+      [
+        4,
+        5,
+        3,
+        6,
+        2,
+        7,
+        1,
+        0
+      ],
+      [
+        5,
+        6,
+        4,
+        7,
+        3,
+        0,
+        2,
+        1
+      ],
+      [
+        6,
+        7,
+        5,
+        0,
+        4,
+        1,
+        3,
+        2
+      ],
+      [
+        7,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3
+      ]
+    ],
+    "inflight": 64,
+    "safety_limit": 200000,
+    "pilot": false,
+    "sources": {
+      "/Users/liazheng/Documents/ChatGPT/cs2823/run_swarm_scaling.py": "6d8c18692e46a5708f2130ea781fbab4f97c24da5819c27adc5c073568e1c92a",
+      "/Users/liazheng/.codex/worktrees/gemma-swarm-reproduction/small-multi-agents/run_swarm.py": "63e0e3dc1415652decbcc109ea4b8725fa0c0c002960725f023283c7fc508c99",
+      "/Users/liazheng/.codex/worktrees/gemma-swarm-reproduction/small-multi-agents/run_gemma_swarm.py": "e66c8d1c12ca4d66c8c8d121b0dea2a1ac590209d9f3feee218bd186ae3e8c81",
+      "/Users/liazheng/.codex/worktrees/gemma-swarm-reproduction/small-multi-agents/run_qwen_paired.py": "da805e44b1280819d8104c84b111a8f25f5ddb72652952f6611c5ab4745f46a7",
+      "/Users/liazheng/.codex/worktrees/gemma-swarm-reproduction/small-multi-agents/compare_swarm_questions.py": "03f7aac6a51d6b07293d5438cf699a56bdd4bdaa973a0645afabfb57a3646c90"
+    }
+  }
+}
